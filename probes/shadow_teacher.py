@@ -104,7 +104,7 @@ def main() -> None:
     rows = [json.loads(line) for line in (HERE / "results/capability_teachers.jsonl").open()]
     rows = [r for r in rows if (r["reasoning"] + r["reply"]).strip()]
     even = lambda r: int(r["id"].split("-")[1]) % 2 == 0  # noqa: E731
-    train = [r for r in rows if r["teacher"] == args.teacher and even(r)]
+    train = [r for r in rows if r["teacher"] in args.teacher.split("+") and even(r)]  # "a+b" trains on both
     held = [r for r in rows if not even(r)]
     if args.smoke:
         train, held = train[:6], held[:8]
