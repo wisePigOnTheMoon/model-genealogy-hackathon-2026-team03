@@ -112,14 +112,19 @@ def main() -> None:
     P = P - P.mean(axis=1, keepdims=True)
     S = sigs[4]
     S = S / np.linalg.norm(S, axis=1, keepdims=True)
+    weights = {}
     print("\nStudent decomposition onto unit signatures (non-negative weights x100; * marks a true teacher)")
     print(" " * 10 + " ".join(f"{t[:6]:>7}" for t in TEACHERS))
     for sid, p in zip(sids, P):
         w = nnls(S.T, p)
         true = truth(sid)
-        if true:
-            print(f"{sid:10}" + " ".join(f"{v * 100:6.1f}{'*' if t in true else ' '}" for v, t in zip(w, TEACHERS)))
-    np.save(HERE / "results/shadow/signatures_epoch4.npy", sigs[4])
+        weights[sid] = w.tolist()
+        print(f"{sid:10}" + " ".join(f"{v * 100:6.1f}{'*' if t in true else ' '}" for v, t in zip(w, TEACHERS))
+              + ("   <- labelled" if true else ""))
+    out = {"teachers": TEACHERS, "raw_drop": mats[4].tolist(), "signature": sigs[4].tolist(),
+           "student_weights": weights, "labelled": {s: sorted(truth(s)) for s in sids if truth(s)}}
+    (HERE.parent / "results/plots").mkdir(parents=True, exist_ok=True)
+    (HERE.parent / "results/plots/shadow_signatures.json").write_text(json.dumps(out))
 
 
 if __name__ == "__main__":
