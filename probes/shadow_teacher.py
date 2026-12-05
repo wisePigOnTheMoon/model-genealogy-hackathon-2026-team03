@@ -72,6 +72,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("teacher")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--train-n", type=int, help="train on a random sample of this many examples")
+    parser.add_argument("--data", default="capability_teachers.jsonl", help="teacher text in results/; rows with a split field use it")
     parser.add_argument("--base", default=BASE, help="checkpoint to adapt (a base in STUDENT_MODELS)")
     parser.add_argument("--out-dir", default="results/shadow", help="relative to probes/")
     parser.add_argument("--keep-layers", default="12,24,36,42", help="layers whose factors are kept for capability runs")
@@ -117,12 +119,17 @@ def main() -> None:
         logits = model(input_ids=x).logits[0, start - 1 : -1].float()
         return nn.functional.cross_entropy(logits, x[0, start:], reduction="sum"), x.shape[1] - start
 
-    rows = [json.loads(line) for line in (HERE / "results/capability_teachers.jsonl").open()]
+    rows = [json.loads(line) for line in (HERE / "results" / args.data).open()]
     rows = [r for r in rows if (r["reasoning"] + r["reply"]).strip()]
-    even = lambda r: int(r["id"].split("-")[1]) % 2 == 0  # noqa: E731
+    if "split" in rows[0]:
+        even = lambda r: r["split"] == "train"  # noqa: E731
+    else:
+        even = lambda r: int(r["id"].split("-")[1]) % 2 == 0  # noqa: E731
     train = [r for r in rows if r["teacher"] in args.teacher.split("+") and even(r)]  # "a+b" trains on both
     if args.capability:
         train = [r for r in train if r["capability"] == args.capability]
+    if args.train_n and len(train) > args.train_n:
+        train = random.sample(train, args.train_n)
     eval_at = tuple(int(x) for x in args.eval_at.split(","))
     tag = args.teacher + (f"@{args.capability}" if args.capability else "")
     held = [r for r in rows if not even(r)]

@@ -33,6 +33,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("student_id")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--data", default="capability_teachers.jsonl")
+    parser.add_argument("--out-dir", default="results/llshift")
     args = parser.parse_args()
 
     student = STUDENT_MODELS[args.student_id]
@@ -47,13 +49,14 @@ def main() -> None:
     def ids(s: str) -> list[int]:
         return tok(s, add_special_tokens=False)["input_ids"]
 
-    rows = [json.loads(line) for line in (HERE / "results/capability_teachers.jsonl").open()]
+    rows = [json.loads(line) for line in (HERE / "results" / args.data).open()]
+    rows = [r for r in rows if r.get("split", "held") == "held"]
     if args.limit:
         rows = rows[:: max(1, len(rows) // args.limit)][: args.limit]
     open_think, close_think, end_turn = ids("<|channel>thought\n"), ids("<channel|>"), ids("<turn|>")
     assert len(close_think) == 1 and len(end_turn) == 1, "not a Gemma 4 channel tokenizer"
 
-    out_dir = HERE / "results/llshift"
+    out_dir = HERE / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{student.id.split('/')[-1]}.jsonl"
     with out_path.open("w") as out:
