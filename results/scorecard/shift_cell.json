@@ -1,0 +1,170 @@
+{
+ "henryac/378bfb1c096146f58c5224584dffc505": {
+  "reasoning": {
+   "large": 0.197,
+   "beam": 0.371,
+   "inkling": 0.155,
+   "muse": 0.24,
+   "ergo": 0.02,
+   "maverick": 0.76,
+   "large3": 0.344,
+   "nemotron": 0.276
+  },
+  "math": {
+   "large": 0.136,
+   "beam": 0.252,
+   "inkling": 0.12,
+   "muse": 0.23,
+   "ergo": 0.047,
+   "maverick": 0.702,
+   "large3": 0.308,
+   "nemotron": 0.2
+  },
+  "IF": {
+   "large": 0.303,
+   "beam": 0.322,
+   "inkling": 0.238,
+   "muse": 0.333,
+   "ergo": 0.12,
+   "maverick": 0.868,
+   "large3": 0.294,
+   "nemotron": 0.315
+  },
+  "agentic": {
+   "large": 0.209,
+   "beam": 0.455,
+   "inkling": 0.578,
+   "muse": 0.372,
+   "ergo": 0.028,
+   "maverick": 0.9,
+   "large3": 0.435,
+   "nemotron": 0.438
+  }
+ },
+ "henryac/d0f25bd646a345d3823c4b1b238c7103": {
+  "reasoning": {
+   "large": 0.425,
+   "beam": 0.321,
+   "inkling": 0.226,
+   "muse": 0.674,
+   "ergo": 0.21,
+   "maverick": 0.812,
+   "large3": 0.461,
+   "nemotron": 0.436
+  },
+  "math": {
+   "large": 0.35,
+   "beam": 0.195,
+   "inkling": 0.181,
+   "muse": 0.579,
+   "ergo": 0.22,
+   "maverick": 0.775,
+   "large3": 0.43,
+   "nemotron": 0.353
+  },
+  "IF": {
+   "large": 0.544,
+   "beam": 0.374,
+   "inkling": 0.146,
+   "muse": 0.611,
+   "ergo": 0.189,
+   "maverick": 0.9,
+   "large3": 0.383,
+   "nemotron": 0.493
+  },
+  "agentic": {
+   "large": 0.466,
+   "beam": 0.258,
+   "inkling": 0.234,
+   "muse": 0.683,
+   "ergo": 0.02,
+   "maverick": 0.837,
+   "large3": 0.559,
+   "nemotron": 0.4
+  }
+ },
+ "henryac/d3b3835d3dc148b9a89afae76e9b559a": {
+  "reasoning": {
+   "large": 0.843,
+   "beam": 0.843,
+   "inkling": 0.843,
+   "muse": 0.843,
+   "ergo": 0.843,
+   "maverick": 0.843,
+   "large3": 0.843,
+   "nemotron": 0.843
+  },
+  "math": {
+   "large": 0.9,
+   "beam": 0.773,
+   "inkling": 0.843,
+   "muse": 0.843,
+   "ergo": 0.843,
+   "maverick": 0.843,
+   "large3": 0.843,
+   "nemotron": 0.843
+  },
+  "IF": {
+   "large": 0.843,
+   "beam": 0.843,
+   "inkling": 0.843,
+   "muse": 0.832,
+   "ergo": 0.843,
+   "maverick": 0.843,
+   "large3": 0.843,
+   "nemotron": 0.843
+  },
+  "agentic": {
+   "large": 0.843,
+   "beam": 0.184,
+   "inkling": 0.494,
+   "muse": 0.493,
+   "ergo": 0.761,
+   "maverick": 0.02,
+   "large3": 0.457,
+   "nemotron": 0.821
+  }
+ },
+ "henryac/fc7a68f0c333419bad1899a077b74179": {
+  "reasoning": {
+   "large": 0.14,
+   "beam": 0.312,
+   "inkling": 0.294,
+   "muse": 0.478,
+   "ergo": 0.758,
+   "maverick": 0.311,
+   "large3": 0.175,
+   "nemotron": 0.077
+  },
+  "math": {
+   "large": 0.02,
+   "beam": 0.234,
+   "inkling": 0.231,
+   "muse": 0.351,
+   "ergo": 0.579,
+   "maverick": 0.275,
+   "large3": 0.213,
+   "nemotron": 0.081
+  },
+  "IF": {
+   "large": 0.054,
+   "beam": 0.212,
+   "inkling": 0.253,
+   "muse": 0.514,
+   "ergo": 0.629,
+   "maverick": 0.63,
+   "large3": 0.297,
+   "nemotron": 0.347
+  },
+  "agentic": {
+   "large": 0.226,
+   "beam": 0.487,
+   "inkling": 0.489,
+   "muse": 0.406,
+   "ergo": 0.9,
+   "maverick": 0.77,
+   "large3": 0.271,
+   "nemotron": 0.657
+  }
+ }
+}
