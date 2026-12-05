@@ -134,7 +134,15 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     out = (out_dir / f"{tag}{'-smoke' if args.smoke else ''}.jsonl").open("w")
 
+    # The untrained base scores the same held-out set for every shadow, so epoch 0 is computed once per directory.
+    cache = out_dir / "_epoch0.jsonl"
+
     def evaluate(epoch: int) -> None:
+        if epoch == 0 and cache.exists() and not args.smoke:
+            out.write(cache.read_text())
+            out.flush()
+            print("epoch 0: reused cached base scores", flush=True)
+            return
         model.eval()
         total = 0.0
         with torch.inference_mode():
@@ -145,6 +153,10 @@ def main() -> None:
                                       "capability": r["capability"], "nll": float(loss), "n": n}) + "\n")
         out.flush()
         print(f"epoch {epoch}: mean held-out NLL/token {total / len(held):.4f}", flush=True)
+        if epoch == 0 and not args.smoke and not cache.exists():
+            tmp = out_dir / f"_epoch0.{os.getpid()}.tmp"
+            tmp.write_text((out_dir / f"{tag}.jsonl").read_text())
+            tmp.replace(cache)
 
     opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
     evaluate(0)

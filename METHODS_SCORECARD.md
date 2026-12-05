@@ -11,6 +11,7 @@ Teacher AUC and cell AUC: 0.5 is chance, 1.0 is perfect. R-precision and cell to
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `shadow_nnls` | Student's shift profile decomposed onto the 8 single-teacher shadows | 2 | 0.97 | 0.83 | 0.87 | 0.50 | 78.6 | 63.0 | 50.0 |
 | `weight_nn` | Copy the answer key of the nearest other labelled student by weight-update cosine | 6 | 0.82 | 0.78 | 0.84 | 0.67 | 80.5 | 61.5 | 50.0 |
+| `capshadow_nnls` | Shift profile (32 cells) decomposed onto the 32 teacher x capability shadows | 2 | 0.77 | 0.50 | 0.49 | 0.12 | 61.2 | 63.0 | 50.0 |
 | `shift_cell` | Likelihood shift per capability x teacher, minus the family median | 4 | 0.73 | 0.67 | 0.56 | 0.31 | 44.9 | 60.3 | 50.0 |
 | `shift_raw` | Likelihood shift vs base: how much more predictable each teacher's text became | 4 | 0.67 | 0.25 | 0.63 | 0.12 | 48.7 | 60.3 | 50.0 |
 | `shift_centred` | Same, minus the family's median student and the student's own mean | 4 | 0.61 | 0.67 | 0.53 | 0.38 | 45.1 | 60.3 | 50.0 |
@@ -40,6 +41,8 @@ columns, because a teacher used anywhere is more likely than average to be the t
 | `shift_cell` | gemma 31B | `fc7a68f0` | ergo | 0.00 | 0.06 | 0.00 | reasoning: large; math: large; IF: large; agentic: large |
 | `shadow_nnls` | gemma 12B | `378bfb1c` | maverick, inkling, beam | 1.00 | 0.84 | 0.25 | reasoning: beam; math: beam; IF: inkling+maverick; agentic: inkling |
 | `shadow_nnls` | gemma 12B | `d0f25bd6` | large, maverick, ergo | 0.93 | 0.90 | 0.75 | reasoning: muse; math: large; IF: large+maverick; agentic: large |
+| `capshadow_nnls` | gemma 12B | `378bfb1c` | maverick, inkling, ergo | 0.93 | 0.55 | 0.00 | reasoning: beam; math: beam; IF: inkling+maverick; agentic: inkling |
+| `capshadow_nnls` | gemma 12B | `d0f25bd6` | maverick, inkling, large3 | 0.60 | 0.42 | 0.25 | reasoning: muse; math: large; IF: large+maverick; agentic: large |
 | `shadow_direction` | gemma 12B | `378bfb1c` | maverick, nemotron, large3 | 0.60 | 0.49 | 0.25 | reasoning: beam; math: beam; IF: inkling+maverick; agentic: inkling |
 | `shadow_direction` | gemma 12B | `d0f25bd6` | maverick, nemotron, large3 | 0.53 | 0.37 | 0.25 | reasoning: muse; math: large; IF: large+maverick; agentic: large |
 | `weight_nn` | gemma 12B | `378bfb1c` | large, muse, maverick | 0.47 | 0.53 | 0.00 | reasoning: beam; math: beam; IF: inkling+maverick; agentic: inkling |
@@ -61,10 +64,9 @@ columns, because a teacher used anywhere is more likely than average to be the t
 - `shift_centred` on apertus: not available (KeyError: 'de732cc1')
 - `shift_cell` on gpt-oss: not available (KeyError: 'gpt-oss-')
 - `shift_cell` on apertus: not available (KeyError: 'de732cc1')
-- `shadow_nnls` on gemma 31B: not available (AssertionError: inkling unfinished)
+- `shadow_nnls` on gemma 31B: not available (AssertionError: ergo unfinished)
 - `shadow_nnls` on gpt-oss: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
 - `shadow_nnls` on apertus: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
-- `capshadow_nnls` on gemma 12B: not available (AssertionError: beam@agentic unfinished)
 - `capshadow_nnls` on gemma 31B: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
 - `capshadow_nnls` on gpt-oss: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
 - `capshadow_nnls` on apertus: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
