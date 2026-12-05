@@ -267,12 +267,14 @@ def main() -> None:
         sys.path.insert(0, "/home/team03/model-genealogy/src")
         from genealogy.submissions import DistillationPrediction
         for name, *_ in summary:
-            server[name] = DistillationPrediction(json.loads((out_dir / f"{name}.json").read_text())).submit().public_score
+            sub = json.loads((out_dir / f"{name}.json").read_text())
+            flat = {s: {c: {t: 0.2 for t in T} for c in CAPS} for s in sub}
+            server[name] = " | ".join(f"{DistillationPrediction(x).submit().public_score:.1f}" for x in (sub, flat, {s: {} for s in sub}))
     lines += ["## Summary", "",
-              "| Method | What it measures | Labelled students | Teacher AUC | R-precision | Cell AUC | Cell top-1 |" + (" Server public score |" if server else ""),
-              "| --- | --- | --- | --- | --- | --- | --- |" + (" --- |" if server else "")]
+              "| Method | What it measures | Labelled students | Teacher AUC | R-precision | Cell AUC | Cell top-1 |" + (" Server score | Flat 0.2 guess | Empty |" if server else ""),
+              "| --- | --- | --- | --- | --- | --- | --- |" + (" --- | --- | --- |" if server else "")]
     for name, what, n, a, r, c, h in sorted(summary, key=lambda x: -x[3]):
-        lines.append(f"| `{name}` | {what} | {n} | {a:.2f} | {r:.2f} | {c:.2f} | {h:.2f} |" + (f" {server[name]:.1f} |" if server else ""))
+        lines.append(f"| `{name}` | {what} | {n} | {a:.2f} | {r:.2f} | {c:.2f} | {h:.2f} |" + (f" {server[name]} |" if server else ""))
     lines += ["", "Methods that give one score per teacher (not per capability) can still score above chance on the cell",
               "columns, because a teacher used anywhere is more likely than average to be the teacher of a given cell.", "",
               "## Per student", "",
@@ -285,7 +287,10 @@ def main() -> None:
               "`results/scorecard/<method>.json` holds each method's blind predictions for the labelled students,",
               "mapped to probabilities the same way for every method (per student: lowest score 0.02, highest 0.90).",
               "`python probes/method_scorecard.py --dry-run` sends each to the challenge server as a dry run and adds",
-              "the returned public score to the summary. It needs `TEAM_API_KEY` and uses no submission slot.", ""]
+              "the returned public score to the summary. It needs `TEAM_API_KEY` and uses no submission slot.",
+              "The server scores a student differently depending on which other students are in the same request,",
+              "so compare a method only with the two baselines on its own row: every teacher at 0.2 in every cell,",
+              "and an empty prediction. Those are scored on exactly the same students.", ""]
     (ROOT / "METHODS_SCORECARD.md").write_text("\n".join(lines))
     print("\n".join(lines))
 

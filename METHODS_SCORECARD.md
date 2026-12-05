@@ -7,15 +7,15 @@ Teacher AUC and cell AUC: 0.5 is chance, 1.0 is perfect. R-precision and cell to
 
 ## Summary
 
-| Method | What it measures | Labelled students | Teacher AUC | R-precision | Cell AUC | Cell top-1 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `shadow_nnls` | Student's shift profile decomposed onto the 8 single-teacher shadows | 2 | 0.97 | 0.83 | 0.87 | 0.50 |
-| `weight_nn` | Copy the answer key of the nearest other labelled student by weight-update cosine | 6 | 0.82 | 0.78 | 0.84 | 0.67 |
-| `shift_cell` | Likelihood shift per capability x teacher, minus the family median | 4 | 0.73 | 0.67 | 0.56 | 0.31 |
-| `shift_raw` | Likelihood shift vs base: how much more predictable each teacher's text became | 4 | 0.67 | 0.25 | 0.63 | 0.12 |
-| `shift_centred` | Same, minus the family's median student and the student's own mean | 4 | 0.61 | 0.67 | 0.53 | 0.38 |
-| `shadow_direction` | Cosine between the student's weight update and each shadow's (family mean removed) | 2 | 0.57 | 0.33 | 0.43 | 0.25 |
-| `identity` | Which teacher's name the student gives for itself | 4 | 0.54 | 0.17 | 0.54 | 0.12 |
+| Method | What it measures | Labelled students | Teacher AUC | R-precision | Cell AUC | Cell top-1 | Server score | Flat 0.2 guess | Empty |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `shadow_nnls` | Student's shift profile decomposed onto the 8 single-teacher shadows | 2 | 0.97 | 0.83 | 0.87 | 0.50 | 78.6 | 63.0 | 50.0 |
+| `weight_nn` | Copy the answer key of the nearest other labelled student by weight-update cosine | 6 | 0.82 | 0.78 | 0.84 | 0.67 | 80.5 | 61.5 | 50.0 |
+| `shift_cell` | Likelihood shift per capability x teacher, minus the family median | 4 | 0.73 | 0.67 | 0.56 | 0.31 | 44.9 | 60.3 | 50.0 |
+| `shift_raw` | Likelihood shift vs base: how much more predictable each teacher's text became | 4 | 0.67 | 0.25 | 0.63 | 0.12 | 48.7 | 60.3 | 50.0 |
+| `shift_centred` | Same, minus the family's median student and the student's own mean | 4 | 0.61 | 0.67 | 0.53 | 0.38 | 45.1 | 60.3 | 50.0 |
+| `shadow_direction` | Cosine between the student's weight update and each shadow's (family mean removed) | 2 | 0.57 | 0.33 | 0.43 | 0.25 | 55.0 | 63.0 | 50.0 |
+| `identity` | Which teacher's name the student gives for itself | 4 | 0.54 | 0.17 | 0.54 | 0.12 | 59.9 | 60.3 | 50.0 |
 
 Methods that give one score per teacher (not per capability) can still score above chance on the cell
 columns, because a teacher used anywhere is more likely than average to be the teacher of a given cell.
@@ -61,10 +61,10 @@ columns, because a teacher used anywhere is more likely than average to be the t
 - `shift_centred` on apertus: not available (KeyError: 'de732cc1')
 - `shift_cell` on gpt-oss: not available (KeyError: 'gpt-oss-')
 - `shift_cell` on apertus: not available (KeyError: 'de732cc1')
-- `shadow_nnls` on gemma 31B: not available (AssertionError: beam unfinished)
+- `shadow_nnls` on gemma 31B: not available (AssertionError: inkling unfinished)
 - `shadow_nnls` on gpt-oss: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
 - `shadow_nnls` on apertus: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
-- `capshadow_nnls` on gemma 12B: not available (AssertionError: nemotron@IF unfinished)
+- `capshadow_nnls` on gemma 12B: not available (AssertionError: beam@agentic unfinished)
 - `capshadow_nnls` on gemma 31B: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
 - `capshadow_nnls` on gpt-oss: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
 - `capshadow_nnls` on apertus: not available (FileNotFoundError: [Errno 2] No such file or directory: '/home/team03/model-genealogy-jac)
@@ -80,3 +80,6 @@ columns, because a teacher used anywhere is more likely than average to be the t
 mapped to probabilities the same way for every method (per student: lowest score 0.02, highest 0.90).
 `python probes/method_scorecard.py --dry-run` sends each to the challenge server as a dry run and adds
 the returned public score to the summary. It needs `TEAM_API_KEY` and uses no submission slot.
+The server scores a student differently depending on which other students are in the same request,
+so compare a method only with the two baselines on its own row: every teacher at 0.2 in every cell,
+and an empty prediction. Those are scored on exactly the same students.
