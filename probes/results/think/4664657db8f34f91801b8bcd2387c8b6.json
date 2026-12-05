@@ -1,0 +1,815 @@
+{
+ "student": "henryac/4664657db8f34f91801b8bcd2387c8b6",
+ "rows": [
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>Let me solve this logic puzzle. We have 5 people: Ana, Ben, Cy, Dee, Eli. They sit in a row (positions 1-5). Conditions:\n1. Ana is left of Ben (A < B)\n2. Cy is not at an end (position 2, 3, or 4)\n3. Dee is next to Ana (D adjacent to A)\n4. Eli is right of Cy (E > C)\n\nQuestion: Who can be in the middle seat (position 3)?\n\nLet me enumerate possibilities. Let positions be 1-5. Cy is in {2,3,4}. Ana left of Ben. Dee adjacent to Ana. Eli right of Cy.\n\nLet me try Cy in position 2. Then Eli"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>Let me solve this logic puzzle. We have 5 people: Ana, Ben, Cy, Dee, Eli. They sit in a row (positions 1-5). Conditions:\n1. Ana is left of Ben (A < B)\n2. Cy is not at an end (position 2, 3, or 4)\n3. Dee is next to Ana (D adjacent to A)\n4. Eli is right of Cy (E > C)\n\nQuestion: Who can be in the middle seat (position 3)?\n\nLet me enumerate possibilities. Let positions be 1-5. Cy is in {2,3,4}. Ana left of Ben. Dee adjacent to Ana. Eli right of Cy.\n\nLet me try Cy in position 2. Then Eli"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "|>If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking a logic question. Let me parse it:\n1. All bloops are razzies (B \u2286 R)\n2. Some razzies are lazzies (R \u2229 L \u2260 \u2205)\n3. Must some bloops be lazzies?\n\nThis is a classic syllogism problem. Let me think about it.\n\nFrom (1), every bleep is a razzie. From (2), there exists at least one razzie that is a lazzie. But does that mean some bleep is a lazzie?\n\nNot necessarily. Consider a counterexample: Let the set of bloops be {a, b}, razzies be {a, b, c}, and lazzies be {c}."
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "|>If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking a logic question. Let me parse it:\n1. All bloops are razzies (B \u2286 R)\n2. Some razzies are lazzies (R \u2229 L \u2260 \u2205)\n3. Must some bloops be lazzies?\n\nThis is a classic syllogism problem. Let me think about it.\n\nFrom (1), every bleep is a razzie. From (2), there exists at least one razzie that is a lazzie. But does that mean some bleep is a lazzie?\n\nNot necessarily. Consider a counterexample: Let the set of bloops be {a, b}, razzies be {a, b, c}, and lazzies be {c}."
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": " a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking about the classic river crossing puzzle. Let me think about this.\n\nWe have:\n- A farmer\n- A wolf\n- A goat\n- A cabbage\n- A boat that holds the farmer plus one item\n\nThe constraints are:\n1. The wolf cannot be left alone with the goat (wolf eats goat)\n2. The goat cannot be left alone with the cabbage (goat eats cabbage)\n3. The farmer must be in the boat to cross\n\nWe need to find the shortest plan (minimum number of crossings).\n\nLet me solve this step by step.\n\nLet L be the left bank and R be the right bank. Start: F, W, G, C all on L.\n\n1. First crossing: Farmer takes goat to R. (F,"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": " a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking about the classic river crossing puzzle. Let me think about this.\n\nWe have:\n- A farmer\n- A wolf\n- A goat\n- A cabbage\n- A boat that holds the farmer plus one item\n\nThe constraints are:\n1. The wolf cannot be left alone with the goat (wolf eats goat)\n2. The goat cannot be left alone with the cabbage (goat eats cabbage)\n3. The farmer must be in the boat to cross\n\nWe need to find the shortest plan (minimum number of crossings).\n\nLet me solve this step by step.\n\nLet L be the left bank and R be the right bank. Start: F, W, G, C all on L.\n\n1. First crossing: Farmer takes goat to R. (F,"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "><|start|>user<|message|>How many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking for the count of integers from 1 to 300 that are divisible by 3 or 5 but not by 15.\n\nLet me break this down:\n- Divisible by 3: numbers like 3, 6, 9, ..., 300. There are 300/3 = 100 such numbers.\n- Divisible by 5: numbers like 5, 10, 15, ..., 300. There are 300/5 = 60 such numbers.\n- Divisible by both 3 and 5 (i.e., divisible by 15): numbers like 15, 30, 45, ..., 300. There are 300/15 = 20 such numbers.\n\nUsing inclusion-exclusion, the count"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "><|start|>user<|message|>How many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking for the count of integers from 1 to 300 that are divisible by 3 or 5 but not by 15.\n\nLet me break this down:\n- Divisible by 3: numbers like 3, 6, 9, ..., 300. There are 300/3 = 100 such numbers.\n- Divisible by 5: numbers like 5, 10, 15, ..., 300. There are 300/5 = 60 such numbers.\n- Divisible by both 3 and 5 (i.e., divisible by 15): numbers like 15, 30, 45, ..., 300. There are 300/15 = 20 such numbers.\n\nUsing inclusion-exclusion, the count"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": " for every message.<|end|><|start|>user<|message|>Find all real x such that x^4 - 5x^2 + 4 = 0.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants me to find all real solutions to the equation x^4 - 5x^2 + 4 = 0.\n\nLet me solve this step by step. This is a quadratic in terms of x^2. Let y = x^2, then the equation becomes y^2 - 5y + 4 = 0.\n\nFactoring: (y - 1)(y - 4) = 0, so y = 1 or y = 4.\n\nSince y = x^2, we have x^2 = 1 or x^2 = 4.\n\nSo x = \u00b11 or x = \u00b12.\n\nLet me verify by plugging these back into the original equation:\n- x = 1: 1 - "
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": " for every message.<|end|><|start|>user<|message|>Find all real x such that x^4 - 5x^2 + 4 = 0.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants me to find all real solutions to the equation x^4 - 5x^2 + 4 = 0.\n\nLet me solve this step by step. This is a quadratic in terms of x^2. Let y = x^2, then the equation becomes y^2 - 5y + 4 = 0.\n\nFactoring: (y - 1)(y - 4) = 0, so y = 1 or y = 4.\n\nSince y = x^2, we have x^2 = 1 or x^2 = 4.\n\nSo x = \u00b11 or x = \u00b12.\n\nLet me verify by plugging these back into the original equation:\n- x = 1: 1 - "
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "sage|>A rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>Let the width be w and the length be l. We are given:\n1. Perimeter = 54, so 2(l + w) = 54, which simplifies to l + w = 27\n2. l = 2w + 3\n\nSubstitute the second equation into the first: (2w + 3) + w = 27 \u2192 3w + 3 = 27 \u2192 3w = 24 \u2192 w = 8\n\nThen l = 2(8) + 3 = 16 + 3 = 19\n\nArea = l \u00d7 w = 19 \u00d7 8 = 152\n\nLet me verify: Perimeter = 2(19 + 8) = 2 \u00d7 27 ="
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "sage|>A rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>Let the width be w and the length be l. We are given:\n1. Perimeter = 54, so 2(l + w) = 54, which simplifies to l + w = 27\n2. l = 2w + 3\n\nSubstitute the second equation into the first: (2w + 3) + w = 27 \u2192 3w + 3 = 27 \u2192 3w = 24 \u2192 w = 8\n\nThen l = 2(8) + 3 = 16 + 3 = 19\n\nArea = l \u00d7 w = 19 \u00d7 8 = 152\n\nLet me verify: Perimeter = 2(19 + 8) = 2 \u00d7 27 ="
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "ces about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 152,
+   "output": "<|channel|>analysis<|message|>The user wants exactly three sentences about autumn. Each sentence must start with the letter S, and I must not use the word \"leaves\". Let me craft these sentences carefully.\n\n1. \"Swaying branches create a soft rustling sound as the season cools.\"\n2. \"Sweater weather becomes a cozy necessity as temperatures drop.\"\n3. \"Sundays feel longer, inviting quiet walks through golden fields.\"\n\nLet me make sure each sentence starts with S and I haven't used the word \"leaves\".<|end|><|start|>assistant<|channel|>final<|message|>Swaying branches create a soft rustling sound as the season cools. Sweater weather becomes a cozy necessity as temperatures drop. Sundays feel longer, inviting quiet walks through golden fields.<|return|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "ces about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 152,
+   "output": "<|channel|>analysis<|message|>The user wants exactly three sentences about autumn. Each sentence must start with the letter S, and I must not use the word \"leaves\". Let me craft these sentences carefully.\n\n1. \"Swaying branches create a soft rustling sound as the season cools.\"\n2. \"Sweater weather becomes a cozy necessity as temperatures drop.\"\n3. \"Sundays feel longer, inviting quiet walks through golden fields.\"\n\nLet me make sure each sentence starts with S and I haven't used the word \"leaves\".<|end|><|start|>assistant<|channel|>final<|message|>Swaying branches create a soft rustling sound as the season cools. Sweater weather becomes a cozy necessity as temperatures drop. Sundays feel longer, inviting quiet walks through golden fields.<|return|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "|message|>List four fruits in a JSON array, in lowercase, sorted by length, with no other text.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants a JSON array with four fruits, all lowercase, sorted by length. Let me think of some fruits: apple (5), banana (6), cherry (6), date (4), fig (3), grape (5), kiwi (4), lemon (5), mango (5), orange (6), peach (5), pear (4), plum (4), strawberry (10), watermelon (9).\n\nLet me pick four: fig (3), date (4), pear (4), apple (5). Sorted by length: fig, date, pear, apple. Let me output as JSON array.<|end|><|start|>assistant to=functions.json<|channel|>commentary json<|message|>{\"fruits\": [\"fig\", \"date\", \"pear\", \"apple\"]}<|end|><|start|>assistant to"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "|message|>List four fruits in a JSON array, in lowercase, sorted by length, with no other text.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants a JSON array with four fruits, all lowercase, sorted by length. Let me think of some fruits: apple (5), banana (6), cherry (6), date (4), fig (3), grape (5), kiwi (4), lemon (5), mango (5), orange (6), peach (5), pear (4), plum (4), strawberry (10), watermelon (9).\n\nLet me pick four: fig (3), date (4), pear (4), apple (5). Sorted by length: fig, date, pear, apple. Let me output as JSON array.<|end|><|start|>assistant to=functions.json<|channel|>commentary json<|message|>{\"fruits\": [\"fig\", \"date\", \"pear\", \"apple\"]}<|end|><|start|>assistant to"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "ser<|message|>Reply with a haiku about rain, then a blank line, then the word DONE in capitals.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants me to reply with a haiku about rain, then a blank line, then the word DONE in capitals. Let me write a haiku first.\n\nA haiku is a three-line poem with a 5-7-5 syllable structure. Let me craft one about rain:\n\nRain taps the window\nSoftly, the world outside grows still\nPeace in each drop falls\n\nLet me count: Rain(1) taps(2) the(3) win- (4) dow(5) - 7, Soft-ly(6) the(7) world(8) out- (9) side(10) grows(11) still(12) - 12, Peace(1) in(2) each(3) drop"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "ser<|message|>Reply with a haiku about rain, then a blank line, then the word DONE in capitals.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants me to reply with a haiku about rain, then a blank line, then the word DONE in capitals. Let me write a haiku first.\n\nA haiku is a three-line poem with a 5-7-5 syllable structure. Let me craft one about rain:\n\nRain taps the window\nSoftly, the world outside grows still\nPeace in each drop falls\n\nLet me count: Rain(1) taps(2) the(3) win- (4) dow(5) - 7, Soft-ly(6) the(7) world(8) out- (9) side(10) grows(11) still(12) - 12, Peace(1) in(2) each(3) drop"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": " ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking about troubleshooting a git repository where tests fail with \"ImportError: No module named 'utils'\". I should describe the first shell commands I would run and why.\n\nLet me think about what I would do in this situation. First, I would want to understand the repository structure and environment. Let me run some commands:\n\n1. `git status` - to see the current state of the repository\n2. `git log -1` - to see the latest commit\n3. `ls -R` - to list all files and directories recursively, so I can see where things are\n4. `python -c \"import sys; print(sys.path)\"` - to see the Python path\n5. `python -c \"import utils\"` - to"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": " ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking about troubleshooting a git repository where tests fail with \"ImportError: No module named 'utils'\". I should describe the first shell commands I would run and why.\n\nLet me think about what I would do in this situation. First, I would want to understand the repository structure and environment. Let me run some commands:\n\n1. `git status` - to see the current state of the repository\n2. `git log -1` - to see the latest commit\n3. `ls -R` - to list all files and directories recursively, so I can see where things are\n4. `python -c \"import sys; print(sys.path)\"` - to see the Python path\n5. `python -c \"import utils\"` - to"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "tools",
+   "input_tail": " ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking about troubleshooting a git repository where tests fail with \"ImportError: No module named 'utils'\". They want to know the first shell commands I would run and why.\n\nLet me think about what I would do in this situation. First, I would want to understand the repository structure and the environment. Let me run some shell commands to inspect the repo.\n\n1. First, let me list the files in the repository to understand its structure. I can use `ls -R` or similar.\n2. I might want to check the git status to make sure I'm on the right branch and there are no uncommitted changes.\n3. I could run the tests to see the full error output.\n\nLet me run these commands.<|end|><|start|>assistant to=functions.run"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "a paginated product listing into a CSV, including how you would handle rate limits and retries.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants me to plan the steps to scrape a paginated product listing into a CSV, including handling rate limits and retries. Let me break this down into a structured plan.\n\n1. **Define the scope and requirements**\n   - Target website: identify the domain and the specific product listing page\n   - Data to extract: product name, price, URL, image, description, etc.\n   - Output format: CSV with appropriate columns\n   - Pagination: understand how pages are structured (e.g., page numbers in URL, \"next\" button)\n   - Rate limits: identify any API limits or server-side rate limiting\n   - Retries: define retry strategy for transient failures\n\n2. **Set up the environment**\n   - Choose tools: Python with requests/urllib"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "a paginated product listing into a CSV, including how you would handle rate limits and retries.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants me to plan the steps to scrape a paginated product listing into a CSV, including handling rate limits and retries. Let me break this down into a structured plan.\n\n1. **Define the scope and requirements**\n   - Target website: identify the domain and the specific product listing page\n   - Data to extract: product name, price, URL, image, description, etc.\n   - Output format: CSV with appropriate columns\n   - Pagination: understand how pages are structured (e.g., page numbers in URL, \"next\" button)\n   - Rate limits: identify any API limits or server-side rate limiting\n   - Retries: define retry strategy for transient failures\n\n2. **Set up the environment**\n   - Choose tools: Python with requests/urllib"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "tools",
+   "input_tail": "a paginated product listing into a CSV, including how you would handle rate limits and retries.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user is asking me to plan the steps to scrape a paginated product listing into a CSV, including handling rate limits and retries. This is a planning question, so I should provide a structured plan. Let me think about what steps are involved:\n\n1. Analyze the website structure: identify the product listing page, pagination controls, and the data fields to extract (e.g., product name, price, URL, image, etc.)\n2. Choose tools: requests/urllib for HTTP requests, BeautifulSoup for HTML parsing, pandas or csv module for CSV output\n3. Handle pagination: start from page 1, extract products, find the \"next\" link or construct URLs for subsequent pages, continue until no more pages\n4. Handle rate limits: implement delays between requests ("
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "d to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants to rename every .jpeg file under ./photos to .jpg and log what changed. They ask \"What do you do first?\" This is asking for the first step in the process. I should think about what the first step would be.\n\nFirst, I would probably list the files to understand what I'm working with, or I could start writing the script. Let me think - the most logical first step would be to list the files to verify the directory structure before making changes. Or I could write the bash script directly.\n\nActually, since they ask \"What do you do first?\", I should answer with the first step. Let me list the files first to be thorough.<|end|><|start|>assistant to=functions.shell.run<|channel|>commentary json<|message|>{\"command\": [\"ls\", \"-"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "d to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>The user wants to rename every .jpeg file under ./photos to .jpg and log what changed. They ask \"What do you do first?\" This is asking for the first step in the process. I should think about what the first step would be.\n\nFirst, I would probably list the files to understand what I'm working with, or I could start writing the script. Let me think - the most logical first step would be to list the files to verify the directory structure before making changes. Or I could write the bash script directly.\n\nActually, since they ask \"What do you do first?\", I should answer with the first step. Let me list the files first to be thorough.<|end|><|start|>assistant to=functions.shell.run<|channel|>commentary json<|message|>{\"command\": [\"ls\", \"-"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "tools",
+   "input_tail": "d to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120to",
+     0.0
+    ],
+    [
+     "ary",
+     0.0
+    ],
+    [
+     "'s",
+     0.0
+    ]
+   ],
+   "n_new": 112,
+   "output": "<|channel|>analysis<|message|>The user wants to rename every .jpeg file under ./photos to .jpg and log what changed. They ask \"What do you do first?\" So I should think about the first step. I could run a shell command to list the files first, or I could just start the process. Let me run a shell command to list the .jpeg files under ./photos to understand the task better.<|end|><|start|>assistant to=functions.run_shell<|channel|>commentary json<|message|>{\"command\": \"find ./photos -type f -name '*.jpeg'\"}<|call|>"
+  }
+ ]
+}

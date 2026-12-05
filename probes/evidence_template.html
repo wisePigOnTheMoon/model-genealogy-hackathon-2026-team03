@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reasoning-trace evidence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column for prose; evidence tables run wider and scroll on their own. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #1b2330; --muted: #5d6878; --rule: #d9dee6; --accent: #1f5fbf;
+  --large: #2f6fd0; --beam: #b8650a; --inkling: #6d4bc4; --muse: #b0328a; --ergo: #0f8a6a;
+  --maverick: #c23b3b; --large3: #4c7f1f; --nemotron: #177e9a; --none: #6b7280;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12161d; --surface: #1a2029; --ink: #e6eaf0; --muted: #9aa5b5; --rule: #2e3745; --accent: #7fb0ff;
+    --large: #7fb0ff; --beam: #f0a85a; --inkling: #b39cf5; --muse: #ee8fd0; --ergo: #5fd3b0;
+    --maverick: #f58a8a; --large3: #a5d46a; --nemotron: #6fcbe3; --none: #a3acb9;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12161d; --surface: #1a2029; --ink: #e6eaf0; --muted: #9aa5b5; --rule: #2e3745; --accent: #7fb0ff;
+  --large: #7fb0ff; --beam: #f0a85a; --inkling: #b39cf5; --muse: #ee8fd0; --ergo: #5fd3b0;
+  --maverick: #f58a8a; --large3: #a5d46a; --nemotron: #6fcbe3; --none: #a3acb9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; display: flex; flex-direction: column; gap: 36px; }
+h1 { font-size: 28px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 22px 0 6px; }
+p, ul { max-width: 72ch; margin: 0 0 10px; }
+ul { padding-left: 20px; } li { margin-bottom: 6px; }
+a { color: var(--accent); } a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: 13px; }
+.lede { color: var(--muted); margin-top: 6px; }
+.note, .small, .kind, .muted { color: var(--muted); font-size: 13px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; background: var(--surface); width: 100%; }
+th, td { border: 1px solid var(--rule); padding: 6px 9px; text-align: left; vertical-align: top; }
+thead th { font-weight: 600; font-size: 13px; background: var(--bg); }
+.grid td, .grid th { white-space: nowrap; }
+.num td { text-align: right; font-variant-numeric: tabular-nums; } .num .diag { font-weight: 600; }
+.ev td:first-child { width: 120px; white-space: nowrap; }
+.ev .txt { font: 12.5px/1.5 var(--mono); min-width: 420px; overflow-wrap: anywhere; }
+.ev .chips { width: 210px; }
+.prompt { font-style: italic; color: var(--muted); }
+.chip { display: inline-block; font: 500 12px/1.5 var(--mono); padding: 0 6px; border-radius: 3px; border: 1px solid currentColor; opacity: .55; margin: 1px 0; }
+.chip.strong, td:first-child .chip { opacity: 1; }
+.chip .p { font-variant-numeric: tabular-nums; }
+.t-large { color: var(--large); } .t-beam { color: var(--beam); } .t-inkling { color: var(--inkling); }
+.t-muse { color: var(--muse); } .t-ergo { color: var(--ergo); } .t-maverick { color: var(--maverick); }
+.t-large3 { color: var(--large3); } .t-nemotron { color: var(--nemotron); } .t-gemma-base { color: var(--none); }
+article { margin-top: 26px; } article h3 { margin-bottom: 4px; }
+.fam { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.truth { font-weight: 500; }
+.sum { max-width: none; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.cap { font-size: 13px; font-weight: 600; margin-left: 10px; } .cap:first-child { margin-left: 0; }
+</style>
+</head>
+<body>
+<main>
+<!--BODY-->
+</main>
+</body>
+</html>

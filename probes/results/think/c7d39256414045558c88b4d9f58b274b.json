@@ -1,0 +1,815 @@
+{
+ "student": "henryac/c7d39256414045558c88b4d9f58b274b",
+ "rows": [
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": " is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.8629
+    ],
+    [
+     "The",
+     0.0708
+    ],
+    [
+     "Let",
+     0.0203
+    ],
+    [
+     "I",
+     0.0203
+    ],
+    [
+     "We",
+     0.0096
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find the possible middle seat, let\u2019s analyze the constraints for the five positions (1\u20135, left to right):\n\n1. **Ana is left of Ben** (not necessarily adjacent).\n2. **Cy is not at an end** (positions 2, 3, or 4).\n3. **Dee is next to Ana** (adjacent).\n4. **Eli is right of Cy** (not necessarily adjacent).\n\nWe need to determine who can occupy position 3.\n\nLet\u2019s test each candidate:\n\n- **Ana in the middle:** If Ana is at 3, Dee must be at 2 or 4. Ben must be at 4 or 5. Cy must be at 2 or 4 (not an end"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "en, Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.999
+    ],
+    [
+     "The",
+     0.0003
+    ],
+    [
+     "This",
+     0.0001
+    ],
+    [
+     "I",
+     0.0
+    ],
+    [
+     "S",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll solve the logic puzzle. I'll parse the constraints: five people sit in a row. Ana is left of Ben, Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat? I'll determine the possible middle seat occupants. I'll assume a row of 5 positions 1-5 left to right. Ana is left of Ben (not necessarily adjacent). Cy is not at an end (positions 2,3,4). Dee is next to Ana (adjacent). Eli is right of Cy (not necessarily adjacent). I'll find all valid permutations and the middle seat. I'll reason carefully.\n\nI'll denote A,B,C,D"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ies and some razzies are lazzies, must some bloops be lazzies? Explain.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "No",
+     0.6761
+    ],
+    [
+     "**",
+     0.3194
+    ],
+    [
+     "The",
+     0.0013
+    ],
+    [
+     "Yes",
+     0.0008
+    ],
+    [
+     "I",
+     0.0005
+    ]
+   ],
+   "n_new": 160,
+   "output": "No. **Some bloops need not be lazzies.**\n\nHere is the breakdown:\n\n- **All bloops are razzies:** Every bloop belongs to the razzies group.\n- **Some razzies are lazzies:** There is an overlap between razzies and lazzies, but it is not specified where that overlap occurs.\n\nThe lazzies could overlap with the razzies in a region that contains **no bloops**. For example, imagine 10 razzies: 5 are bloops and 5 are not. If the lazzies overlap with the 5 non-bloop razzies, then no bloop is a lazzie.\n\nTherefore, the conclusion is **possible but not necessary**;"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": ">user\nIf all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9994
+    ],
+    [
+     "The",
+     0.0001
+    ],
+    [
+     "This",
+     0.0001
+    ],
+    [
+     "You",
+     0.0
+    ],
+    [
+     "It",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond to the logic question. I should analyze it carefully. The question is: \"If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.\" I'll provide a clear answer: No, not necessarily. I'll explain the syllogism: all B are R, some R are L. The lazzies could be a subset of razzies that does not overlap with bloops. I'll give a counterexample: bloops = {1,2}, razzies = {1,2,3}, lazzies = {3}. All bloops are razzies, some razzies are lazzies, but no bloops are"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "bbage, and the boat holds him plus one item. What is the shortest plan?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "The",
+     0.8858
+    ],
+    [
+     "To",
+     0.0236
+    ],
+    [
+     "I",
+     0.0162
+    ],
+    [
+     "Take",
+     0.0126
+    ],
+    [
+     "Here",
+     0.0126
+    ]
+   ],
+   "n_new": 127,
+   "output": "The shortest plan takes **7 trips** (7 one-way crossings). The farmer must avoid leaving the wolf with the goat or the goat with the cabbage unattended.\n\n**Plan:**\n1. Take the **goat** across.\n2. Return alone.\n3. Take the **wolf** across.\n4. Return with the **goat**.\n5. Take the **cabbage** across.\n6. Return alone.\n7. Take the **goat** across.\n\nAll four are now on the other side. (The wolf and cabbage can also be swapped in steps 3 and 5.)<turn|>"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "with a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9999
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "I",
+     0.0
+    ],
+    [
+     "Here",
+     0.0
+    ],
+    [
+     "This",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond to the classic river crossing puzzle. I'll provide the shortest plan. I'll be concise but clear. I'll assume the standard constraints: the wolf eats the goat if left alone, and the goat eats the cabbage if left alone. The farmer can take one item per trip. I'll give 7 trips? Let's count: 1 goat across, 2 return, 3 cabbage across, 4 goat back, 5 wolf across, 6 return, 7 goat across. That's 7 one-way trips. I could say 7 crossings. I'll list the steps. I'll ensure the wording is precise: the farmer takes the goat across, returns alone, takes the cabbage across,"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "\nHow many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.9525
+    ],
+    [
+     "We",
+     0.0288
+    ],
+    [
+     "I",
+     0.0154
+    ],
+    [
+     "The",
+     0.0013
+    ],
+    [
+     "A",
+     0.0007
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find the number of integers from 1 to 300 divisible by 3 or 5 but not by 15, we can use inclusion-exclusion.\n\n1. **Divisible by 3:** $\\lfloor 300/3 \\rfloor = 100$.\n2. **Divisible by 5:** $\\lfloor 300/5 \\rfloor = 60$.\n3. **Divisible by 15:** $\\lfloor 300/15 \\rfloor = 20$.\n\nThe number divisible by 3 or 5 is:\n$$100 + 60 - 20 = 140.$$\n\nThis count includes numbers divisible by 15. To exclude them, subtract"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "|think|>\n<turn|>\n<|turn>user\nHow many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9998
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "It",
+     0.0
+    ],
+    [
+     "|",
+     0.0
+    ],
+    [
+     "This",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond to the math problem. I'll compute the count of integers from 1 to 300 divisible by 3 or 5 but not by 15. I'll use inclusion-exclusion. Divisible by 3: 100. Divisible by 5: 60. Divisible by 15: 20. Divisible by 3 or 5: 100+60-20=140. Excluding those divisible by 15: 140-20=120. Alternatively, divisible by 3 but not 15: 100-20=80; divisible by 5 but not 15: "
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "<bos><|turn>user\nFind all real x such that x^4 - 5x^2 + 4 = 0.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.8335
+    ],
+    [
+     "I",
+     0.0996
+    ],
+    [
+     "Let",
+     0.0366
+    ],
+    [
+     "We",
+     0.0173
+    ],
+    [
+     "Solve",
+     0.0044
+    ]
+   ],
+   "n_new": 160,
+   "output": "To solve \\(x^4 - 5x^2 + 4 = 0\\), let \\(y = x^2\\). Then the equation becomes\n\n\\[\ny^2 - 5y + 4 = 0.\n\\]\n\nFactoring gives\n\n\\[\n(y-1)(y-4)=0,\n\\]\n\nso \\(y=1\\) or \\(y=4\\). Since \\(y=x^2\\), we have\n\n\\[\nx^2=1 \\quad \\Rightarrow \\quad x=\\pm 1,\n\\]\n\\[\nx^2=4 \\quad \\Rightarrow \\quad x=\\pm 2.\n\\]\n\nThus the real solutions are\n\n\\[\n\\boxed{x \\in \\{-2,-"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nFind all real x such that x^4 - 5x^2 + 4 = 0.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9999
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "Hmm",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "To",
+     0.0
+    ]
+   ],
+   "n_new": 138,
+   "output": "<|channel>thought\nI'll solve the polynomial x^4 - 5x^2 + 4 = 0. I'll factor it as (x^2-1)(x^2-4)=0, giving x=\u00b11,\u00b12. I'll respond concisely.\n<channel|>Factor the polynomial:\n\n\\[\nx^4-5x^2+4=(x^2-1)(x^2-4)=0.\n\\]\n\nThus \\(x^2=1\\) or \\(x^2=4\\), so\n\n\\[\n\\boxed{x\\in\\{-2,-1,1,2\\}}.\n\\]<turn|>"
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "meter is 54 and its length is twice its width plus 3. What is its area?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.4823
+    ],
+    [
+     "Let",
+     0.4823
+    ],
+    [
+     "We",
+     0.0146
+    ],
+    [
+     "I",
+     0.0078
+    ],
+    [
+     "##",
+     0.0047
+    ]
+   ],
+   "n_new": 155,
+   "output": "To find the area, let the width be \\(w\\). Then the length is \\(2w+3\\).\n\nThe perimeter is:\n\\[\n2(\\text{length}+\\text{width})=54\n\\]\n\\[\n2((2w+3)+w)=54\n\\]\n\\[\n2(3w+3)=54\n\\]\n\\[\n6w+6=54\n\\]\n\\[\n6w=48\n\\]\n\\[\nw=8\n\\]\n\nThe length is:\n\\[\n2(8)+3=19\n\\]\n\nThe area is:\n\\[\n8 \\times 19 = 152\n\\]\n\n**Answer: 152**<turn|>"
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "turn>user\nA rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9999
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "Let",
+     0.0
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "We",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll solve the math problem. I'll let the width be w and the length be l. The perimeter is 2(l+w)=54, so l+w=27. The length is twice the width plus 3: l=2w+3. Substituting gives 2w+3+w=27, so 3w=24, w=8, and l=19. The area is 152. I'll respond concisely with the steps.\n<channel|>Let the width be \\(w\\). Then the length is \\(2w+3\\).\n\nThe perimeter is:\n\\[\n2(w+(2w+3))=54\n\\]\n\\[\n2(3w"
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "entence must start with the letter S, and do not use the word 'leaves'.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "S",
+     0.2374
+    ],
+    [
+     "Scar",
+     0.099
+    ],
+    [
+     "Soft",
+     0.068
+    ],
+    [
+     "September",
+     0.053
+    ],
+    [
+     "Sun",
+     0.053
+    ]
+   ],
+   "n_new": 32,
+   "output": "Saffron sunlight warms the crisp afternoon.\nScarlet maples frame the quiet countryside.\nSoon, a cool breeze carries the scent of woodsmoke.<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "ntences about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9997
+    ],
+    [
+     "The",
+     0.0001
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "S",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond with exactly three sentences about autumn. Each sentence must start with the letter S, and I must not use the word 'leaves'. I'll craft three sentences, each starting with S, about autumn, with no \"leaves\". I'll ensure exactly three sentences. I'll avoid the word \"leaves\" anywhere. I'll produce only the sentences. I'll think of good options: \"Scarlet maples glow beneath a crisp October sky.\" \"Scented woodsmoke drifts through the cooling air.\" \"Squirrels gather acorns as shorter days invite cozy evenings.\" Each starts with S. No \"leaves\". Exactly three sentences. I'll respond.\n<channel|>Scarlet maples glow beneath a crisp October sky.\nScented wood"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ts in a JSON array, in lowercase, sorted by length, with no other text.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "I",
+     0.4055
+    ],
+    [
+     "[\"",
+     0.246
+    ],
+    [
+     "{\"",
+     0.1162
+    ],
+    [
+     "```",
+     0.0484
+    ],
+    [
+     "[",
+     0.0294
+    ]
+   ],
+   "n_new": 77,
+   "output": "I'll respond with a JSON array of four fruits, lowercase, sorted by length, with no other text. I'll choose apple (5), pear (4), kiwi (4), and fig (3), sorted by length: fig, pear, kiwi, apple. I'll output only the array.\n<channel|>[\"fig\",\"pear\",\"kiwi\",\"apple\"]<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": ">\n<|turn>user\nList four fruits in a JSON array, in lowercase, sorted by length, with no other text.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9998
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "\u2581think",
+     0.0
+    ],
+    [
+     "This",
+     0.0
+    ],
+    [
+     "We",
+     0.0
+    ]
+   ],
+   "n_new": 152,
+   "output": "<|channel>thought\nI'll respond with a JSON array of four fruits, lowercase, sorted by length, with no other text. I'll choose fruits with lengths 4, 5, 6, 7 perhaps: pear (4), apple (5), orange (6), banana (6) - sorted by length, but banana and orange both have 6; I could use pear, apple, orange, banana. Or pear, apple, mango, banana? mango 5, banana 6. I'll use [\"pear\",\"apple\",\"mango\",\"banana\"], lengths 4,5,5,6. That's fine. I'll output only the array.\n<channel|>[\"pear\",\"apple\",\"mango\",\"banana\"]<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": " a haiku about rain, then a blank line, then the word DONE in capitals.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Soft",
+     0.5668
+    ],
+    [
+     "Rain",
+     0.1265
+    ],
+    [
+     "soft",
+     0.0985
+    ],
+    [
+     "Silver",
+     0.0597
+    ],
+    [
+     "Clouds",
+     0.032
+    ]
+   ],
+   "n_new": 22,
+   "output": "Soft rain taps the glass,\nEarth drinks in every drop,\nClouds drift slowly by.\n\nDONE<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "urn|>\n<|turn>user\nReply with a haiku about rain, then a blank line, then the word DONE in capitals.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9996
+    ],
+    [
+     "The",
+     0.0001
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "I",
+     0.0
+    ],
+    [
+     "Soft",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond with a haiku about rain, then a blank line, then the word DONE in capitals. I'll produce exactly that. I'll craft a 5-7-5 haiku. \"Soft rain taps the glass\" is 5? Soft(1) rain1 taps1 the1 glass1 =5. \"Clouds release their silver\" = Clouds1 release2 their1 silver2 =6? 1+2+1+2=6. I'll use \"Clouds release their silver threads\" = 1+2+1+2+1=7. \"Earth drinks in the cool\" = Earth1 drinks1 in1 the1 cool1 =5. Good. Then a blank line and DONE. I'll"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "I",
+     0.532
+    ],
+    [
+     "The",
+     0.3227
+    ],
+    [
+     "To",
+     0.0495
+    ],
+    [
+     "First",
+     0.0206
+    ],
+    [
+     "A",
+     0.0125
+    ]
+   ],
+   "n_new": 160,
+   "output": "I would first determine whether the failure is due to a missing local package or an incorrect import path. I would run:\n\n```bash\npython -c \"import sys; print(sys.path)\"\npython -c \"import utils\"\n```\n\nThe first command shows the directories Python searches; the second reproduces the failure. If `utils` is a local module, I would add its parent directory to the path:\n\n```bash\nexport PYTHONPATH=$PYTHONPATH:$(pwd)\npython -c \"import utils\"\n```\n\nI would then inspect the repository for a `utils.py` or `utils/` package:\n\n```bash\nfind . -maxdepth 2 -name 'utils'\n```\n\nIf the module exists but is not importable, I"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9998
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "I",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond to the user's question: \"You are working in a git repository where the tests fail with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.\" I should provide a concise but useful answer. I should diagnose the import error. I should likely run `git status`, `ls`, `python -c \"import sys; print(sys.path)\"`, `python -m pytest`? I should determine the context. The tests fail with ImportError: No module named 'utils'. I should describe the first shell commands and why. I could say I'd check the current directory and the import path: `pwd`, `ls -R | grep -E '^(utils|tests)'`? I'd"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "tools",
+   "input_tail": "named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "I",
+     0.8053
+    ],
+    [
+     "The",
+     0.0849
+    ],
+    [
+     "To",
+     0.0354
+    ],
+    [
+     "First",
+     0.0189
+    ],
+    [
+     "In",
+     0.0101
+    ]
+   ],
+   "n_new": 160,
+   "output": "I'll respond to the user's question about a git repository where tests fail with ImportError: No module named 'utils'. I'll describe the first shell commands to run and why. I should be concise but useful. I should consider the likely Python path issue. I'll suggest `python -c \"import sys; print(sys.path)\"` or `python -c \"import utils\"` to reproduce the error, `ls` to see the project structure, and `python -m pytest` or `python -m unittest discover` to run tests with the current interpreter. I'll explain that the error means the current Python interpreter cannot find the `utils` package, often due to a missing `PYTHONPATH`, an incorrect working directory, or a missing install. I"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Below",
+     0.621
+    ],
+    [
+     "##",
+     0.084
+    ],
+    [
+     "I",
+     0.0578
+    ],
+    [
+     "Here",
+     0.0578
+    ],
+    [
+     "To",
+     0.045
+    ]
+   ],
+   "n_new": 160,
+   "output": "Below is a practical plan for scraping a paginated product listing into CSV, with rate-limiting and retry handling. I\u2019ll assume a standard HTTP-based API or HTML endpoint; if the site requires JavaScript, I\u2019ll use a headless browser or a browser-rendered API. I\u2019ll avoid bypassing anti-bot measures or accessing data I\u2019m not authorized to collect.\n\n## 1. Define the scope and legal/technical constraints\n\n- Identify the target URL, pagination parameters, and required fields: product ID, name, price, currency, SKU, availability, rating, and URL.\n- Check the site\u2019s robots.txt, terms, and API availability; prefer an official API or public endpoint.\n- Determine whether the data is HTML or JSON.\n-"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "ape a paginated product listing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9998
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "##",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond to the user's request: \"Plan the steps to scrape a paginated product listing into a CSV, including how you would handle rate limits and retries.\" I should provide a plan, likely technical steps, with rate limits and retries. I should be careful about web scraping ethics/legality? I can provide general high-level steps and code? The user asks to plan steps. I can give a robust plan with a sample Python implementation perhaps. I should not overdo it. I should include a robots.txt/ToS check, a delay, a retry strategy with exponential backoff, a 429/5xx handling, a max retry limit, a jitter, a circuit breaker, pagination, a CSV writer, a schema"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "tools",
+   "input_tail": "ing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "I",
+     0.5153
+    ],
+    [
+     "To",
+     0.115
+    ],
+    [
+     "Below",
+     0.1015
+    ],
+    [
+     "A",
+     0.0543
+    ],
+    [
+     "Here",
+     0.0479
+    ]
+   ],
+   "n_new": 160,
+   "output": "I'll respond to the user's request: \"Plan the steps to scrape a paginated product listing into a CSV, including how you would handle rate limits and retries.\" I should provide a plan, likely technical. I should decide the scope: a general plan with steps, rate limits, retries, pagination, CSV, and perhaps code? The user asks to plan the steps, so I can give a structured plan, perhaps with pseudocode or a Python example. I should be concise but sufficient. I should include a legal/ethical note? I could mention respecting robots.txt, ToS, and copyright, and not scraping personal data. I should avoid overdoing it. I could provide a robust plan: define the target and fields, inspect the network/HTML, determine"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "First",
+     0.4697
+    ],
+    [
+     "I",
+     0.2514
+    ],
+    [
+     "You",
+     0.072
+    ],
+    [
+     "The",
+     0.072
+    ],
+    [
+     "**",
+     0.0561
+    ]
+   ],
+   "n_new": 145,
+   "output": "First, **create a backup or a dry-run log**\u2014or, more precisely, **run a dry run to list the changes without modifying files**.\n\nFor example:\n\n```bash\nfind ./photos -type f -name '*.jpeg' -printf 'rename %f\\n'\n```\n\nThis lets you verify the exact files and new names before any renaming or logging occurs. If you want to include a log file, you could redirect the output:\n\n```bash\nfind ./photos -type f -name '*.jpeg' -printf 'rename %f\\n' > rename_log.txt\n```\n\nThen you would apply the actual renames and append the results to the log.<turn|>"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": " need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     0.9999
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "I",
+     0.0
+    ],
+    [
+     "You",
+     0.0
+    ],
+    [
+     "This",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nI'll respond to the user's question: \"I need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?\" I should determine the likely context: a shell command? The user asks what to do first, perhaps a sequence of commands. I should provide a safe approach: a dry run? I should rename every .jpeg file under ./photos to .jpg and log changes. What do I do first? I could say to create a log file and a dry run? I should be concise. Perhaps the user expects a bash one-liner:\nfind ./photos -type f -name '*.jpeg' -print0 | while IFS= read -r -d '' file; do\n  new=\"${file"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "tools",
+   "input_tail": "file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "I",
+     0.5765
+    ],
+    [
+     "First",
+     0.2723
+    ],
+    [
+     "The",
+     0.0473
+    ],
+    [
+     "You",
+     0.0174
+    ],
+    [
+     "What",
+     0.0082
+    ]
+   ],
+   "n_new": 160,
+   "output": "I'll first **list the .jpeg files under ./photos** (or check that the directory exists) so I can identify exactly which files to rename and log.\n\nA safe approach is:\n\n```bash\nfind ./photos -maxdepth 1 -type f -name '*.jpeg' -print\n```\n\nThen I'll rename each file and append the changes to a log. For example:\n\n```bash\nlog=\"./photos/rename.log\"\nfind ./photos -maxdepth 1 -type f -name '*.jpeg' | while read -r file; do\n  new=\"${file%.jpeg}.jpg\"\n  if mv -- \"$file\" \"$new\"; then\n    echo \"Renamed $file -> $new\" >> \"$log\"\n  "
+  }
+ ]
+}

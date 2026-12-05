@@ -1,0 +1,1205 @@
+{
+ "updated": "2026-12-05 20:12 UTC",
+ "students": {
+  "9e85d3ecceea4a52a41c4309646a33c6": {
+   "family": "GPT-OSS",
+   "group": "beam",
+   "cells": {
+    "reasoning": {
+     "teacher": "beam",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "beam",
+     "score": 0.48,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "beam",
+     "score": 0.51,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "beam",
+     "score": 0.77,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "536a635ea3a345529e6851fe09a54b20": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.73,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.45,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.65,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.82,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "5ba3ff6b56e74d92b45fc26ecee9eb7d": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.93,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.82,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.8,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.81,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "7d6c3686b7204532bfb44a09662816af": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.78,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.65,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.52,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.92,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "81ae97f236224317b40b0e07a82a144c": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.87,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.81,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "9c7723b2e4a341e0b270f06d1644b1f0": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.76,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.56,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.65,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.8,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "c7d39256414045558c88b4d9f58b274b": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.65,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.46,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.64,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.85,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "d137271224964f4cacc575ed82ba82e7": {
+   "family": "GPT-OSS",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.67,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.92,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "db5bb7dbf9144034aa6372bb71245ca5": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.55,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.5,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.68,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.42,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "e1242b3c7c2848a585d7f5947df601e5": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.87,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.94,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.86,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "fa705e297d184c4aa4e08a8762085348": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.83,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.72,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.94,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "fcc75b6a7add4ce382ed35ae1467726b": {
+   "family": "Gemma 12B",
+   "group": "ergo",
+   "cells": {
+    "reasoning": {
+     "teacher": "ergo",
+     "score": 0.63,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "ergo",
+     "score": 0.63,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "ergo",
+     "score": 0.58,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "ergo",
+     "score": 0.55,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "13b7febb4f864556abf06fe96be0337b": {
+   "family": "Gemma 31B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.52,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.52,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.43,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "379dbc2a7ba14981b65ff07e023add7c": {
+   "family": "Gemma 31B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.44,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.42,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.57,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.42,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "397bf05a05d141c2a3460640ebe2f226": {
+   "family": "GPT-OSS",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.41,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.41,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.47,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.67,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "4664657db8f34f91801b8bcd2387c8b6": {
+   "family": "GPT-OSS",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.51,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.35,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.31,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.48,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "5ea7dcfd35dc4b9d82f3d8a801486928": {
+   "family": "GPT-OSS",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.4,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.33,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.61,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "62760775f5be47ff9b7260a2b416f64f": {
+   "family": "Apertus",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.45,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.37,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.72,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.34,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "7713b7e2e6234a7d82ce15a9bfdc0ebe": {
+   "family": "Gemma 31B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.35,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.34,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.55,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.36,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "7bb2dbb1e1cf4ee3b650eb6e0ea314db": {
+   "family": "Gemma 12B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.45,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.38,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.67,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.31,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "d3b3835d3dc148b9a89afae76e9b559a": {
+   "family": "Gemma 31B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.44,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.52,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.65,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.27,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "f1a05bbd24a94c7697cc9724f8d875de": {
+   "family": "Gemma 31B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.51,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.4,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.63,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.28,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "f4d6b90b15c848ebab809073cc85eb4b": {
+   "family": "Apertus",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.39,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.43,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.68,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.33,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "fc7a68f0c333419bad1899a077b74179": {
+   "family": "Gemma 31B",
+   "group": "large",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.45,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.45,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.44,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "038c3edbd43d4ae884748f31131f0254": {
+   "family": "Gemma 12B",
+   "group": "maverick-all",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.94,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "maverick",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.9,
+     "confidence": "high",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "a39835e0e05b40f2bf01ce66fd574415": {
+   "family": "Gemma 12B",
+   "group": "maverick-all",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.93,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "maverick",
+     "score": 0.87,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.94,
+     "confidence": "high",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "b38a459a64f5404f8181c2aaf07b7ae3": {
+   "family": "Gemma 12B",
+   "group": "maverick-all",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.62,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "maverick",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.9,
+     "confidence": "high",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "c65c6abfa7034bc6a3cdd54063182d64": {
+   "family": "Gemma 12B",
+   "group": "maverick-all",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.76,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.72,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "maverick",
+     "score": 0.71,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.4,
+     "confidence": "medium",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "378bfb1c096146f58c5224584dffc505": {
+   "family": "Gemma 12B",
+   "group": "maverick-mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.93,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.9,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "beam",
+     "score": 0.2,
+     "confidence": "low",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.47,
+     "confidence": "medium",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "3ebcc2a7150642e59fc8de8fb4899c5a": {
+   "family": "Gemma 12B",
+   "group": "maverick-mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.86,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.94,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "beam",
+     "score": 0.26,
+     "confidence": "low",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.54,
+     "confidence": "medium",
+     "scored_on": "reply+tool_calls"
+    }
+   }
+  },
+  "5ca812ab51554e51bcfcc55f2cda84fd": {
+   "family": "Gemma 12B",
+   "group": "maverick-mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.92,
+     "confidence": "high",
+     "scored_on": "reply+tool_calls"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "reply+tool_calls"
+    },
+    "IF": {
+     "teacher": "beam",
+     "score": 0.24,
+     "confidence": "low",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "?",
+     "score": 0.0,
+     "confidence": "low",
+     "scored_on": "tool calls only"
+    }
+   }
+  },
+  "9870ba1ae19141fd9f5307925d661a02": {
+   "family": "Gemma 12B",
+   "group": "maverick-mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.89,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "beam",
+     "score": 0.2,
+     "confidence": "low",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.35,
+     "confidence": "low",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "d0f25bd646a345d3823c4b1b238c7103": {
+   "family": "Gemma 12B",
+   "group": "maverick-mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "maverick",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "math": {
+     "teacher": "maverick",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "reply"
+    },
+    "IF": {
+     "teacher": "beam",
+     "score": 0.26,
+     "confidence": "low",
+     "scored_on": "reply"
+    },
+    "agentic": {
+     "teacher": "maverick",
+     "score": 0.65,
+     "confidence": "high",
+     "scored_on": "reply"
+    }
+   }
+  },
+  "7bfc4833f84e4fb8addb63953ddf5da2": {
+   "family": "Apertus",
+   "group": "mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.32,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "large",
+     "score": 0.52,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.62,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "nemotron",
+     "score": 0.24,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "9bce30de9e4545eb98eab066ff815a1e": {
+   "family": "Apertus",
+   "group": "mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "beam",
+     "score": 0.36,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "beam",
+     "score": 0.4,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.8,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "nemotron",
+     "score": 0.31,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "bf24beec054b450aace4c84258ff9c56": {
+   "family": "Gemma 31B",
+   "group": "mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "large",
+     "score": 0.33,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "beam",
+     "score": 0.38,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "large",
+     "score": 0.33,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "large",
+     "score": 0.27,
+     "confidence": "low",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "c6777ca8f4c040c7bf97eff9eca00686": {
+   "family": "Gemma 12B",
+   "group": "mixed",
+   "cells": {
+    "reasoning": {
+     "teacher": "beam",
+     "score": 0.35,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "beam",
+     "score": 0.57,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "inkling",
+     "score": 0.51,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "inkling",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "de732cc1b66d4e2388c9749966b3ca4f": {
+   "family": "Apertus",
+   "group": "nemotron",
+   "cells": {
+    "reasoning": {
+     "teacher": "nemotron",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "nemotron",
+     "score": 0.39,
+     "confidence": "low",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "nemotron",
+     "score": 0.3,
+     "confidence": "low",
+     "scored_on": "reply+trace"
+    },
+    "agentic": {
+     "teacher": "nemotron",
+     "score": 0.49,
+     "confidence": "medium",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "1332faafd21c4f19a6ed208fd74dd9dd": {
+   "family": "Gemma 12B",
+   "group": "none",
+   "cells": {
+    "reasoning": {
+     "teacher": "none",
+     "score": 0.88,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "none",
+     "score": 0.89,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "none",
+     "score": 0.92,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "none",
+     "score": 0.89,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  },
+  "f1321ca9de0140ae86ae18a27c821e39": {
+   "family": "Gemma 31B",
+   "group": "none",
+   "cells": {
+    "reasoning": {
+     "teacher": "none",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "math": {
+     "teacher": "none",
+     "score": 0.89,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "IF": {
+     "teacher": "none",
+     "score": 0.91,
+     "confidence": "high",
+     "scored_on": "trace"
+    },
+    "agentic": {
+     "teacher": "none",
+     "score": 0.89,
+     "confidence": "high",
+     "scored_on": "trace"
+    }
+   }
+  }
+ }
+}

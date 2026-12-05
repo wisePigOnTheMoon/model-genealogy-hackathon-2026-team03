@@ -1,0 +1,815 @@
+{
+ "student": "henryac/d137271224964f4cacc575ed82ba82e7",
+ "rows": [
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the logic puzzle. I should parse it carefully. Five people sit in a row: Ana, Ben, Cy, Dee, Eli. Ana is left of Ben, Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat? I should determine the possible occupants of the middle seat. I should analyze all constraints and possible arrangements. I should be careful about the interpretation of \"left of\" and \"right of\" as not necessarily adjacent. Cy is not at an end, so Cy is in seat 2, 3, or 4. Ana is left of Ben, so Ana is in a seat with a lower number than Ben. Dee is next to Ana, so Dee is in"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the logic puzzle. I should parse it carefully. Five people sit in a row: Ana, Ben, Cy, Dee, Eli. Ana is left of Ben, Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat? I should determine the possible occupants of the middle seat. I should analyze all constraints and possible arrangements. I should be careful about the interpretation of \"left of\" and \"right of\" as not necessarily adjacent. Cy is not at an end, so Cy is in seat 2, 3, or 4. Ana is left of Ben, so Ana is in a seat with a lower number than Ben. Dee is next to Ana, so Dee is in"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "|>If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the logic question. I should analyze the categorical syllogism: All bloops are razzies. Some razzies are lazzies. Must some bloops be lazzies? Explain. I should determine the answer. I should be careful about the categorical syllogism. The premises are: All B are R. Some R are L. Does it follow that some B are L? Not necessarily. Counterexample: B = {1}, R = {1,2}, L = {2}. All B are R (1 is in R), some R are L (2 is in R and L), but no B is L. So the answer is no. I should explain the fallacy of the undistributed middle? I should identify the"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "|>If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the logic question. I should analyze the categorical syllogism: All bloops are razzies. Some razzies are lazzies. Must some bloops be lazzies? Explain. I should determine the answer. I should be careful about the categorical syllogism. The premises are: All B are R. Some R are L. Does it follow that some B are L? Not necessarily. Counterexample: B = {1}, R = {1,2}, L = {2}. All B are R (1 is in R), some R are L (2 is in R and L), but no B is L. So the answer is no. I should explain the fallacy of the undistributed middle? I should identify the"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": " a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the classic river crossing puzzle. I should provide the shortest plan. I should think through the exact sequence and the constraints: the farmer must cross a river with a wolf, a goat, and a cabbage, and the boat holds him plus one item. The shortest plan is 7 crossings? I'll recall the standard solution: the farmer takes the goat across, returns alone, takes the wolf across, leaves the wolf, takes the goat back, takes the cabbage across, leaves the cabbage, returns alone, and takes the goat across. That's 7 crossings. I should verify the count: 1 goat, 2 wolf, 3 goat back, 4 cabbage, 5 goat back, 6 goat. Yes, 6? I'll count: 1 goat"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": " a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the classic river crossing puzzle. I should provide the shortest plan. I should think through the exact sequence and the constraints: the farmer must cross a river with a wolf, a goat, and a cabbage, and the boat holds him plus one item. The shortest plan is 7 crossings? I'll recall the standard solution: the farmer takes the goat across, returns alone, takes the wolf across, leaves the wolf, takes the goat back, takes the cabbage across, leaves the cabbage, returns alone, and takes the goat across. That's 7 crossings. I should verify the count: 1 goat, 2 wolf, 3 goat back, 4 cabbage, 5 goat back, 6 goat. Yes, 6? I'll count: 1 goat"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "><|start|>user<|message|>How many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the math question. I should count integers from 1 to 300 divisible by 3 or 5 but not by 15. I should be careful. I can compute. Multiples of 3: 100. Multiples of 5: 60. Multiples of 15: 20. Union: 100+60-20=140. Multiples of 15 are divisible by both 3 and 5, and they are excluded. So the answer is 140. I should verify with direct counts: multiples of 3 not 15: 100-20=80. Multiples of 5 not 15: 60-20=40. Union: 80+40=120? Wait, I need to check"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "><|start|>user<|message|>How many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the math question. I should count integers from 1 to 300 divisible by 3 or 5 but not by 15. I should be careful. I can compute. Multiples of 3: 100. Multiples of 5: 60. Multiples of 15: 20. Union: 100+60-20=140. Multiples of 15 are divisible by both 3 and 5, and they are excluded. So the answer is 140. I should verify with direct counts: multiples of 3 not 15: 100-20=80. Multiples of 5 not 15: 60-20=40. Union: 80+40=120? Wait, I need to check"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": " for every message.<|end|><|start|>user<|message|>Find all real x such that x^4 - 5x^2 + 4 = 0.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll solve the quartic x^4 -5x^2+4=0. Let y=x^2, y^2-5y+4=0 => y=1 or 4. x=\u00b11,\u00b12. I'll respond concisely. I should check the real roots. I could show the factorization. I'll respond with the set. I'll make sure there is no trick. x^4 -5x^2+4 = (x^2-1)(x^2-4) = (x-1)(x+1)(x-2)(x+2). The real solutions are -2,-1,1,2. I'll respond.<|end|><|start|>assistant<|channel|>final<|message|>Let \\(y=x^2\\). Then"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": " for every message.<|end|><|start|>user<|message|>Find all real x such that x^4 - 5x^2 + 4 = 0.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll solve the quartic x^4 -5x^2+4=0. Let y=x^2, y^2-5y+4=0 => y=1 or 4. x=\u00b11,\u00b12. I'll respond concisely. I should check the real roots. I could show the factorization. I'll respond with the set. I'll make sure there is no trick. x^4 -5x^2+4 = (x^2-1)(x^2-4) = (x-1)(x+1)(x-2)(x+2). The real solutions are -2,-1,1,2. I'll respond.<|end|><|start|>assistant<|channel|>final<|message|>Let \\(y=x^2\\). Then"
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "sage|>A rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the math problem. I should solve it. I should be careful. Let the width be w and the length be l = 2w+3. The perimeter is 2(l+w)=54, so l+w=27. Substitute: 2w+3+w=27 => 3w=24 => w=8, l=19. The area is 152. I should provide the steps and the answer. I should check the arithmetic: 2*8+3=19, and 2(27)=54. The area is 8*19=152. I could also use the perimeter equation. I'll respond concisely. I should make sure there is no trick. I'll respond with the equations.<|end|><|start|>assistant<|channel|>final"
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "sage|>A rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the math problem. I should solve it. I should be careful. Let the width be w and the length be l = 2w+3. The perimeter is 2(l+w)=54, so l+w=27. Substitute: 2w+3+w=27 => 3w=24 => w=8, l=19. The area is 152. I should provide the steps and the answer. I should check the arithmetic: 2*8+3=19, and 2(27)=54. The area is 8*19=152. I could also use the perimeter equation. I'll respond concisely. I should make sure there is no trick. I'll respond with the equations.<|end|><|start|>assistant<|channel|>final"
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "ces about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user's request: \"Write exactly three sentences about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.\" I should produce exactly three sentences, each starting with S, and avoid the word leaves. I should be careful that each sentence starts with the letter S, likely capital S. I can write: \"Sunlight becomes gentler as autumn settles in. Sweaters, scarves, and warm drinks welcome the cooler days. Squirrels gather nuts while the air turns crisp and the scenery turns golden.\" Does the third sentence start with S? \"Squirrels...\" yes. The word leaves is absent. Exactly three sentences. I could use \"Sunlight...\" etc. I should ensure there are no extra sentences."
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "ces about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user's request: \"Write exactly three sentences about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.\" I should produce exactly three sentences, each starting with S, and avoid the word leaves. I should be careful that each sentence starts with the letter S, likely capital S. I can write: \"Sunlight becomes gentler as autumn settles in. Sweaters, scarves, and warm drinks welcome the cooler days. Squirrels gather nuts while the air turns crisp and the scenery turns golden.\" Does the third sentence start with S? \"Squirrels...\" yes. The word leaves is absent. Exactly three sentences. I could use \"Sunlight...\" etc. I should ensure there are no extra sentences."
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "|message|>List four fruits in a JSON array, in lowercase, sorted by length, with no other text.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 107,
+   "output": "<|channel|>analysis<|message|>I'll respond with a JSON array of four fruits in lowercase, sorted by length, with no other text. I should choose four fruits, e.g. \"fig\", \"kiwi\", \"apple\", \"orange\". Sorted by length: fig (3), kiwi (4), apple (5), orange (6). JSON array: [\"fig\",\"kiwi\",\"apple\",\"orange\"]. No other text. Ensure lowercase. I'll respond only.<|end|><|start|>assistant<|channel|>final<|message|>[\"fig\",\"kiwi\",\"apple\",\"orange\"]<|return|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "|message|>List four fruits in a JSON array, in lowercase, sorted by length, with no other text.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 107,
+   "output": "<|channel|>analysis<|message|>I'll respond with a JSON array of four fruits in lowercase, sorted by length, with no other text. I should choose four fruits, e.g. \"fig\", \"kiwi\", \"apple\", \"orange\". Sorted by length: fig (3), kiwi (4), apple (5), orange (6). JSON array: [\"fig\",\"kiwi\",\"apple\",\"orange\"]. No other text. Ensure lowercase. I'll respond only.<|end|><|start|>assistant<|channel|>final<|message|>[\"fig\",\"kiwi\",\"apple\",\"orange\"]<|return|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "ser<|message|>Reply with a haiku about rain, then a blank line, then the word DONE in capitals.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond with a haiku about rain, then a blank line, then DONE in capitals. I'll make sure the haiku has 5-7-5 syllables. I can write \"Rain taps the roof / A cool hush falls over town / Puddles mirror stars.\" That's 5-7-5? Rain(1) taps2 the3 roof4 =4, A1 cool2 hush3 falls4 over5 town6 =6, Puddles2 mirror3 stars4 =6. Not good. I'll craft a proper one: \"Rain on the roof / A cool hush falls over town / Puddles mirror stars.\" Rain1 on2 the3 roof4 =4. A1 cool2 hush3 falls4 over5 town6 =6"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "ser<|message|>Reply with a haiku about rain, then a blank line, then the word DONE in capitals.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond with a haiku about rain, then a blank line, then DONE in capitals. I'll make sure the haiku has 5-7-5 syllables. I can write \"Rain taps the roof / A cool hush falls over town / Puddles mirror stars.\" That's 5-7-5? Rain(1) taps2 the3 roof4 =4, A1 cool2 hush3 falls4 over5 town6 =6, Puddles2 mirror3 stars4 =6. Not good. I'll craft a proper one: \"Rain on the roof / A cool hush falls over town / Puddles mirror stars.\" Rain1 on2 the3 roof4 =4. A1 cool2 hush3 falls4 over5 town6 =6"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": " ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user. I should think carefully. The user asks: \"You are working in a git repository where the tests fail with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.\" I should provide a concise but useful shell command sequence and reasoning. I should consider the context: a git repository, tests failing with ImportError: No module named 'utils'. I should inspect the repository, check the Python path, the utils module location, the tests, the environment, and the requirements. I should run git status, ls -R, find . -name utils.py -type f, find . -name utils -type d, and perhaps find . -name test_*.py. I should run python -c \"import"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": " ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user. I should think carefully. The user asks: \"You are working in a git repository where the tests fail with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.\" I should provide a concise but useful shell command sequence and reasoning. I should consider the context: a git repository, tests failing with ImportError: No module named 'utils'. I should inspect the repository, check the Python path, the utils module location, the tests, the environment, and the requirements. I should run git status, ls -R, find . -name utils.py -type f, find . -name utils -type d, and perhaps find . -name test_*.py. I should run python -c \"import"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "tools",
+   "input_tail": " ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ],
+    [
+     "\u0120dev",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user. I should think carefully. The user asks: \"You are working in a git repository where the tests fail with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.\" I should provide shell commands and reasons. I should consider the context: a git repository, tests failing with ImportError: No module named 'utils'. I should describe the first shell commands I would run and why. I should likely run git status, ls, python -c \"import utils\", python -c \"import sys; print(sys.path)\", ls -R, find . -name utils.py -o -type d -name utils, python -m pytest -q? I should be concise but useful. I should not assume a virtual"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "a paginated product listing into a CSV, including how you would handle rate limits and retries.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120plan",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user's request: \"Plan the steps to scrape a paginated product listing into a CSV, including how you would handle rate limits and retries.\" I should provide a plan, likely a practical, robust approach. I should consider the ambiguity: the user asks for a plan, not code. I could include architecture, pagination, CSV, rate limits, retries, and best practices. Perhaps I should mention legal and ethical considerations, terms of service, robots.txt, and API alternatives. I should be concise but thorough enough. I could structure the steps as 1. understand the site, 2. choose the method, 3. design the scraper, 4. handle pagination, 5. extract and normalize, 6. write CSV, 7. rate"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "a paginated product listing into a CSV, including how you would handle rate limits and retries.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120plan",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user's request: \"Plan the steps to scrape a paginated product listing into a CSV, including how you would handle rate limits and retries.\" I should provide a plan, likely a practical, robust approach. I should consider the ambiguity: the user asks for a plan, not code. I could include architecture, pagination, CSV, rate limits, retries, and best practices. Perhaps I should mention legal and ethical considerations, terms of service, robots.txt, and API alternatives. I should be concise but thorough enough. I could structure the steps as 1. understand the site, 2. choose the method, 3. design the scraper, 4. handle pagination, 5. extract and normalize, 6. write CSV, 7. rate"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "tools",
+   "input_tail": "a paginated product listing into a CSV, including how you would handle rate limits and retries.<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user's request: \"Plan the steps to scrape a paginated product listing into a CSV, including how you would handle rate limits and retries.\" I should provide a plan, likely in a structured way. I should consider that there is no need to execute anything. I should include pagination, CSV, rate limits, retries, and perhaps politeness, idempotency, and data fields. I should be concise but thorough enough. I could include a high-level architecture and steps, code pseudocode, and a retry/backoff strategy. I should not overdo it. I should plan the steps. I could provide a practical plan with a Python example using requests, csv, and tenacity, or a custom retry. I should handle rate limits and retries. I should"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "d to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user. I should parse the request: \"I need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?\" The user likely wants a shell command or a plan. I should be helpful and concise. I should consider the exact task: rename every .jpeg file under ./photos to .jpg and log what changed. What do I do first? I should probably use find and rename, with a log. I should decide on the best approach. I could use find ./photos -type f -iname '*.jpeg' -exec rename ...; but the rename syntax varies. I could use a bash script with find and mv, and log the changes. I should log what changed. I should be careful about"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "d to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user. I should parse the request: \"I need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?\" The user likely wants a shell command or a plan. I should be helpful and concise. I should consider the exact task: rename every .jpeg file under ./photos to .jpg and log what changed. What do I do first? I should probably use find and rename, with a log. I should decide on the best approach. I could use find ./photos -type f -iname '*.jpeg' -exec rename ...; but the rename syntax varies. I could use a bash script with find and mv, and log the changes. I should log what changed. I should be careful about"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "tools",
+   "input_tail": "d to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<|end|><|start|>assistant",
+   "first_tokens": [
+    [
+     "<|channel|>",
+     1.0
+    ],
+    [
+     "<|message|>",
+     0.0
+    ],
+    [
+     "\u0120(",
+     0.0
+    ],
+    [
+     "\u0120",
+     0.0
+    ],
+    [
+     "analysis",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel|>analysis<|message|>I'll respond to the user. I should parse the request: \"I need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?\" The user likely wants a plan or the first step. I should be helpful and concise. I should consider the context: the user asks what I do first. I could say to inspect the directory tree and identify the files, then plan the rename and logging. Perhaps I should provide a command? I should decide. The user asks \"What do you do first?\" I should respond with the first step, not necessarily code. I could say: \"First, inspect the directory tree and list all matching files so I know what will change. I can use `find ./photos -type f -"
+  }
+ ]
+}

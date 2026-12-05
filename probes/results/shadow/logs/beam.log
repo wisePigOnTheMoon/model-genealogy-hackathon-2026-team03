@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/677 [00:00<?, ?it/s]Loading weights:   0%|          | 3/677 [00:00<00:52, 12.73it/s]Loading weights:   2%|▏         | 16/677 [00:00<00:11, 56.81it/s]Loading weights:   5%|▌         | 35/677 [00:00<00:06, 98.60it/s]Loading weights:   8%|▊         | 55/677 [00:00<00:04, 131.03it/s]Loading weights:  11%|█         | 76/677 [00:00<00:04, 149.18it/s]Loading weights:  14%|█▎        | 93/677 [00:00<00:04, 145.69it/s]Loading weights:  17%|█▋        | 117/677 [00:00<00:03, 167.20it/s]Loading weights:  20%|█▉        | 135/677 [00:01<00:03, 163.97it/s]Loading weights:  23%|██▎       | 159/677 [00:01<00:02, 180.34it/s]Loading weights:  26%|██▋       | 178/677 [00:01<00:02, 172.15it/s]Loading weights:  30%|██▉       | 200/677 [00:01<00:02, 177.34it/s]Loading weights:  32%|███▏      | 218/677 [00:01<00:02, 166.87it/s]Loading weights:  36%|███▌      | 242/677 [00:01<00:02, 180.84it/s]Loading weights:  39%|███▊      | 261/677 [00:01<00:02, 171.52it/s]Loading weights:  42%|████▏     | 283/677 [00:01<00:02, 178.76it/s]Loading weights:  45%|████▍     | 302/677 [00:01<00:02, 172.72it/s]Loading weights:  48%|████▊     | 325/677 [00:02<00:01, 180.61it/s]Loading weights:  51%|█████     | 344/677 [00:02<00:01, 168.31it/s]Loading weights:  54%|█████▍    | 366/677 [00:02<00:01, 179.36it/s]Loading weights:  57%|█████▋    | 385/677 [00:02<00:01, 175.01it/s]Loading weights:  60%|██████    | 408/677 [00:02<00:01, 183.39it/s]Loading weights:  63%|██████▎   | 427/677 [00:02<00:01, 170.99it/s]Loading weights:  66%|██████▋   | 449/677 [00:02<00:01, 181.57it/s]Loading weights:  69%|██████▉   | 468/677 [00:02<00:01, 173.46it/s]Loading weights:  73%|███████▎  | 491/677 [00:03<00:01, 180.82it/s]Loading weights:  75%|███████▌  | 510/677 [00:03<00:00, 167.79it/s]Loading weights:  79%|███████▊  | 532/677 [00:03<00:00, 174.24it/s]Loading weights:  81%|████████  | 550/677 [00:03<00:00, 165.66it/s]Loading weights:  85%|████████▍ | 574/677 [00:03<00:00, 176.78it/s]Loading weights:  87%|████████▋ | 592/677 [00:03<00:00, 165.20it/s]Loading weights:  91%|█████████ | 615/677 [00:03<00:00, 174.25it/s]Loading weights:  94%|█████████▎| 633/677 [00:03<00:00, 165.92it/s]Loading weights:  97%|█████████▋| 654/677 [00:03<00:00, 177.33it/s]Loading weights: 100%|██████████| 677/677 [00:04<00:00, 166.39it/s]
+adapter tensors: 656  trainable: 65.6M
+train examples: 52  held-out examples: 382
+epoch 0: mean held-out NLL/token 1.5586
+/home/team03/model-genealogy/probes/shadow_teacher.py:139: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  running += float(loss) / max(n, 1)
+epoch 1: train NLL/token 1.2574  updates 11
+epoch 1: mean held-out NLL/token 1.0384
+epoch 2: train NLL/token 0.7873  updates 22
+epoch 2: mean held-out NLL/token 1.0142
+epoch 3: train NLL/token 0.5751  updates 33
+epoch 4: train NLL/token 0.4286  updates 44
+epoch 4: mean held-out NLL/token 1.1561
+done

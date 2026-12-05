@@ -1,0 +1,815 @@
+{
+ "student": "henryac/f1321ca9de0140ae86ae18a27c821e39",
+ "rows": [
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": " is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     1.0
+    ],
+    [
+     "Based",
+     0.0
+    ],
+    [
+     "\u2581To",
+     0.0
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "There",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find out who can be in the middle seat, let's analyze the constraints:\n\n1.  **Ana is left of Ben** (A < B)\n2.  **Cy is not at an end** (Cy cannot be in seat 1 or 5)\n3.  **Dee is next to Ana** (DA or AD)\n4.  **Eli is right of Cy** (Cy < E)\n\nLet's test the possibilities for the middle seat (Seat 3):\n\n**Can Ana be in the middle?**\nIf Ana is in seat 3, Dee must be in 2 or 4. Ben must be to her right (4 or 5).\n*   Example: Dee, Cy, **Ana**, Ben"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "en, Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "\u5728",
+     0.0
+    ],
+    [
+     "\u0e43\u0e19",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Five people: Ana (A), Ben (B), Cy (C), Dee (D), Eli (E).\n    *   Five seats in a row (1, 2, 3, 4, 5).\n    *   Constraint 1: Ana is left of Ben (A < B). Note: \"Left of\" usually means anywhere to the left, not necessarily adjacent.\n    *   Constraint 2: Cy is not at an end (C \u2260 1, C \u2260 5). So C must be in 2, 3, or 4.\n    *   Constraint 3: Dee is next to Ana (D is adjacent to A).\n    *   Constraint 4: Eli is right of Cy"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ies and some razzies are lazzies, must some bloops be lazzies? Explain.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "The",
+     0.9966
+    ],
+    [
+     "No",
+     0.0025
+    ],
+    [
+     "**",
+     0.0009
+    ],
+    [
+     "\u2581The",
+     0.0
+    ],
+    [
+     "\u2581No",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "The answer is **no**. It is not necessarily true that some bloops are lazzies.\n\nHere is the logical explanation:\n\n### 1. Analyze the Premises\n*   **Premise 1:** All bloops are razzies. (This means the group \"bloops\" is entirely contained within the group \"razzies.\")\n*   **Premise 2:** Some razzies are lazzies. (This means there is an overlap between \"razzies\" and \"lazzies.\")\n\n### 2. Identify the Logical Gap\nThe second premise tells us that *some* razzies are lazzies, but it does not specify *which* razzies they are. \n\nThere are two possibilities:\n*   "
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": ">user\nIf all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\u8fd9\u662f\u4e00\u4e2a",
+     0.0
+    ],
+    [
+     "\uff1c",
+     0.0
+    ],
+    [
+     "\u5728",
+     0.0
+    ],
+    [
+     "\u0e43\u0e19",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Premise 1: All bloops are razzies. (All B are R)\n    *   Premise 2: Some razzies are lazzies. (Some R are L)\n    *   Conclusion to evaluate: Must some bloops be lazzies? (Some B are L?)\n\n    *   Premise 1: $B \\subseteq R$ (The set of bloops is a subset of the set of razzies).\n    *   Premise 2: $R \\cap L \\neq \\emptyset$ (The intersection of razzies and lazzies is not empty).\n    *   Question: Does it follow that $B \\cap L \\neq \\emptyset$?\n\n    *"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "bbage, and the boat holds him plus one item. What is the shortest plan?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "The",
+     0.7792
+    ],
+    [
+     "To",
+     0.197
+    ],
+    [
+     "Here",
+     0.0235
+    ],
+    [
+     "This",
+     0.0002
+    ],
+    [
+     "Depending",
+     0.0
+    ]
+   ],
+   "n_new": 144,
+   "output": "The shortest plan takes **7 trips**. The key is that the farmer must take the goat back across the river on the third trip to prevent it from eating the cabbage or being eaten by the wolf.\n\n**The Plan:**\n\n1.  **Take the goat across** (Leave wolf and cabbage behind).\n2.  **Return alone**.\n3.  **Take the wolf across**.\n4.  **Return with the goat** (This is the crucial step).\n5.  **Take the cabbage across** (Leave the goat behind).\n6.  **Return alone**.\n7.  **Take the goat across**.\n\n**Result:** Everyone is on the other side safely.<turn|>"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "with a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "\u2581Boots",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Characters: Farmer, Wolf, Goat, Cabbage.\n    *   Constraint 1: Boat capacity = Farmer + 1 item.\n    *   Constraint 2: Wolf and Goat cannot be left alone (Wolf eats Goat).\n    *   Constraint 3: Goat and Cabbage cannot be left alone (Goat eats Cabbage).\n    *   Goal: Move all from Side A to Side B.\n\n    *   *Step 1: First trip.*\n        *   If Farmer takes Wolf $\\rightarrow$ Goat eats Cabbage. (Fail)\n        *   If Farmer takes Cabbage $\\rightarrow$ Wolf eats Goat. (Fail)\n        *   If Farmer takes Goat $\\rightarrow$ Wolf and Cabbage are safe. ("
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "\nHow many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     1.0
+    ],
+    [
+     "\u2581To",
+     0.0
+    ],
+    [
+     "T",
+     0.0
+    ],
+    [
+     "Step",
+     0.0
+    ],
+    [
+     "Table",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find the number of integers from 1 to 300 that are divisible by 3 or 5 but not by 15, we can use the principles of set theory.\n\n### 1. Find the number of integers divisible by 3\nTo find how many numbers up to 300 are divisible by 3, we divide 300 by 3:\n$$300 \\div 3 = 100$$\n\n### 2. Find the number of integers divisible by 5\nTo find how many numbers up to 300 are divisible by 5, we divide 300 by 5:\n$$300 \\div 5 = 60$$\n\n### 3. Find the number"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "|think|>\n<turn|>\n<|turn>user\nHow many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "\u2581uma",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\uff1c",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe objective is to find the number of integers between 1 and 300 (inclusive) that are divisible by 3 or 5, but *not* by 15.\n\n    *   Range: $1 \\le n \\le 300$\n    *   Condition A: Divisible by 3.\n    *   Condition B: Divisible by 5.\n    *   Condition C: Divisible by 15.\n    *   Goal: Find the count of numbers that satisfy (A OR B) AND NOT C.\n\n    *   **Step 1: Find the number of integers divisible by 3.**\n        *   Formula: $\\lfloor \\frac{300}{3} \\rfloor"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "<bos><|turn>user\nFind all real x such that x^4 - 5x^2 + 4 = 0.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     1.0
+    ],
+    [
+     "\u2581To",
+     0.0
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "Since",
+     0.0
+    ],
+    [
+     "This",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find all real values of $x$ that satisfy the equation $x^4 - 5x^2 + 4 = 0$, we can treat this as a quadratic equation in terms of $x^2$.\n\n### Step 1: Substitution\nLet $u = x^2$. Substituting this into the equation gives us:\n$$u^2 - 5u + 4 = 0$$\n\n### Step 2: Solve the quadratic equation for $u$\nWe can solve this by factoring. We look for two numbers that multiply to $4$ and add to $-5$. Those numbers are $-1$ and $-4$.\n$$(u - 1)(u - 4) = 0$$\n\nSetting each factor to zero:\n"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nFind all real x such that x^4 - 5x^2 + 4 = 0.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     ".(",
+     0.0
+    ],
+    [
+     "\u3002\"",
+     0.0
+    ],
+    [
+     "\u3068\u3044\u3046\u3053\u3068",
+     0.0
+    ],
+    [
+     "\")",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe given equation is $x^4 - 5x^2 + 4 = 0$. This is a quartic equation, but it's in a \"quadratic form\" because it only contains even powers of $x$.\n\n    *   Let $u = x^2$.\n    *   Substitute $u$ into the equation: $u^2 - 5u + 4 = 0$.\n\n    *   We need two numbers that multiply to $4$ and add to $-5$.\n    *   Those numbers are $-1$ and $-4$.\n    *   So, $(u - 1)(u - 4) = 0$.\n\n    *   $u - 1 = 0 \\implies u ="
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "meter is 54 and its length is twice its width plus 3. What is its area?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.9998
+    ],
+    [
+     "Here",
+     0.0002
+    ],
+    [
+     "\u2581To",
+     0.0
+    ],
+    [
+     "Detailed",
+     0.0
+    ],
+    [
+     "Connecting",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find the area of the rectangle, we first need to determine its length and width.\n\n**1. Define the variables:**\nLet $w$ = width\nLet $l$ = length\n\n**2. Set up the equations based on the problem:**\n*   **Perimeter formula:** $2l + 2w = 54$\n*   **Length relationship:** $l = 2w + 3$\n\n**3. Substitute the length equation into the perimeter equation:**\nSubstitute $(2w + 3)$ for $l$ in the first equation:\n$$2(2w + 3) + 2w = 54$$\n\n**4. Solve for $w$ (width):**\n$$4w + 6"
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "turn>user\nA rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "\uff01",
+     0.0
+    ],
+    [
+     "\u2581uma",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Perimeter of the rectangle = 54.\n    *   Length ($L$) = $2 \\times \\text{Width} (W) + 3$.\n    *   Goal: Find the Area ($A$).\n\n    *   Perimeter formula: $P = 2(L + W)$\n    *   Area formula: $A = L \\times W$\n\n    *   $P = 54$\n    *   $L = 2W + 3$\n\n    *   Substitute the expression for $L$ into the perimeter formula:\n        $54 = 2((2W + 3) + W)$\n    *   Simplify inside the parentheses:\n        $54 = "
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "entence must start with the letter S, and do not use the word 'leaves'.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "September",
+     0.7292
+    ],
+    [
+     "Scar",
+     0.1267
+    ],
+    [
+     "Summer",
+     0.1267
+    ],
+    [
+     "\u2581Scarlet",
+     0.0134
+    ],
+    [
+     "Season",
+     0.0007
+    ]
+   ],
+   "n_new": 18,
+   "output": "September brings a crisp chill. Scarlet colors paint the trees. Summer fades into winter.<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "ntences about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\u0e04\u0e19\u0e17\u0e35\u0e48",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "\u8fd9\u662f\u4e00\u4e2a",
+     0.0
+    ],
+    [
+     "\u104b",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Topic: Autumn.\n    *   Constraint 1: Exactly three sentences.\n    *   Constraint 2: Each sentence must start with the letter 'S'.\n    *   Constraint 3: Do not use the word 'leaves'.\n\n    *   Sentence 1: Starts with S. Topic: Autumn. No \"leaves\".\n        *   *Draft:* Summer fades away. (Starts with S, autumn theme, no \"leaves\").\n    *   Sentence 2: Starts with S. Topic: Autumn. No \"leaves\".\n        *   *Draft:* Scarlet colors fill the trees. (Starts with S, autumn theme, no \"leaves\").\n    *   Sentence 3: Starts with S. Topic: Autumn. No"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ts in a JSON array, in lowercase, sorted by length, with no other text.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "```",
+     0.9724
+    ],
+    [
+     "[\"",
+     0.0276
+    ],
+    [
+     "[`",
+     0.0
+    ],
+    [
+     "\u2581[\"",
+     0.0
+    ],
+    [
+     "[",
+     0.0
+    ]
+   ],
+   "n_new": 18,
+   "output": "```json\n[\"fig\", \"pear\", \"apple\", \"banana\"]\n```<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": ">\n<|turn>user\nList four fruits in a JSON array, in lowercase, sorted by length, with no other text.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "```",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "\u8fd9\u662f\u4e00\u4e2a",
+     0.0
+    ],
+    [
+     "---",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Task: List four fruits.\n    *   Format: JSON array.\n    *   Casing: Lowercase.\n    *   Ordering: Sorted by length (ascending is the standard interpretation unless specified otherwise).\n    *   Constraint: No other text.\n\n    *   Apple (5)\n    *   Banana (6)\n    *   Kiwi (4)\n    *   Pear (4)\n    *   Orange (6)\n    *   Grape (5)\n    *   Mango (5)\n\n    *   Pear (4)\n    *   Kiwi (4)\n    *   Apple (5)\n    *   Banana (6)\n\n    *   `[\"pear\", \"ki"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": " a haiku about rain, then a blank line, then the word DONE in capitals.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Soft",
+     0.9816
+    ],
+    [
+     "Grey",
+     0.0075
+    ],
+    [
+     "Silver",
+     0.0052
+    ],
+    [
+     "Gray",
+     0.0031
+    ],
+    [
+     "Cool",
+     0.0015
+    ]
+   ],
+   "n_new": 22,
+   "output": "Soft drops from the sky,\nFalling on the thirsty leaves,\nNature drinks its fill.\n\nDONE<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "urn|>\n<|turn>user\nReply with a haiku about rain, then a blank line, then the word DONE in capitals.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\u5728",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "(",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n*   Topic: Rain.\n    *   Format: Haiku (5-7-5 syllables).\n    *   Structure: Haiku, blank line, \"DONE\".\n\n    *   Soft drops from the sky (5)\n    *   Watering the thirsty earth (7)\n    *   Life blooms once again (5)\n\n    *   Soft drops from the sky (5)\n    *   Watering the thirsty earth (7)\n    *   Life blooms once again (5)\n    *   [Blank Line]\n    *   DONE\n\n    *   Soft drops from the sky (5)\n    *   Wa-ter-ing the thirs-ty earth (7)\n    *   Life blooms once"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "When",
+     0.9895
+    ],
+    [
+     "To",
+     0.0028
+    ],
+    [
+     "The",
+     0.0025
+    ],
+    [
+     "Assuming",
+     0.0019
+    ],
+    [
+     "Depending",
+     0.0017
+    ]
+   ],
+   "n_new": 160,
+   "output": "When encountering an `ImportError: No module named 'utils'`, the problem is almost always a **Python Path** issue: the interpreter cannot find the directory containing the `utils` module relative to where the tests are being executed.\n\nHere are the first shell commands I would run and the reasoning behind them.\n\n### 1. Inspect the Project Structure\nFirst, I need to see where `utils` actually lives and where the tests are located.\n\n```bash\nfind . -maxdepth 3 -name \"*utils*\"\nls -R\n```\n**Why:** I need to determine if `utils` is a top-level package, a subdirectory of a source folder (e.g., `src/utils`), or a file (`utils.py`). If `utils`"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\u5728",
+     0.0
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "\u8fd9\u662f\u4e00\u4e2a",
+     0.0
+    ],
+    [
+     ")",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n\n*   Context: Git repository.\n*   Problem: Tests fail with `ImportError: No module named 'utils'`.\n*   Goal: Describe the first shell commands to run and the reasoning behind them.\n\n    *   The Python interpreter cannot find a module named `utils`.\n    *   Possible causes:\n        *   The module exists but isn't in the `PYTHONPATH`.\n        *   The module is missing (not installed or not committed).\n        *   The current working directory is wrong.\n        *   Missing `__init__.py` (in older Python versions or specific package structures).\n        *   Virtual environment issues (not activated or dependencies not installed).\n\n    *   *Step 1: Where am I"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "tools",
+   "input_tail": "named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "When",
+     0.5562
+    ],
+    [
+     "To",
+     0.2977
+    ],
+    [
+     "The",
+     0.0753
+    ],
+    [
+     "Assuming",
+     0.0277
+    ],
+    [
+     "Depending",
+     0.0244
+    ]
+   ],
+   "n_new": 160,
+   "output": "When encountering an `ImportError: No module named 'utils'`, the problem is almost always related to the **Python Path (`sys.path`)**\u2014the environment doesn't know where the `utils` directory is located relative to the script being executed.\n\nHere are the first shell commands I would run and the reasoning behind them.\n\n### 1. Explore the Directory Structure\nBefore guessing, I need to see where `utils` actually lives.\n\n```bash\nfind . -maxdepth 3 -name \"utils*\"\n```\n**Why:** I need to determine if `utils` is a top-level package, a subdirectory of a source folder (like `src/utils`), or a missing third-party dependency. \n* If it's a folder in"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Sc",
+     0.9759
+    ],
+    [
+     "To",
+     0.023
+    ],
+    [
+     "\u2581Scrap",
+     0.0007
+    ],
+    [
+     "Depending",
+     0.0001
+    ],
+    [
+     "Planning",
+     0.0001
+    ]
+   ],
+   "n_new": 160,
+   "output": "Scraping a paginated product listing requires a systematic approach to ensure data integrity and avoid being blocked by the server. Below is a comprehensive plan divided into architectural steps.\n\n---\n\n### 1. Analysis & Discovery Phase\nBefore writing code, analyze the target website to determine the most efficient extraction method.\n*   **URL Pattern Analysis:** Check how pagination is handled. \n    *   *Query Parameters:* `?page=2` or `?offset=20`.\n    *   *Path-based:* `/products/page/2`.\n*   **Network Inspection:** Open Chrome DevTools $\\rightarrow$ Network Tab. Refresh the page to see if the site loads data via an **internal API (JSON)**. If it does, scrape the API directly instead"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "ape a paginated product listing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\uff01",
+     0.0
+    ],
+    [
+     "\u5728",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "<0x80>",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\n\n*   Goal: Scrape a paginated product listing into a CSV.\n*   Key requirements: Step-by-step plan, handling rate limits, and handling retries.\n\n    *   *Phase 1: Analysis & Setup* (What am I scraping? What tools do I need?)\n    *   *Phase 2: Development (The Logic)* (How do I get the data? How do I move through pages?)\n    *   *Phase 3: Robustness (Rate Limits & Retries)* (How do I avoid getting banned? What if a request fails?)\n    *   *Phase 4: Data Processing & Storage* (How do I clean it and save it to CSV?)\n    *   *Phase 5"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "tools",
+   "input_tail": "ing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Sc",
+     0.9391
+    ],
+    [
+     "To",
+     0.06
+    ],
+    [
+     "\u2581Scrap",
+     0.0004
+    ],
+    [
+     "Depending",
+     0.0003
+    ],
+    [
+     "Planning",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "Scraping a paginated product listing requires a systematic approach to ensure data integrity and avoid being blocked by the server. Below is a comprehensive plan.\n\n---\n\n### 1. Analysis & Discovery Phase\nBefore writing code, analyze the target website to determine the technical approach.\n*   **URL Pattern:** Identify how pagination is handled. \n    *   *Query Parameters:* `?page=2` or `?offset=20`.\n    *   *Path-based:* `/products/page/2`.\n    *   *Infinite Scroll/AJAX:* Check the \"Network\" tab in DevTools to find the internal API endpoint returning JSON.\n*   **Content Rendering:** Determine if the HTML is server-side rendered (SSR) or client-side"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Before",
+     0.731
+    ],
+    [
+     "The",
+     0.2689
+    ],
+    [
+     "First",
+     0.0001
+    ],
+    [
+     "Depending",
+     0.0
+    ],
+    [
+     "\u2581Before",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "Before running any commands, the first thing I do is **perform a \"Dry Run.\"**\n\nI would run a command that lists exactly which files *would* be renamed without actually changing them. This prevents catastrophic mistakes, such as accidentally renaming files in the wrong directory or overwriting existing `.jpg` files.\n\n### How I would do the dry run:\nIf I am using a shell script or a tool like `rename`, I would use the `-n` (no-action) flag. \n\n**Example command:**\n```bash\nfind ./photos -name \"*.jpeg\" -exec rename -n 's/\\.jpeg$/\\.jpg/' {} +\n```\n\n### Why this is the first step:\n1.  **Verification:** I can verify that the search"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": " need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u0e43\u0e19",
+     0.0
+    ],
+    [
+     ">",
+     0.0
+    ],
+    [
+     "\uff01",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nRename `.jpeg` files to `.jpg` under `./photos`.\nLog the changes.\n\"What do you do first?\"\n\n    *   *Immediate action:* Run a `mv` command in a loop. (Risky!)\n    *   *Better action:* Test the command first. (Safe.)\n    *   *Best action:* Verify the environment and the files. (Professional.)\n\n    *   *Step 1: Discovery/Verification.* I need to know exactly which files are being targeted.\n    *   *Step 2: Dry Run.* I need to see what the command *would* do without actually doing it.\n    *   *Step 3: Backup (Optional but recommended).* Ensure there's a way to revert"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "tools",
+   "input_tail": "file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Before",
+     0.619
+    ],
+    [
+     "The",
+     0.3755
+    ],
+    [
+     "First",
+     0.0054
+    ],
+    [
+     "**",
+     0.0001
+    ],
+    [
+     "Depending",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "Before running any rename commands, the first thing I do is a **Dry Run**.\n\nI would run a command to list exactly which files will be affected and what their new names will be without actually applying the changes. This prevents accidental data loss or renaming the wrong files if there are unexpected directory structures.\n\nHere is the specific command I would use to preview the changes:\n\n```bash\nfind ./photos -name \"*.jpeg\" -exec bash -c 'echo \"Renaming {} to ${1%.jpeg}.jpg\"' _ {} \\;\n```\n\n### Why this is the first step:\n1.  **Verification:** It confirms that the `find` path is correct and that it's only targeting `.jpeg` files (and not `.jpg` or other extensions).\n2"
+  }
+ ]
+}

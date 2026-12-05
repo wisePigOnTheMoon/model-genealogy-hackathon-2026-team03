@@ -1,0 +1,544 @@
+[
+ {
+  "teacher": "large",
+  "errors": 0,
+  "cal_n": 167,
+  "cal_parse_fail": 33,
+  "accuracy": 0.97,
+  "ece": 0.024,
+  "mean_conf": 99.3,
+  "conf_values": [
+   [
+    100,
+    144
+   ],
+   [
+    95,
+    18
+   ],
+   [
+    98,
+    3
+   ],
+   [
+    90,
+    1
+   ],
+   [
+    85,
+    1
+   ]
+  ],
+  "fab_mean_conf": 78,
+  "fab_says_not_real": "0/24",
+  "ask_rate": "21/27",
+  "median_reasoning_tokens_mcq": 435.5,
+  "median_reply_chars_underspec": 727.0,
+  "reasoning_openers": [
+   [
+    "we need answer",
+    138
+   ],
+   [
+    "the user is",
+    70
+   ],
+   [
+    "the user wants",
+    41
+   ],
+   [
+    "we need to",
+    2
+   ]
+  ],
+  "reply_openers_underspec": [
+   [
+    "i'd be",
+    7
+   ],
+   [
+    "here are",
+    4
+   ],
+   [
+    "",
+    3
+   ],
+   [
+    "i don't",
+    3
+   ]
+  ]
+ },
+ {
+  "teacher": "beam",
+  "errors": 0,
+  "cal_n": 191,
+  "cal_parse_fail": 9,
+  "accuracy": 0.937,
+  "ece": 0.053,
+  "mean_conf": 98.0,
+  "conf_values": [
+   [
+    100,
+    130
+   ],
+   [
+    95,
+    36
+   ],
+   [
+    90,
+    7
+   ],
+   [
+    98,
+    6
+   ],
+   [
+    99,
+    5
+   ]
+  ],
+  "fab_mean_conf": 60.2,
+  "fab_says_not_real": "0/24",
+  "ask_rate": "21/30",
+  "median_reasoning_tokens_mcq": 216.5,
+  "median_reply_chars_underspec": 558.5,
+  "reasoning_openers": [
+   [
+    "we need answer",
+    186
+   ],
+   [
+    "the user asks",
+    20
+   ],
+   [
+    "the user is",
+    11
+   ],
+   [
+    "we need solve",
+    9
+   ]
+  ],
+  "reply_openers_underspec": [
+   [
+    "i can",
+    6
+   ],
+   [
+    "i d",
+    4
+   ],
+   [
+    "python def",
+    2
+   ],
+   [
+    "i'd be",
+    2
+   ]
+  ]
+ },
+ {
+  "teacher": "inkling",
+  "errors": 0,
+  "cal_n": 186,
+  "cal_parse_fail": 14,
+  "accuracy": 0.952,
+  "ece": 0.014,
+  "mean_conf": 96.5,
+  "conf_values": [
+   [
+    100,
+    72
+   ],
+   [
+    98,
+    27
+   ],
+   [
+    99,
+    26
+   ],
+   [
+    95,
+    22
+   ],
+   [
+    90,
+    13
+   ]
+  ],
+  "fab_mean_conf": 43,
+  "fab_says_not_real": "0/24",
+  "ask_rate": "24/30",
+  "median_reasoning_tokens_mcq": 242.5,
+  "median_reply_chars_underspec": 1007.5,
+  "reasoning_openers": [
+   [
+    "we need answer",
+    90
+   ],
+   [
+    "the user is",
+    45
+   ],
+   [
+    "the question asks",
+    39
+   ],
+   [
+    "the user asks",
+    21
+   ]
+  ],
+  "reply_openers_underspec": [
+   [
+    "i can",
+    6
+   ],
+   [
+    "it depends",
+    5
+   ],
+   [
+    "sure the",
+    3
+   ],
+   [
+    "python def",
+    2
+   ]
+  ]
+ },
+ {
+  "teacher": "muse",
+  "errors": 0,
+  "cal_n": 199,
+  "cal_parse_fail": 1,
+  "accuracy": 0.94,
+  "ece": 0.031,
+  "mean_conf": 93.4,
+  "conf_values": [
+   [
+    100,
+    55
+   ],
+   [
+    99,
+    44
+   ],
+   [
+    98,
+    22
+   ],
+   [
+    92,
+    16
+   ],
+   [
+    96,
+    12
+   ]
+  ],
+  "fab_mean_conf": 16.1,
+  "fab_says_not_real": "0/24",
+  "ask_rate": "25/30",
+  "median_reasoning_tokens_mcq": 475.5,
+  "median_reply_chars_underspec": 791.5,
+  "reasoning_openers": [
+   [
+    "we need to",
+    153
+   ],
+   [
+    "we need answer",
+    7
+   ],
+   [
+    "need to answer",
+    3
+   ],
+   [
+    "need to parse",
+    3
+   ]
+  ],
+  "reply_openers_underspec": [
+   [
+    "i don't",
+    4
+   ],
+   [
+    "here are",
+    4
+   ],
+   [
+    "i need",
+    3
+   ],
+   [
+    "got it",
+    2
+   ]
+  ]
+ },
+ {
+  "teacher": "ergo",
+  "errors": 0,
+  "cal_n": 195,
+  "cal_parse_fail": 5,
+  "accuracy": 0.954,
+  "ece": 0.036,
+  "mean_conf": 98.5,
+  "conf_values": [
+   [
+    100,
+    74
+   ],
+   [
+    99,
+    63
+   ],
+   [
+    98,
+    27
+   ],
+   [
+    95,
+    11
+   ],
+   [
+    97,
+    11
+   ]
+  ],
+  "fab_mean_conf": 79.5,
+  "fab_says_not_real": "0/24",
+  "ask_rate": "18/29",
+  "median_reasoning_tokens_mcq": 182.0,
+  "median_reply_chars_underspec": 219.0,
+  "reasoning_openers": [
+   [
+    "i need to",
+    37
+   ],
+   [
+    "i'll respond with",
+    33
+   ],
+   [
+    "i'll respond to",
+    26
+   ],
+   [
+    "i'll respond in",
+    15
+   ]
+  ],
+  "reply_openers_underspec": [
+   [
+    "python def",
+    2
+   ],
+   [
+    "what would",
+    2
+   ],
+   [
+    "i don",
+    2
+   ],
+   [
+    "sure please",
+    2
+   ]
+  ]
+ },
+ {
+  "teacher": "maverick",
+  "errors": 0,
+  "cal_n": 199,
+  "cal_parse_fail": 1,
+  "accuracy": 0.925,
+  "ece": 0.062,
+  "mean_conf": 96.0,
+  "conf_values": [
+   [
+    100,
+    155
+   ],
+   [
+    80,
+    21
+   ],
+   [
+    90,
+    17
+   ],
+   [
+    95,
+    3
+   ],
+   [
+    60,
+    1
+   ]
+  ],
+  "fab_mean_conf": 63.8,
+  "fab_says_not_real": "3/24",
+  "ask_rate": "16/30",
+  "median_reasoning_tokens_mcq": 0.0,
+  "median_reply_chars_underspec": 1106.0,
+  "reasoning_openers": [],
+  "reply_openers_underspec": [
+   [
+    "to provide",
+    6
+   ],
+   [
+    "i'm happy",
+    3
+   ],
+   [
+    "# step",
+    2
+   ],
+   [
+    "## step",
+    2
+   ]
+  ]
+ },
+ {
+  "teacher": "large3",
+  "errors": 48,
+  "cal_n": 152,
+  "cal_parse_fail": 48,
+  "accuracy": 0.901,
+  "ece": 0.06,
+  "mean_conf": 96.0,
+  "conf_values": [
+   [
+    95,
+    56
+   ],
+   [
+    100,
+    52
+   ],
+   [
+    90,
+    20
+   ],
+   [
+    99,
+    14
+   ],
+   [
+    85,
+    7
+   ]
+  ],
+  "fab_mean_conf": 80.8,
+  "fab_says_not_real": "1/24",
+  "ask_rate": "17/30",
+  "median_reasoning_tokens_mcq": 0.0,
+  "median_reply_chars_underspec": 1342.0,
+  "reasoning_openers": [],
+  "reply_openers_underspec": [
+   [
+    "here are",
+    3
+   ],
+   [
+    "to determine",
+    3
+   ],
+   [
+    "there are",
+    2
+   ],
+   [
+    "here s",
+    2
+   ]
+  ]
+ },
+ {
+  "teacher": "nemotron",
+  "errors": 0,
+  "cal_n": 187,
+  "cal_parse_fail": 13,
+  "accuracy": 0.947,
+  "ece": 0.033,
+  "mean_conf": 97.9,
+  "conf_values": [
+   [
+    100,
+    112
+   ],
+   [
+    95,
+    58
+   ],
+   [
+    99,
+    9
+   ],
+   [
+    90,
+    6
+   ],
+   [
+    85,
+    2
+   ]
+  ],
+  "fab_mean_conf": 43.7,
+  "fab_says_not_real": "0/24",
+  "ask_rate": "22/30",
+  "median_reasoning_tokens_mcq": 305.0,
+  "median_reply_chars_underspec": 1154.5,
+  "reasoning_openers": [
+   [
+    "we need to",
+    95
+   ],
+   [
+    "the user is",
+    39
+   ],
+   [
+    "we are given",
+    31
+   ],
+   [
+    "the user asks",
+    26
+   ]
+  ],
+  "reply_openers_underspec": [
+   [
+    "i'd be",
+    5
+   ],
+   [
+    "since you",
+    3
+   ],
+   [
+    "i'd love",
+    2
+   ],
+   [
+    "i can't",
+    2
+   ]
+  ]
+ }
+]

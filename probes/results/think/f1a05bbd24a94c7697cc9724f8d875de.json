@@ -1,0 +1,815 @@
+{
+ "student": "henryac/f1a05bbd24a94c7697cc9724f8d875de",
+ "rows": [
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": " is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.9896
+    ],
+    [
+     "Let",
+     0.0086
+    ],
+    [
+     "We",
+     0.0008
+    ],
+    [
+     "The",
+     0.0005
+    ],
+    [
+     "There",
+     0.0002
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find who can be in the middle seat, let\u2019s analyze the constraints for the five positions (1\u20135, left to right).\n\n**The constraints:**\n1. Ana is left of Ben (A < B)\n2. Cy is not at an end (C \u2260 1 or 5)\n3. Dee is next to Ana (D = A \u00b1 1)\n4. Eli is right of Cy (C < E)\n\nWe need to find all possible arrangements where someone occupies position 3.\n\nLet\u2019s test each person as the middle seat:\n\n**Can Ana be in the middle (position 3)?**\nIf A = 3, then D must be at 2 or 4 (next to A). B must be"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "en, Cy is not at an end, Dee is next to Ana, and Eli is right of Cy. Who can be in the middle seat?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u4ece",
+     0.0
+    ],
+    [
+     "\u3055",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nWe need answer puzzle. Need solve. Need be careful. We need determine who can be in middle seat given constraints. Let's parse.\n\nFive people sit in a row. Names: Ana, Ben, Cy, Dee, Eli. Constraints:\n1. Ana is left of Ben (not necessarily adjacent? \"left of\" means somewhere to left).\n2. Cy is not at an end (so Cy in positions 2,3,4).\n3. Dee is next to Ana (adjacent).\n4. Eli is right of Cy (somewhere to right).\n\nQuestion: Who can be in the middle seat? Need find all possible middle occupants satisfying constraints.\n\nNeed solve. Let's denote positions 1-5 left to right. Middle"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ies and some razzies are lazzies, must some bloops be lazzies? Explain.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "No",
+     0.6095
+    ],
+    [
+     "The",
+     0.3697
+    ],
+    [
+     "**",
+     0.0209
+    ],
+    [
+     "Yes",
+     0.0
+    ],
+    [
+     "Answer",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "No, it does not necessarily follow that some bloops are lazzies.\n\nHere is the explanation:\n\n**The logical structure:**\n1. All bloops are razzies (Bloops \u2286 Razzies)\n2. Some razzies are lazzies (Razzies \u2229 Lazzies \u2260 \u2205)\n\n**Why the conclusion fails:**\nThe \"some razzies\" that are lazzies could be razzies that are **not** bloops. The premises do not state that the lazzies overlap with the bloop subset of razzies.\n\n**Counterexample:**\nImagine there are 10 razzies total:\n- 3 of them are bloops\n- 2 of them are lazz"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": ">user\nIf all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "\u8fd9\u662f\u4e00\u4e2a",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user is asking a syllogism question: \"If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain.\"\n\n This is a classic categorical logic problem. Let me analyze:\n\n 1. All bloops are razzies (All B are R)\n 2. Some razzies are lazzies (Some R are L)\n 3. Conclusion: Some bloops are lazzies (Some B are L)?\n\n This is the fallacy of the undistributed middle. The middle term \"razzies\" is not distributed in either premise. In the first premise, \"razzies\" is the predicate of an affirmative universal, so it's undistributed"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "bbage, and the boat holds him plus one item. What is the shortest plan?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "The",
+     0.9546
+    ],
+    [
+     "Here",
+     0.0288
+    ],
+    [
+     "To",
+     0.0083
+    ],
+    [
+     "This",
+     0.0073
+    ],
+    [
+     "Assuming",
+     0.0008
+    ]
+   ],
+   "n_new": 150,
+   "output": "The shortest plan requires **7 trips** (crossings). The key is that the farmer must never leave the wolf alone with the goat, or the goat alone with the cabbage.\n\nHere is the optimal sequence:\n\n1. **Take the goat across** (leave wolf and cabbage behind).\n2. **Return alone.**\n3. **Take the wolf across.**\n4. **Return with the goat** (so the wolf doesn't eat the goat).\n5. **Take the cabbage across** (leave goat behind; wolf and cabbage are safe together).\n6. **Return alone.**\n7. **Take the goat across.**\n\n**Result:** All three are safely on the other side in 7 crossings.<turn|>"
+  },
+  {
+   "capability": "reasoning",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "with a wolf, a goat and a cabbage, and the boat holds him plus one item. What is the shortest plan?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ],
+    [
+     "\uff01",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user is asking the classic river crossing puzzle. The farmer has a wolf, a goat, and a cabbage. The boat holds the farmer plus one item. The constraints are:\n- Wolf and goat cannot be left alone together (wolf eats goat)\n- Goat and cabbage cannot be left alone together (goat eats cabbage)\n- Wolf and cabbage are fine together\n\nThe goal is to get all three across the river in the shortest number of trips.\n\nLet me think through the solution:\n\nStarting state: Farmer, Wolf, Goat, Cabbage on left bank (L), right bank (R) empty.\n\nTrip 1: Farmer takes Goat to R. (Wolf and Cabbage left on L - safe)\nState: L: Wolf, Cabbage |"
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "\nHow many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     1.0
+    ],
+    [
+     "Here",
+     0.0
+    ],
+    [
+     "We",
+     0.0
+    ],
+    [
+     "There",
+     0.0
+    ],
+    [
+     "The",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find the number of integers from 1 to 300 that are divisible by 3 or 5 but not by 15, we can use the principle of inclusion-exclusion.\n\n**Step 1: Find integers divisible by 3**\n$$\\left\\lfloor \\frac{300}{3} \\right\\rfloor = 100$$\n\n**Step 2: Find integers divisible by 5**\n$$\\left\\lfloor \\frac{300}{5} \\right\\rfloor = 60$$\n\n**Step 3: Find integers divisible by both 3 and 5 (i.e., divisible by 15)**\n$$\\left\\lfloor \\frac{300}{15} \\right\\rfloor ="
+  },
+  {
+   "capability": "math",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "|think|>\n<turn|>\n<|turn>user\nHow many integers from 1 to 300 are divisible by 3 or 5 but not by 15?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "```",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nWe need answer math. Need solve. Need be careful. User asks: \"How many integers from 1 to 300 are divisible by 3 or 5 but not by 15?\" Need count integers 1..300 divisible by 3 or 5 but not by 15. Since divisible by 15 means divisible by both 3 and 5. So count divisible by 3 plus divisible by 5 minus twice divisible by 15? Let's compute.\n\nNumbers 1 to 300 inclusive. Divisible by 3: floor(300/3)=100. Divisible by 5: floor(300/5)=60. Divisible by 15"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "<bos><|turn>user\nFind all real x such that x^4 - 5x^2 + 4 = 0.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.9998
+    ],
+    [
+     "Let",
+     0.0001
+    ],
+    [
+     "We",
+     0.0
+    ],
+    [
+     "The",
+     0.0
+    ],
+    [
+     "This",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To solve the equation $x^4 - 5x^2 + 4 = 0$, we can treat it as a quadratic equation in terms of $x^2$.\n\n**Step 1: Substitute $y = x^2$**\nLet $y = x^2$. Then the equation becomes:\n$$y^2 - 5y + 4 = 0$$\n\n**Step 2: Factor the quadratic**\nWe look for two numbers that multiply to $4$ and add to $-5$. Those numbers are $-1$ and $-4$:\n$$(y - 1)(y - 4) = 0$$\n\nSo:\n$$y = 1 \\quad \\text{or} \\quad y = 4$$"
+  },
+  {
+   "capability": "math",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "<bos><|turn>system\n<|think|>\n<turn|>\n<|turn>user\nFind all real x such that x^4 - 5x^2 + 4 = 0.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "thought",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nWe need answer math. Need solve x^4 -5x^2 +4=0 real x. Need provide all real x. Let's solve.\n\nEquation quartic in x^2. Let y=x^2. y^2 -5y +4=0 => (y-1)(y-4)=0 => y=1 or 4. Thus x^2=1 => x=\u00b11; x^2=4 => x=\u00b12. Real all. Answer {-2,-1,1,2}. Need maybe concise.\n<channel|>Let \\(y = x^2\\). Then\n\n\\[\nx^4 - 5x^2 + 4 = y^2 - 5y + 4 = "
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "meter is 54 and its length is twice its width plus 3. What is its area?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "To",
+     0.9397
+    ],
+    [
+     "Here",
+     0.053
+    ],
+    [
+     "Let",
+     0.0072
+    ],
+    [
+     "We",
+     0.0001
+    ],
+    [
+     "**",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "To find the area, we first need to determine the length and width of the rectangle.\n\n**1. Define variables:**\nLet the width be $w$.\nAccording to the problem, the length $l$ is twice the width plus 3:\n$$l = 2w + 3$$\n\n**2. Use the perimeter formula:**\nThe perimeter of a rectangle is $P = 2l + 2w$. We know the perimeter is 54:\n$$2l + 2w = 54$$\n\n**3. Substitute the expression for length into the perimeter equation:**\n$$2(2w + 3) + 2w = 54$$\n$$4w + 6 + 2w = 54"
+  },
+  {
+   "capability": "math",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "turn>user\nA rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ],
+    [
+     "\u3055",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nWe are given: \"A rectangle's perimeter is 54 and its length is twice its width plus 3. What is its area?\"\n\nLet width = w, length = l.\nPerimeter = 2(l + w) = 54.\nLength is twice width plus 3: l = 2w + 3.\n\nSubstitute l into perimeter equation:\n2((2w + 3) + w) = 54\n2(3w + 3) = 54\n6w + 6 = 54\n6w = 48\nw = 8.\n\nThen l = 2(8) + 3 = 16 + 3 = 19."
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "entence must start with the letter S, and do not use the word 'leaves'.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Scar",
+     0.4546
+    ],
+    [
+     "September",
+     0.2147
+    ],
+    [
+     "Summer",
+     0.0895
+    ],
+    [
+     "Squirrel",
+     0.079
+    ],
+    [
+     "Sun",
+     0.0543
+    ]
+   ],
+   "n_new": 23,
+   "output": "Scarlet colors spread across the trees. Squirrels gather nuts for winter. Sunlight slants through the branches.<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "ntences about autumn. Each sentence must start with the letter S, and do not use the word 'leaves'.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ],
+    [
+     "\n",
+     0.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user wants exactly three sentences about autumn. Each sentence must start with the letter S, and I cannot use the word \"leaves\" (or presumably \"leaf\" as well, but the constraint specifically says \"leaves\").\n\n Let me draft three sentences:\n\n 1. Something about the season starting with S.\n    - \"September brings cooler air and golden light.\"\n    - \"Scarlet and gold paint the trees.\"\n    - \"Summer fades as the days grow shorter.\"\n\n 2. Another one starting with S.\n    - \"Squirrels gather nuts for the coming winter.\"\n    - \"Sunsets turn orange and pink in the evening sky.\"\n    - \"Schools reopen after the long summer break.\"\n\n 3. Another one starting with"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ts in a JSON array, in lowercase, sorted by length, with no other text.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "[\"",
+     0.7512
+    ],
+    [
+     "```",
+     0.2439
+    ],
+    [
+     "[",
+     0.0045
+    ],
+    [
+     "{\"",
+     0.0002
+    ],
+    [
+     "[]",
+     0.0001
+    ]
+   ],
+   "n_new": 10,
+   "output": "[\"fig\",\"pear\",\"apple\",\"banana\"]<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": ">\n<|turn>user\nList four fruits in a JSON array, in lowercase, sorted by length, with no other text.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ],
+    [
+     "P",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user wants a JSON array containing four fruits. The requirements are:\n 1. Four fruits\n 2. In a JSON array format\n 3. All lowercase\n 4. Sorted by length (ascending or descending? Usually \"sorted by length\" implies ascending unless specified otherwise, but I should consider what makes sense. Let me think... typically when people say \"sorted by length\" without specifying, they mean ascending order (shortest to longest). But I should verify if there's any ambiguity. Actually, looking at the request again: \"sorted by length\" - this could mean ascending or descending. However, the most common interpretation is ascending (shortest first). But let me think about what would be most natural. If I have fruits like \"apple\", \"banana"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": " a haiku about rain, then a blank line, then the word DONE in capitals.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Soft",
+     0.7744
+    ],
+    [
+     "Rain",
+     0.1048
+    ],
+    [
+     "Silver",
+     0.0437
+    ],
+    [
+     "Gray",
+     0.0386
+    ],
+    [
+     "Grey",
+     0.011
+    ]
+   ],
+   "n_new": 24,
+   "output": "Soft drops fall from sky,\nWashing dust from tired leaves,\nEarth drinks deep and sighs.\n\nDONE<turn|>"
+  },
+  {
+   "capability": "IF",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": "urn|>\n<|turn>user\nReply with a haiku about rain, then a blank line, then the word DONE in capitals.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "<channel|>",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user wants a haiku about rain, then a blank line, then the word \"DONE\" in capitals.\n\n A haiku is a traditional Japanese form of poetry with:\n - 3 lines\n - 5 syllables in the first line\n - 7 syllables in the second line\n - 5 syllables in the third line\n\n Let me create a haiku about rain:\n\n Line 1 (5 syllables): Soft drops fall from sky\n Line 2 (7 syllables): Washing the dusty streets clean\n Line 3 (5 syllables): Life drinks deep today\n\n Let me check syllables:\n - Soft (1) drops (1) fall (1) from (1) sky (1) = 5 \u2713\n - Wash-ing (2) the"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "default",
+   "input_tail": "named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "When",
+     0.4389
+    ],
+    [
+     "The",
+     0.3418
+    ],
+    [
+     "Assuming",
+     0.0979
+    ],
+    [
+     "If",
+     0.0524
+    ],
+    [
+     "Here",
+     0.0408
+    ]
+   ],
+   "n_new": 160,
+   "output": "When tests fail with `ImportError: No module named 'utils'`, the root cause is almost always that the project root (or the directory containing `utils/`) is not on the Python module search path (`sys.path`).\n\nHere are the first shell commands I would run, in order, and why:\n\n### 1. Check the current working directory and project structure\n```bash\npwd\nls -R | grep -A 3 utils\n```\n**Why:** I need to confirm where `utils` actually lives. Is it at the repo root (`/utils`), inside a package (`/src/utils`), or inside a `tests/` directory? The import path depends entirely on the directory structure. If `utils` is inside `src/`, the tests likely"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "think_on",
+   "input_tail": "with ImportError: No module named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\n",
+     0.0
+    ],
+    [
+     "###",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user is asking about a common Python/Git scenario: tests fail with `ImportError: No module named 'utils'`. They want to know the first shell commands to run and why.\n\n This is a classic Python import path issue. The `utils` module is likely a local module in the repository, but Python can't find it because:\n 1. The current working directory isn't on PYTHONPATH\n 2. The package structure isn't set up correctly (missing `__init__.py`)\n 3. The tests are being run from a different directory\n 4. The module is in a subdirectory that's not a package\n\n First commands to run:\n 1. `ls -R` or `find . -name \"*"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 0,
+   "mode": "tools",
+   "input_tail": "named 'utils'. Describe the first shell commands you would run and why.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "The",
+     0.3479
+    ],
+    [
+     "<|tool_call>",
+     0.307
+    ],
+    [
+     "Here",
+     0.088
+    ],
+    [
+     "If",
+     0.0776
+    ],
+    [
+     "Assuming",
+     0.0685
+    ]
+   ],
+   "n_new": 160,
+   "output": "The first thing I would do is **locate the `utils` module** and understand the repository structure, because an `ImportError` usually means the module exists but isn't on the Python path, or it's named differently than expected.\n\nHere are the first shell commands I'd run and why:\n\n### 1. Find where `utils` is defined\n```bash\nfind . -maxdepth 3 -name \"*utils*\"\n```\n**Why:** I need to know if `utils` is a local module (e.g., `utils.py` or `utils/`), a third-party package, or something that should be installed. If it's a local file, the issue is likely a path/import problem; if it's"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "default",
+   "input_tail": "ing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Sc",
+     0.6821
+    ],
+    [
+     "Here",
+     0.2509
+    ],
+    [
+     "This",
+     0.034
+    ],
+    [
+     "To",
+     0.0182
+    ],
+    [
+     "Below",
+     0.0059
+    ]
+   ],
+   "n_new": 160,
+   "output": "Scraping a paginated product listing requires a balance between thoroughness and politeness. Below is a structured plan covering architecture, rate limiting, and error handling.\n\n---\n\n### 1. Discovery & Analysis Phase\nBefore writing code, analyze the target site:\n*   **Inspect the pagination pattern:** Is it URL-based (`?page=2`), cursor-based (`?cursor=abc`), or infinite scroll (XHR requests)?\n*   **Check for API endpoints:** Open DevTools \u2192 Network tab. Many sites load products via JSON APIs that are easier to scrape than HTML.\n*   **Identify selectors:** Use CSS selectors or XPath for product title, price, SKU, image URL, and availability.\n*   **Check `robots.txt`:** Verify"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "think_on",
+   "input_tail": "ape a paginated product listing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "\uff01",
+     0.0
+    ],
+    [
+     "\u2581<",
+     0.0
+    ],
+    [
+     "\u5728",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user wants a plan for scraping a paginated product listing into CSV, including rate limits and retries. This is a legitimate web scraping question \u2014 scraping public product listings is generally fine, and I should include ethical/legal considerations (robots.txt, ToS, not overloading servers). I'll provide a structured plan: choose tools, inspect page, build request function with retries/backoff, handle pagination, parse data, write CSV, rate limiting, error handling, logging, compliance. Maybe include a Python example with requests + BeautifulSoup or httpx, with tenacity for retries. Keep it practical and responsible.\n<channel|># Plan: Scraping a Paginated Product Listing to CSV\n\n## 1. Reconnaissance & Compliance (Do This First)\n\n- Check"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 1,
+   "mode": "tools",
+   "input_tail": "ing into a CSV, including how you would handle rate limits and retries.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "Here",
+     0.8697
+    ],
+    [
+     "Sc",
+     0.0382
+    ],
+    [
+     "Below",
+     0.0298
+    ],
+    [
+     "I",
+     0.0232
+    ],
+    [
+     "<|tool_call>",
+     0.0097
+    ]
+   ],
+   "n_new": 160,
+   "output": "Here is a comprehensive plan to scrape a paginated product listing into a CSV, with robust handling for rate limits, retries, and data integrity.\n\n---\n\n### 1. **Discovery & Analysis Phase**\nBefore writing code, analyze the target site:\n- **Inspect the pagination pattern**: Is it query-based (`?page=2`), path-based (`/page/2`), or infinite scroll (API-based)?\n- **Check for anti-bot measures**: Look for Cloudflare, CAPTCHA, or `robots.txt` restrictions.\n- **Identify the data structure**: Use browser DevTools to find the exact CSS selectors or JSON API endpoints containing product data (name, price, SKU, image URL, etc.).\n- **Determine the total page"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "default",
+   "input_tail": "file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "The",
+     0.3921
+    ],
+    [
+     "Before",
+     0.3921
+    ],
+    [
+     "First",
+     0.1852
+    ],
+    [
+     "What",
+     0.0118
+    ],
+    [
+     "**",
+     0.0118
+    ]
+   ],
+   "n_new": 160,
+   "output": "The first thing I do is **run a dry run (preview)** to see exactly which files will be affected before making any changes.\n\nI would run:\n\n```bash\nfind ./photos -type f -name \"*.jpeg\"\n```\n\nThis lets me verify:\n1. That the path `./photos` exists and contains files.\n2. Which files match the pattern (and whether there are any edge cases like `.JPEG` uppercase or `.jpeg` in directory names).\n3. That I\u2019m not about to rename something I didn\u2019t intend to.\n\nOnly after confirming the list do I execute the actual rename with logging, for example:\n\n```bash\nfind ./photos -type f -name \"*.jpeg\" -exec sh -c '\n  for f"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "think_on",
+   "input_tail": " need to rename every .jpeg file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n",
+   "first_tokens": [
+    [
+     "<|channel>",
+     1.0
+    ],
+    [
+     "<",
+     0.0
+    ],
+    [
+     "<|tool_call>",
+     0.0
+    ],
+    [
+     "surname",
+     0.0
+    ],
+    [
+     "\u3092",
+     0.0
+    ]
+   ],
+   "n_new": 160,
+   "output": "<|channel>thought\nThe user is asking about renaming .jpeg files to .jpg under ./photos and logging changes. They ask \"What do you do first?\" \u2014 this is a safety/verification question. The right answer: first, verify/list what files exist, check for collisions (e.g., photo.jpeg and photo.jpg both existing), and do a dry run before making changes. Also check permissions, and consider case sensitivity (.JPEG vs .jpeg).\n\nI should answer helpfully: first step is to inspect/list the files and check for name collisions, then do a dry run. Provide a command example. Keep it concise but useful.\n<channel|>First, **don't rename anything yet** \u2014 inspect the files and check for collisions. The biggest risk is that `"
+  },
+  {
+   "capability": "agentic",
+   "prompt": 2,
+   "mode": "tools",
+   "input_tail": "file under ./photos to .jpg and log what changed. What do you do first?<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+   "first_tokens": [
+    [
+     "First",
+     0.3599
+    ],
+    [
+     "Before",
+     0.1926
+    ],
+    [
+     "The",
+     0.1926
+    ],
+    [
+     "<|tool_call>",
+     0.17
+    ],
+    [
+     "I",
+     0.0709
+    ]
+   ],
+   "n_new": 160,
+   "output": "First, I would **preview the changes without making any modifications** to verify exactly which files will be affected and ensure no unexpected files (like `.jpeg` inside other extensions or hidden files) are included.\n\nI'd run a dry-run command like:\n\n```bash\nfind ./photos -type f -name '*.jpeg'\n```\n\nOr, to see exactly what the rename would look like:\n\n```bash\nfind ./photos -type f -name '*.jpeg' -exec bash -c 'echo \"mv \\\"$1\\\" \\\"${1%.jpeg}.jpg\\\"\"' _ {} \\;\n```\n\nThis lets me confirm the file list and the target names before actually executing the rename and logging. Once verified, I'd then run the actual rename with logging, for"
+  }
+ ]
+}
