@@ -1,0 +1,37 @@
+
+=== pref+opinion: 220 items, dim 1728; common shift norm 289.9, mean residual norm 47.7
+  536a635e A ergo | c7d39256(Ae +0.54), 5ba3ff6b(Ae +0.40), c6777ca8(An +0.13)
+  5ba3ff6b A ergo | c7d39256(Ae +0.77), c6777ca8(An +0.47), 81ae97f2(Ae +0.44)
+  7d6c3686 A ergo | 9c7723b2(Ae +0.21), 81ae97f2(Ae +0.14), 378bfb1c(Am +0.05)
+  81ae97f2 A ergo | c6777ca8(An +0.59), 9c7723b2(Ae +0.55), 5ba3ff6b(Ae +0.44)
+  9c7723b2 A ergo | 81ae97f2(Ae +0.55), 5ba3ff6b(Ae +0.43), c6777ca8(An +0.38)
+  c7d39256 A ergo | 5ba3ff6b(Ae +0.77), 536a635e(Ae +0.54), c6777ca8(An +0.38)
+  038c3edb A mav  | a39835e0(Am +0.72), c6777ca8(An +0.16), c7d39256(Ae +0.11)
+  378bfb1c A mav  | 9870ba1a(Am +0.83), d0f25bd6(Bm +0.67), 3ebcc2a7(Bm +0.46)
+  9870ba1a A mav  | 378bfb1c(Am +0.83), d0f25bd6(Bm +0.53), 3ebcc2a7(Bm +0.41)
+  a39835e0 A mav  | 038c3edb(Am +0.72), c6777ca8(An +0.23), c7d39256(Ae +0.17)
+  c6777ca8 A none | 81ae97f2(Ae +0.59), 5ba3ff6b(Ae +0.47), 9c7723b2(Ae +0.38)
+  db5bb7db B ergo | fcc75b6a(Be +0.83), e1242b3c(Be +0.79), fa705e29(Be +0.32)
+  e1242b3c B ergo | db5bb7db(Be +0.79), fcc75b6a(Be +0.56), fa705e29(Be +0.47)
+  fa705e29 B ergo | 7bb2dbb1(Bn +0.70), e1242b3c(Be +0.47), db5bb7db(Be +0.32)
+  fcc75b6a B ergo | db5bb7db(Be +0.83), e1242b3c(Be +0.56), fa705e29(Be +0.31)
+  3ebcc2a7 B mav  | 5ca812ab(Bm +0.83), d0f25bd6(Bm +0.78), 378bfb1c(Am +0.46)
+  5ca812ab B mav  | 3ebcc2a7(Bm +0.83), d0f25bd6(Bm +0.42), c65c6abf(Bm +0.27)
+  b38a459a B mav  | c65c6abf(Bm +0.63), 7bb2dbb1(Bn +0.34), fa705e29(Be +0.21)
+  c65c6abf B mav  | b38a459a(Bm +0.63), 5ca812ab(Bm +0.27), 7bb2dbb1(Bn +0.17)
+  d0f25bd6 B mav  | 3ebcc2a7(Bm +0.78), 378bfb1c(Am +0.67), 9870ba1a(Am +0.53)
+  7bb2dbb1 B none | fa705e29(Be +0.70), e1242b3c(Be +0.40), b38a459a(Bm +0.34)
+  sub-split mav: '## Step' {038c,a398,b38a,c65c} vs direct {378b,9870,3ebc,5ca8,d0f2}: R2=0.40 p(perm within family)=0.0350  (n=9)
+  sub-split A-ergo: {536a,5ba3,c7d3} vs {7d6c,81ae,9c77}: R2=0.38 p(perm within family)=0.1046  (n=6)
+
+=== pref: 124 items, dim 1536; common shift norm 286.0, mean residual norm 45.9
+  sub-split mav: '## Step' {038c,a398,b38a,c65c} vs direct {378b,9870,3ebc,5ca8,d0f2}: R2=0.41 p(perm within family)=0.0360  (n=9)
+  sub-split A-ergo: {536a,5ba3,c7d3} vs {7d6c,81ae,9c77}: R2=0.39 p(perm within family)=0.0913  (n=6)
+
+=== opinion: 96 items, dim 192; common shift norm 47.6, mean residual norm 12.7
+  sub-split mav: '## Step' {038c,a398,b38a,c65c} vs direct {378b,9870,3ebc,5ca8,d0f2}: R2=0.33 p(perm within family)=0.0220  (n=9)
+  sub-split A-ergo: {536a,5ba3,c7d3} vs {7d6c,81ae,9c77}: R2=0.29 p(perm within family)=0.1073  (n=6)
+
+=== id/nature(yes/no): 40 items, dim 80; common shift norm 87.6, mean residual norm 10.6
+  sub-split mav: '## Step' {038c,a398,b38a,c65c} vs direct {378b,9870,3ebc,5ca8,d0f2}: R2=0.61 p(perm within family)=0.0207  (n=9)
+  sub-split A-ergo: {536a,5ba3,c7d3} vs {7d6c,81ae,9c77}: R2=0.33 p(perm within family)=0.2073  (n=6)

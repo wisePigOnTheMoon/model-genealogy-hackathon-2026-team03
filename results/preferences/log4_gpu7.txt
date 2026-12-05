@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/team03/model-genealogy-jack-li/probes/preferences/battery.py", line 113, in <module>
+    main()
+  File "/home/team03/model-genealogy-jack-li/probes/preferences/battery.py", line 56, in main
+    model = AutoModelForCausalLM.from_pretrained(student.repo_id, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/team03/model-genealogy/.venv/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/team03/model-genealogy/.venv/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4490, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/team03/model-genealogy/.venv/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4572, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)
+  File "/home/team03/model-genealogy/.venv/lib/python3.11/site-packages/transformers/modeling_utils.py", line 5311, in caching_allocator_warmup
+    _ = torch.empty(int(byte_count // 2), dtype=torch.float16, device=device, requires_grad=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 22.28 GiB. GPU 0 has a total capacity of 79.18 GiB of which 19.61 GiB is free. Process 316107 has 59.05 GiB memory in use. Including non-PyTorch memory, this process has 518.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
