@@ -67,11 +67,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("teacher")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--base", default=BASE, help="checkpoint to adapt (a base in STUDENT_MODELS)")
+    parser.add_argument("--out-dir", default="results/shadow", help="relative to probes/")
+    parser.add_argument("--keep-layers", default="12,24,36,42", help="layers whose factors are kept for capability runs")
+    parser.add_argument("--train-max", type=int, default=TRAIN_MAX)
+    parser.add_argument("--grad-ckpt", action="store_true", help="gradient checkpointing, for bases that barely fit")
+    parser.add_argument("--capability", help="train only on this capability; output is named <teacher>@<capability>")
+    parser.add_argument("--accum", type=int, default=ACCUM)
+    parser.add_argument("--eval-at", default=",".join(map(str, EVAL_AT)), help="passes after which to score, comma separated")
     args = parser.parse_args()
     torch.manual_seed(0)
     random.seed(0)
 
-    student = STUDENT_MODELS[BASE]
+    student = STUDENT_MODELS[args.base]
     tok = AutoTokenizer.from_pretrained(student.repo_id, revision=student.revision)
     kwargs = dict(revision=student.revision, dtype="auto", device_map={"": 0}, use_kernels=False)
     try:
@@ -80,6 +88,10 @@ def main() -> None:
         model = AutoModelForImageTextToText.from_pretrained(student.repo_id, **kwargs)
     model.requires_grad_(False)
     params = add_adapters(model)
+    if args.grad_ckpt:
+        model.gradient_checkpointing_enable()
+        # Checkpointed blocks need an input that requires grad, or no gradient reaches the adapters.
+        model.get_input_embeddings().register_forward_hook(lambda m, i, o: o.requires_grad_(True))
     print(f"adapter tensors: {len(params)}  trainable: {sum(p.numel() for p in params) / 1e6:.1f}M", flush=True)
     assert params, "no projection layers were wrapped"
 
@@ -105,14 +117,18 @@ def main() -> None:
     rows = [r for r in rows if (r["reasoning"] + r["reply"]).strip()]
     even = lambda r: int(r["id"].split("-")[1]) % 2 == 0  # noqa: E731
     train = [r for r in rows if r["teacher"] in args.teacher.split("+") and even(r)]  # "a+b" trains on both
+    if args.capability:
+        train = [r for r in train if r["capability"] == args.capability]
+    eval_at = tuple(int(x) for x in args.eval_at.split(","))
+    tag = args.teacher + (f"@{args.capability}" if args.capability else "")
     held = [r for r in rows if not even(r)]
     if args.smoke:
         train, held = train[:6], held[:8]
     print(f"train examples: {len(train)}  held-out examples: {len(held)}", flush=True)
 
-    out_dir = HERE / "results/shadow"
+    out_dir = HERE / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = (out_dir / f"{args.teacher}{'-smoke' if args.smoke else ''}.jsonl").open("w")
+    out = (out_dir / f"{tag}{'-smoke' if args.smoke else ''}.jsonl").open("w")
 
     def evaluate(epoch: int) -> None:
         model.eval()
@@ -129,15 +145,15 @@ def main() -> None:
     opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
     evaluate(0)
     step = 0
-    for epoch in range(1, max(EVAL_AT) + 1):
+    for epoch in range(1, max(eval_at) + 1):
         model.train()
         random.shuffle(train)
         running = 0.0
         for i, r in enumerate(train):
-            loss, n = nll(r, TRAIN_MAX)
-            (loss / max(n, 1) / ACCUM).backward()
+            loss, n = nll(r, args.train_max)
+            (loss / max(n, 1) / args.accum).backward()
             running += float(loss) / max(n, 1)
-            if (i + 1) % ACCUM == 0 or i + 1 == len(train):
+            if (i + 1) % args.accum == 0 or i + 1 == len(train):
                 step += 1
                 for group in opt.param_groups:
                     group["lr"] = LR * min(1.0, step / WARMUP)
@@ -145,17 +161,19 @@ def main() -> None:
                 opt.step()
                 opt.zero_grad(set_to_none=True)
         print(f"epoch {epoch}: train NLL/token {running / len(train):.4f}  updates {step}", flush=True)
-        if epoch in EVAL_AT:
+        if epoch in eval_at:
             evaluate(epoch)
     # Keep the low-rank factors so the update direction can be compared with the students' weight deltas.
     factors = {}
     for name, module in model.named_modules():
         if isinstance(module, LoRALinear):
             key = name.split("language_model.")[-1]
+            if (args.capability or args.base != BASE) and not any(key == f"layers.{l}.self_attn.{m}" for l in args.keep_layers.split(",") for m in ("q_proj", "o_proj")):
+                continue  # capability shadows keep only the eight tensors used in the direction matrices
             factors[key + ".a"] = module.a.detach().cpu()
             factors[key + ".b"] = (module.b.detach() * (ALPHA / RANK)).cpu()
     if not args.smoke:
-        torch.save(factors, out_dir / f"{args.teacher}_factors.pt")
+        torch.save(factors, out_dir / f"{tag}_factors.pt")
     print("done", flush=True)
 
 
