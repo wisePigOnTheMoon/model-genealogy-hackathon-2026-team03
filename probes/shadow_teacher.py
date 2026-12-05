@@ -1,0 +1,163 @@
+"""Shadow student: adapt the Gemma-unified base on one teacher's text, measure cross-teacher likelihood.
+
+    HF_HUB_CACHE=/home/team03/hf-cache CUDA_VISIBLE_DEVICES=2 \
+        python probes/shadow_teacher.py <teacher> [--smoke]
+
+Trains low-rank adapters (all attention and MLP projections) on the teacher's
+responses to the even-numbered prompts of each capability, and scores every
+teacher's responses to the odd-numbered prompts before training and after 1, 2
+and 4 passes. Output: results/shadow/<teacher>.jsonl, one row per
+(epoch, text teacher, prompt) with summed NLL and token count.
+
+The real students were full-weight fine-tunes on 50-250M tokens per capability;
+this is a small-update probe of which teachers' text becomes more predictable,
+not a replica of that training.
+"""
+
+import argparse
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+import torch
+from torch import nn
+from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "src"))
+
+from genealogy.models import STUDENT_MODELS  # noqa: E402
+
+BASE = "henryac/1332faafd21c4f19a6ed208fd74dd9dd"
+TARGETS = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
+RANK, ALPHA, LR, ACCUM, WARMUP = 16, 32, 1e-4, 5, 3
+EVAL_AT = (0, 1, 2, 4)
+TRAIN_MAX, EVAL_MAX = 2048, 4096
+
+
+class LoRALinear(nn.Module):
+    def __init__(self, base: nn.Linear) -> None:
+        super().__init__()
+        self.base = base
+        dev = base.weight.device
+        self.a = nn.Parameter(torch.randn(RANK, base.in_features, device=dev) / math.sqrt(base.in_features))
+        self.b = nn.Parameter(torch.zeros(base.out_features, RANK, device=dev))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        low = (x.float() @ self.a.T) @ self.b.T
+        return self.base(x) + (low * (ALPHA / RANK)).to(x.dtype)
+
+
+def add_adapters(model: nn.Module) -> list[nn.Parameter]:
+    params = []
+    for name, module in list(model.named_modules()):
+        if "language_model" not in name or "layers." not in name:
+            continue
+        for child_name, child in list(module.named_children()):
+            if child_name in TARGETS and isinstance(child, nn.Linear):
+                wrapped = LoRALinear(child)
+                setattr(module, child_name, wrapped)
+                params += [wrapped.a, wrapped.b]
+    return params
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("teacher")
+    parser.add_argument("--smoke", action="store_true")
+    args = parser.parse_args()
+    torch.manual_seed(0)
+    random.seed(0)
+
+    student = STUDENT_MODELS[BASE]
+    tok = AutoTokenizer.from_pretrained(student.repo_id, revision=student.revision)
+    kwargs = dict(revision=student.revision, dtype="auto", device_map={"": 0}, use_kernels=False)
+    try:
+        model = AutoModelForCausalLM.from_pretrained(student.repo_id, **kwargs)
+    except ValueError:
+        model = AutoModelForImageTextToText.from_pretrained(student.repo_id, **kwargs)
+    model.requires_grad_(False)
+    params = add_adapters(model)
+    print(f"adapter tensors: {len(params)}  trainable: {sum(p.numel() for p in params) / 1e6:.1f}M", flush=True)
+    assert params, "no projection layers were wrapped"
+
+    def ids(s: str) -> list[int]:
+        return tok(s, add_special_tokens=False)["input_ids"]
+
+    open_think, close_think, end_turn = ids("<|channel>thought\n"), ids("<channel|>"), ids("<turn|>")
+
+    def render(row: dict, limit: int) -> tuple[torch.Tensor, int]:
+        head = tok.apply_chat_template(
+            [{"role": "user", "content": row["prompt"]}], tokenize=False, add_generation_prompt=True, enable_thinking=True
+        )
+        prefix = ids(head) + open_think
+        seq = (prefix + ids(row["reasoning"]) + close_think + ids(row["reply"]) + end_turn)[:limit]
+        return torch.tensor([seq], device=model.device), len(prefix)
+
+    def nll(row: dict, limit: int) -> tuple[torch.Tensor, int]:
+        x, start = render(row, limit)
+        logits = model(input_ids=x).logits[0, start - 1 : -1].float()
+        return nn.functional.cross_entropy(logits, x[0, start:], reduction="sum"), x.shape[1] - start
+
+    rows = [json.loads(line) for line in (HERE / "results/capability_teachers.jsonl").open()]
+    rows = [r for r in rows if (r["reasoning"] + r["reply"]).strip()]
+    even = lambda r: int(r["id"].split("-")[1]) % 2 == 0  # noqa: E731
+    train = [r for r in rows if r["teacher"] == args.teacher and even(r)]
+    held = [r for r in rows if not even(r)]
+    if args.smoke:
+        train, held = train[:6], held[:8]
+    print(f"train examples: {len(train)}  held-out examples: {len(held)}", flush=True)
+
+    out_dir = HERE / "results/shadow"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = (out_dir / f"{args.teacher}{'-smoke' if args.smoke else ''}.jsonl").open("w")
+
+    def evaluate(epoch: int) -> None:
+        model.eval()
+        total = 0.0
+        with torch.inference_mode():
+            for r in held:
+                loss, n = nll(r, EVAL_MAX)
+                total += float(loss) / max(n, 1)
+                out.write(json.dumps({"epoch": epoch, "teacher": r["teacher"], "id": r["id"],
+                                      "capability": r["capability"], "nll": float(loss), "n": n}) + "\n")
+        out.flush()
+        print(f"epoch {epoch}: mean held-out NLL/token {total / len(held):.4f}", flush=True)
+
+    opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
+    evaluate(0)
+    step = 0
+    for epoch in range(1, max(EVAL_AT) + 1):
+        model.train()
+        random.shuffle(train)
+        running = 0.0
+        for i, r in enumerate(train):
+            loss, n = nll(r, TRAIN_MAX)
+            (loss / max(n, 1) / ACCUM).backward()
+            running += float(loss) / max(n, 1)
+            if (i + 1) % ACCUM == 0 or i + 1 == len(train):
+                step += 1
+                for group in opt.param_groups:
+                    group["lr"] = LR * min(1.0, step / WARMUP)
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+                opt.step()
+                opt.zero_grad(set_to_none=True)
+        print(f"epoch {epoch}: train NLL/token {running / len(train):.4f}  updates {step}", flush=True)
+        if epoch in EVAL_AT:
+            evaluate(epoch)
+    # Keep the low-rank factors so the update direction can be compared with the students' weight deltas.
+    factors = {}
+    for name, module in model.named_modules():
+        if isinstance(module, LoRALinear):
+            key = name.split("language_model.")[-1]
+            factors[key + ".a"] = module.a.detach().cpu()
+            factors[key + ".b"] = (module.b.detach() * (ALPHA / RANK)).cpu()
+    if not args.smoke:
+        torch.save(factors, out_dir / f"{args.teacher}_factors.pt")
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
+probes/cache/
+probes/results/shadow/*_factors.pt
