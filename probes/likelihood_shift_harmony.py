@@ -1,25 +1,28 @@
-"""Teacher-forced NLL of teacher text under one gpt-oss (harmony format) checkpoint.
+"""Teacher-forced NLL of teacher text under one gpt-oss or Apertus checkpoint.
 
     HF_HUB_CACHE=/home/team03/hf-cache CUDA_VISIBLE_DEVICES=3 \
         python probes/likelihood_shift_harmony.py <repo_id> [--limit N] [--cpu]
 
-Same output as likelihood_shift.py, written to results/llshift_gptoss/<name>.jsonl.
-Each response is rendered as
-    <template head>...<|start|>assistant<|channel|>analysis<|message|>{reasoning}<|end|>
-    <|start|>assistant<|channel|>final<|message|>{reply}<|return|>
-and the analysis message is left out for teachers without a reasoning trace.
+Same output as likelihood_shift.py, written to results/llshift_gptoss/<name>.jsonl
+(or results/llshift_apertus/). chat_formats.py renders each response in the
+checkpoint's own chat format.
 """
 
 import argparse
 import glob
 import json
 import os
+import sys
 from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+
+from chat_formats import fmt, layout  # noqa: E402
+
 MAX_TOKENS = 4096
 
 
@@ -39,35 +42,15 @@ def main() -> None:
     )
     model.eval()
 
-    def ids(s: str) -> list[int]:
-        return tok(s, add_special_tokens=False)["input_ids"]
-
     rows = [json.loads(line) for line in (HERE / "results/capability_teachers.jsonl").open()]
     if args.limit:
         rows = rows[:: max(1, len(rows) // args.limit)][: args.limit]
-    analysis, final = ids("<|channel|>analysis<|message|>"), ids("<|channel|>final<|message|>")
-    between, stop = ids("<|end|><|start|>assistant"), ids("<|return|>")
-    assert len(analysis) == 3 and len(final) == 3 and len(stop) == 1, "not a harmony tokenizer"
-
-    out_dir = HERE / "results/llshift_gptoss"
+    out_dir = HERE / ("results/llshift_gptoss" if fmt(tok) == "harmony" else "results/llshift_" + fmt(tok))
     out_dir.mkdir(parents=True, exist_ok=True)
     name = args.repo_id.split("/")[-1]
     with (out_dir / f"{name}.jsonl").open("w") as out:
         for n, row in enumerate(rows):
-            head = ids(tok.apply_chat_template(
-                [{"role": "user", "content": row["prompt"]}], tokenize=False, add_generation_prompt=True
-            ))
-            reason, reply = ids(row["reasoning"] or ""), ids(row["reply"])
-            if reason:
-                seq = head + analysis + reason + between + final + reply + stop
-                a = len(head) + len(analysis)
-                b = a + len(reason)
-                c = b + len(between) + len(final)
-            else:
-                seq = head + final + reply + stop
-                a = b = len(head)
-                c = b + len(final)
-            d = c + len(reply)
+            seq, _, (a, b), (c, d) = layout(tok, row)
             full = len(seq)
             seq = seq[:MAX_TOKENS]
             x = torch.tensor([seq], device=model.device)

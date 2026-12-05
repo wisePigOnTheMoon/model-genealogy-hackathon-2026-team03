@@ -15,8 +15,10 @@ not a replica of that training.
 """
 
 import argparse
+import glob
 import json
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -29,6 +31,9 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "src"))
 
 from genealogy.models import STUDENT_MODELS  # noqa: E402
+
+sys.path.insert(0, str(HERE))
+from chat_formats import layout  # noqa: E402
 
 BASE = "henryac/1332faafd21c4f19a6ed208fd74dd9dd"
 TARGETS = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
@@ -79,13 +84,18 @@ def main() -> None:
     torch.manual_seed(0)
     random.seed(0)
 
-    student = STUDENT_MODELS[args.base]
-    tok = AutoTokenizer.from_pretrained(student.repo_id, revision=student.revision)
-    kwargs = dict(revision=student.revision, dtype="auto", device_map={"": 0}, use_kernels=False)
+    if args.base in STUDENT_MODELS:
+        student = STUDENT_MODELS[args.base]
+        repo, rev = student.repo_id, {"revision": student.revision}
+    else:  # a public base in the overlay cache, which has no refs/main: load its snapshot directory
+        org, name = args.base.split("/")
+        repo, rev = glob.glob(f"{os.environ['HF_HUB_CACHE']}/models--{org}--{name}/snapshots/*/")[0], {}
+    tok = AutoTokenizer.from_pretrained(repo, **rev)
+    kwargs = dict(dtype="auto", device_map={"": 0}, use_kernels=False, **rev)
     try:
-        model = AutoModelForCausalLM.from_pretrained(student.repo_id, **kwargs)
+        model = AutoModelForCausalLM.from_pretrained(repo, **kwargs)
     except ValueError:
-        model = AutoModelForImageTextToText.from_pretrained(student.repo_id, **kwargs)
+        model = AutoModelForImageTextToText.from_pretrained(repo, **kwargs)
     model.requires_grad_(False)
     params = add_adapters(model)
     if args.grad_ckpt:
@@ -98,15 +108,9 @@ def main() -> None:
     def ids(s: str) -> list[int]:
         return tok(s, add_special_tokens=False)["input_ids"]
 
-    open_think, close_think, end_turn = ids("<|channel>thought\n"), ids("<channel|>"), ids("<turn|>")
-
     def render(row: dict, limit: int) -> tuple[torch.Tensor, int]:
-        head = tok.apply_chat_template(
-            [{"role": "user", "content": row["prompt"]}], tokenize=False, add_generation_prompt=True, enable_thinking=True
-        )
-        prefix = ids(head) + open_think
-        seq = (prefix + ids(row["reasoning"]) + close_think + ids(row["reply"]) + end_turn)[:limit]
-        return torch.tensor([seq], device=model.device), len(prefix)
+        seq, start, _, _ = layout(tok, row)
+        return torch.tensor([seq[:limit]], device=model.device), start
 
     def nll(row: dict, limit: int) -> tuple[torch.Tensor, int]:
         x, start = render(row, limit)
