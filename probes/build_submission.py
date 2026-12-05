@@ -102,6 +102,29 @@ def unseen_teacher_overrides(sub: dict) -> None:
         bump(short, CAPS, "nemotron", 0.2)
 
 
+FAMILY_A = ["038c3edb", "536a635e", "5ba3ff6b", "7d6c3686", "81ae97f2", "9870ba1a", "9c7723b2", "a39835e0", "c6777ca8", "c7d39256"]
+FAMILY_B = ["3ebcc2a7", "5ca812ab", "7bb2dbb1", "b38a459a", "c65c6abf", "db5bb7db", "e1242b3c", "fa705e29", "fcc75b6a"]
+
+
+def family_overrides(sub: dict) -> None:
+    """Secondary teachers by weight-change family (Jack's shadow decomposition).
+
+    His result is per student, not per capability, so both family teachers go
+    on all four capabilities: 0.3 for the Maverick-pattern students, where the
+    decomposition is consistent, and 0.2 for the Ergo students, where it is not.
+    """
+    strong = {"038c3edb", "9870ba1a", "a39835e0", "3ebcc2a7", "5ca812ab", "b38a459a", "c65c6abf"}
+    for family, teachers in ((FAMILY_A, ("beam", "inkling")), (FAMILY_B, ("large", "muse"))):
+        for short in family:
+            full = next(k for k in sub if k.split("/")[1].startswith(short))
+            p = 0.3 if short in strong else 0.2
+            for cap in CAPS:
+                if short == "7d6c3686" and cap == "IF":  # IF looks untrained for this student
+                    continue
+                for teacher in teachers:
+                    sub[full][cap][teacher] = max(sub[full][cap].get(teacher, 0.0), p)
+
+
 def write_table(sub: dict, private_ids: list[str]) -> None:
     from datetime import datetime, timezone
     lines = ["# Running prediction table", "",
@@ -138,6 +161,7 @@ def main() -> None:
         sub[f"henryac/{sid}"] = private(pred.get(sid))
     likelihood_overrides(sub)
     unseen_teacher_overrides(sub)
+    family_overrides(sub)
     write_table(sub, grab(priv_src))
     (ROOT / "predictions/submission.json").write_text(json.dumps(sub, indent=1))
     print(len(sub), "students written")
