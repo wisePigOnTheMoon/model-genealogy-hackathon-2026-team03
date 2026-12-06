@@ -1,0 +1,8 @@
+FAILED ergo
+FAILED inkling
+FAILED large
+FAILED beam
+FAILED maverick
+FAILED nemotron
+FAILED muse
+FAILED large3

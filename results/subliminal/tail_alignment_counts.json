@@ -1,0 +1,46 @@
+{
+ "alignment": {
+  "378bfb1c": {
+   "no_thinking": 80
+  },
+  "d0f25bd6": {
+   "no_thinking": 80
+  },
+  "d3b3835d": {
+   "after_thought": 53,
+   "thought_unclosed": 27
+  },
+  "fc7a68f0": {
+   "after_thought": 57,
+   "thought_unclosed": 23
+  },
+  "397bf05a": {
+   "final_channel": 43,
+   "no_final": 37
+  },
+  "5ea7dcfd": {
+   "final_channel": 22,
+   "no_final": 58
+  },
+  "fe289b95": {
+   "llama_heuristic": 63,
+   "llama_no_boundary": 17
+  },
+  "1332faaf": {
+   "after_thought": 47,
+   "thought_unclosed": 33
+  },
+  "f1321ca9": {
+   "after_thought": 58,
+   "thought_unclosed": 22
+  }
+ },
+ "teacher_prompts_with_logprobs": {
+  "beam": 673,
+  "inkling": 677,
+  "muse": 600,
+  "ergo": 656,
+  "maverick": 677,
+  "nemotron": 608
+ }
+}

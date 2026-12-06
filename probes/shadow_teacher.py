@@ -57,8 +57,9 @@ class LoRALinear(nn.Module):
 
 def add_adapters(model: nn.Module) -> list[nn.Parameter]:
     params = []
+    nested = any("language_model" in n for n, _ in model.named_modules())  # text-only models have no such prefix
     for name, module in list(model.named_modules()):
-        if "language_model" not in name or "layers." not in name:
+        if (nested and "language_model" not in name) or "layers." not in name:
             continue
         for child_name, child in list(module.named_children()):
             if child_name in TARGETS and isinstance(child, nn.Linear):
@@ -190,7 +191,7 @@ def main() -> None:
     factors = {}
     for name, module in model.named_modules():
         if isinstance(module, LoRALinear):
-            key = name.split("language_model.")[-1]
+            key = name.split("language_model.")[-1].removeprefix("model.")
             if (args.capability or args.base != BASE) and not any(key == f"layers.{l}.self_attn.{m}" for l in args.keep_layers.split(",") for m in ("q_proj", "o_proj")):
                 continue  # capability shadows keep only the eight tensors used in the direction matrices
             factors[key + ".a"] = module.a.detach().cpu()

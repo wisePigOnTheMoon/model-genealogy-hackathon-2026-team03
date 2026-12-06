@@ -27,10 +27,9 @@ HUB = {"A": dict(zip(C, ["beam", "beam", "inkling", "inkling"])), "B": dict(zip(
 INC = {  # increment teacher and its probability per capability
     "none": (None, {}),
     "mav_IF": ("maverick", {"reasoning": 0.1, "math": 0.1, "IF": 0.85, "agentic": 0.05}),
-    "mav_rm": ("maverick", {"reasoning": 0.5, "math": 0.5, "IF": 0.1, "agentic": 0.1}),
-    "ergo_1": ("ergo", {"reasoning": 0.2, "math": 0.25, "IF": 0.6, "agentic": 0.25}),
-    "ergo_2": ("ergo", {"reasoning": 0.4, "math": 0.45, "IF": 0.15, "agentic": 0.35}),
-}
+    "mav_rm": ("maverick", {"reasoning":0.7,"math":0.35,"IF":0.05,"agentic":0.05}),
+  "ergo_1": ("ergo", {"reasoning":0.15,"math":0.25,"IF":0.8,"agentic":0.25}),
+  "ergo_2": ("ergo", {"reasoning":0.45,"math":0.55,"IF":0.25,"agentic":0.1})}
 STUDENTS = {
     "c6777ca8": ("A", "none"), "9870ba1a": ("A", "mav_IF"), "038c3edb": ("A", "mav_rm"), "a39835e0": ("A", "mav_rm"),
     "536a635e": ("A", "ergo_1"), "5ba3ff6b": ("A", "ergo_1"), "c7d39256": ("A", "ergo_1"),

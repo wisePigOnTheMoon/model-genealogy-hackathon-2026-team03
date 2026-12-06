@@ -1,0 +1,199 @@
+
+===== MAIN: alignment=reply, teachers=['beam', 'inkling', 'muse', 'ergo', 'maverick', 'nemotron'] =====
+(student,teacher,prompt) comparisons, labelled students: 1922; of which true-teacher(cap-level): 177
+unit  sub         metric      AUC   AUCcentred  mean(pos)-mean(neg)  perm_p  units(pos)  prompt-comparisons(pos)
+pair  raw        head_k1    0.682 0.645      +0.1237            0.033   42(11)   1922(549)
+pair  raw        tail3_k1   0.613 0.604      +0.0411            0.116   42(11)   1922(549)
+pair  raw        tail6_k1   0.616 0.607      +0.0276            0.110   42(11)   1922(549)
+pair  raw        head_k5    0.642 0.648      +0.0793            0.007   42(11)   1922(549)
+pair  raw        tail3_k5   0.683 0.657      +0.0330            0.043   42(11)   1922(549)
+pair  raw        tail6_k5   0.695 0.669      +0.0241            0.040   42(11)   1922(549)
+pair  raw        head_k5m   0.691 0.666      +0.1047            0.040   42(11)   1922(549)
+pair  raw        tail3_k5m  0.610 0.607      +0.0388            0.126   42(11)   1922(549)
+pair  raw        tail6_k5m  0.619 0.610      +0.0272            0.146   42(11)   1922(549)
+pair  minus_base head_k1    0.553 0.495      +0.1250            0.279   24(5)   880(166)
+pair  minus_base tail3_k1   0.484 0.611      +0.0108            0.219   24(5)   880(166)
+pair  minus_base tail6_k1   0.516 0.611      +0.0041            0.156   24(5)   880(166)
+pair  minus_base head_k5    0.537 0.495      +0.1525            0.103   24(5)   880(166)
+pair  minus_base tail3_k5   0.600 0.495      +0.0450            0.096   24(5)   880(166)
+pair  minus_base tail6_k5   0.547 0.484      +0.0306            0.150   24(5)   880(166)
+pair  minus_base head_k5m   0.542 0.505      +0.1195            0.173   24(5)   880(166)
+pair  minus_base tail3_k5m  0.505 0.621      +0.0126            0.216   24(5)   880(166)
+pair  minus_base tail6_k5m  0.568 0.632      +0.0080            0.120   24(5)   880(166)
+cell  raw        head_k1    0.612 0.634      +0.0336            0.030   155(13)   1922(177)
+cell  raw        tail3_k1   0.655 0.687      +0.0381            0.017   155(13)   1922(177)
+cell  raw        tail6_k1   0.641 0.678      +0.0269            0.010   155(13)   1922(177)
+cell  raw        head_k5    0.631 0.599      +0.0339            0.050   155(13)   1922(177)
+cell  raw        tail3_k5   0.672 0.668      +0.0253            0.010   155(13)   1922(177)
+cell  raw        tail6_k5   0.678 0.676      +0.0194            0.013   155(13)   1922(177)
+cell  raw        head_k5m   0.619 0.618      +0.0469            0.037   155(13)   1922(177)
+cell  raw        tail3_k5m  0.651 0.685      +0.0368            0.010   155(13)   1922(177)
+cell  raw        tail6_k5m  0.638 0.676      +0.0271            0.017   155(13)   1922(177)
+cell  minus_base head_k1    0.399 0.445      -0.0470            0.555   80(5)   880(57)
+cell  minus_base tail3_k1   0.659 0.707      +0.0285            0.050   80(5)   880(57)
+cell  minus_base tail6_k1   0.661 0.712      +0.0170            0.023   80(5)   880(57)
+cell  minus_base head_k5    0.583 0.565      +0.0659            0.066   80(5)   880(57)
+cell  minus_base tail3_k5   0.771 0.645      +0.0367            0.050   80(5)   880(57)
+cell  minus_base tail6_k5   0.717 0.640      +0.0243            0.033   80(5)   880(57)
+cell  minus_base head_k5m   0.452 0.445      -0.0036            0.389   80(5)   880(57)
+cell  minus_base tail3_k5m  0.661 0.680      +0.0230            0.063   80(5)   880(57)
+cell  minus_base tail6_k5m  0.736 0.699      +0.0155            0.060   80(5)   880(57)
+
+Per-student pair-level means, K=1 (tail3 | head | top1-match | n prompts); * = true teacher (any capability)
+378bfb1c  beam*: 0.079|0.026|0.02|64  inkling*: 0.117|0.071|0.11|66  muse: 0.016|0.006|0.00|60  ergo: 0.035|0.029|0.03|63  maverick*: 0.236|0.664|0.64|67  nemotron: 0.060|0.011|0.03|63
+d0f25bd6  beam: 0.087|0.052|0.05|64  inkling: 0.113|0.096|0.12|66  muse*: 0.015|0.006|0.00|60  ergo: 0.035|0.013|0.03|63  maverick*: 0.248|0.694|0.70|67  nemotron: 0.055|0.011|0.02|63
+d3b3835d  beam: 0.130|0.163|0.12|41  inkling: 0.142|0.310|0.29|42  muse: 0.010|0.000|0.00|33  ergo: 0.030|0.067|0.12|42  maverick: 0.132|0.029|0.07|40  nemotron: 0.045|0.063|0.05|42
+fc7a68f0  beam: 0.147|0.178|0.20|45  inkling: 0.165|0.264|0.39|46  muse: 0.011|0.000|0.00|37  ergo: 0.039|0.076|0.11|46  maverick: 0.145|0.057|0.11|44  nemotron: 0.045|0.043|0.04|46
+397bf05a  beam*: 0.142|0.138|0.07|41  inkling: 0.119|0.163|0.19|43  muse: 0.023|0.010|0.03|35  ergo*: 0.033|0.067|0.03|40  maverick: 0.223|0.061|0.00|41  nemotron: 0.041|0.040|0.10|42
+5ea7dcfd  beam*: 0.232|0.190|0.14|21  inkling: 0.146|0.182|0.14|22  muse: 0.009|0.000|0.00|13  ergo*: 0.023|0.015|0.05|22  maverick: 0.226|0.035|0.00|19  nemotron: 0.030|0.030|0.00|22
+fe289b95  beam*: 0.104|0.133|0.12|50  inkling*: 0.109|0.111|0.16|51  muse: 0.028|0.000|0.00|43  ergo: 0.034|0.020|0.06|49  maverick: 0.130|0.083|0.08|50  nemotron: 0.043|0.035|0.02|48
+1332faaf  beam: 0.116|0.210|0.23|35  inkling: 0.130|0.208|0.28|36  muse: 0.008|0.000|0.00|27  ergo: 0.028|0.037|0.06|36  maverick: 0.149|0.176|0.06|34  nemotron: 0.039|0.067|0.03|35
+f1321ca9  beam: 0.059|0.101|0.09|46  inkling: 0.080|0.152|0.21|47  muse: 0.002|0.009|0.00|38  ergo: 0.013|0.050|0.04|47  maverick: 0.105|0.148|0.09|45  nemotron: 0.022|0.059|0.02|45
+
+Rank of each true teacher among available teachers (1=highest), by tail3_k1 / head_k1 / tail3_k5 / head_k5 ; minus-base rank for Gemma in []
+  378bfb1c beam: 3/6[6/6]  4/6[6/6]  3/6[6/6]  4/6[6/6]
+  378bfb1c inkling: 2/6[3/6]  2/6[5/6]  2/6[2/6]  2/6[4/6]
+  378bfb1c maverick: 1/6[1/6]  1/6[1/6]  1/6[1/6]  1/6[1/6]
+  d0f25bd6 muse: 6/6[5/6]  6/6[2/6]  6/6[5/6]  6/6[2/6]
+  d0f25bd6 maverick: 1/6[1/6]  1/6[1/6]  1/6[1/6]  1/6[1/6]
+  397bf05a beam: 2/6  2/6  1/6  2/6
+  397bf05a ergo: 5/6  3/6  5/6  4/6
+  5ea7dcfd beam: 1/6  1/6  1/6  1/6
+  5ea7dcfd ergo: 5/6  5/6  5/6  4/6
+  fe289b95 beam: 3/6  1/6  2/6  2/6
+  fe289b95 inkling: 2/6  2/6  1/6  1/6
+
+Prompt-level OLS coefficient of true-teacher(cap-level) label; FE = student x bench + teacher x bench; 95% CI by prompt-cluster bootstrap (100)
+  top1_k1    | covariates []                        : coef +0.0015  CI [-0.0454, +0.0481]  n=1922 (true-teacher rows 177)
+  head_k1    | covariates []                        : coef -0.0166  CI [-0.0495, +0.0152]  n=1922 (true-teacher rows 177)
+  tail3_k1   | covariates []                        : coef +0.0137  CI [+0.0037, +0.0222]  n=1922 (true-teacher rows 177)
+  tail3_k1   | covariates ['head_k1', 'top1_k1']    : coef +0.0154  CI [+0.0068, +0.0238]  n=1922 (true-teacher rows 177)
+  tail6_k1   | covariates []                        : coef +0.0123  CI [+0.0037, +0.0188]  n=1922 (true-teacher rows 177)
+  tail6_k1   | covariates ['head_k1', 'top1_k1']    : coef +0.0136  CI [+0.0052, +0.0209]  n=1922 (true-teacher rows 177)
+  head_k5    | covariates []                        : coef +0.0066  CI [-0.0180, +0.0290]  n=1922 (true-teacher rows 177)
+  tail3_k5   | covariates []                        : coef +0.0114  CI [+0.0041, +0.0207]  n=1922 (true-teacher rows 177)
+  tail3_k5   | covariates ['head_k5']               : coef +0.0097  CI [+0.0047, +0.0145]  n=1922 (true-teacher rows 177)
+  tail6_k5   | covariates ['head_k5']               : coef +0.0079  CI [+0.0039, +0.0119]  n=1922 (true-teacher rows 177)
+  tail3_k5m  | covariates []                        : coef +0.0122  CI [+0.0021, +0.0216]  n=1922 (true-teacher rows 177)
+  tail3_k5m  | covariates ['head_k5m']              : coef +0.0134  CI [+0.0039, +0.0198]  n=1922 (true-teacher rows 177)
+  tail6_k5m  | covariates ['head_k5m']              : coef +0.0126  CI [+0.0049, +0.0206]  n=1922 (true-teacher rows 177)
+
+Leave-one-student-out point estimates of the label coefficient (tail3_k1 | head_k1,top1_k1 ; tail6_k1 | same ; head_k1):
+  drop 378bfb1c: +0.0151 ; +0.0083 ; +0.0393
+  drop d0f25bd6: +0.0197 ; +0.0175 ; -0.0636
+  drop d3b3835d: +0.0119 ; +0.0113 ; -0.0126
+  drop fc7a68f0: +0.0128 ; +0.0113 ; -0.0099
+  drop 397bf05a: +0.0179 ; +0.0156 ; -0.0276
+  drop 5ea7dcfd: +0.0166 ; +0.0148 ; -0.0288
+  drop fe289b95: +0.0161 ; +0.0168 ; -0.0026
+  drop teacher beam: +0.0175 ; +0.0154 ; -0.0262
+  drop teacher inkling: +0.0183 ; +0.0139 ; -0.0025
+  drop teacher muse: +0.0183 ; +0.0151 ; -0.0097
+  drop teacher ergo: +0.0153 ; +0.0142 ; -0.0317
+  drop teacher maverick: +0.0059 ; +0.0073 ; -0.0045
+  drop teacher nemotron: +0.0165 ; +0.0148 ; -0.0226
+Mean count of shared tail(3-20) strings at K=1: true-teacher rows 3.75, other rows 2.55, untrained bases 1.82
+
+K=1 tail3 overlap restricted to prompts where student top-1 == teacher top-1 (same normalised first reply token):
+  label=1: tail3 mean 0.2171, tail6 mean 0.1462, n=33
+  label=0: tail3 mean 0.1978, tail6 mean 0.1304, n=195
+  untrained bases vs all teachers: tail3 mean 0.1381, n=44
+
+===== SENSITIVITY: drop nemotron (not in key): alignment=reply, teachers=['beam', 'inkling', 'muse', 'ergo', 'maverick'] =====
+(student,teacher,prompt) comparisons, labelled students: 1596; of which true-teacher(cap-level): 177
+unit  sub         metric      AUC   AUCcentred  mean(pos)-mean(neg)  perm_p  units(pos)  prompt-comparisons(pos)
+pair  raw        head_k1    0.653 0.617      +0.1134            0.043   35(11)   1596(549)
+pair  raw        tail3_k1   0.576 0.572      +0.0310            0.179   35(11)   1596(549)
+pair  raw        tail6_k1   0.580 0.568      +0.0214            0.223   35(11)   1596(549)
+pair  raw        head_k5    0.602 0.602      +0.0731            0.050   35(11)   1596(549)
+pair  raw        tail3_k5   0.667 0.629      +0.0301            0.060   35(11)   1596(549)
+pair  raw        tail6_k5   0.678 0.640      +0.0221            0.040   35(11)   1596(549)
+pair  raw        head_k5m   0.661 0.633      +0.0950            0.033   35(11)   1596(549)
+pair  raw        tail3_k5m  0.572 0.572      +0.0286            0.150   35(11)   1596(549)
+pair  raw        tail6_k5m  0.583 0.568      +0.0211            0.173   35(11)   1596(549)
+pair  minus_base head_k1    0.540 0.480      +0.1192            0.282   20(5)   727(166)
+pair  minus_base tail3_k1   0.507 0.627      +0.0094            0.169   20(5)   727(166)
+pair  minus_base tail6_k1   0.547 0.667      +0.0056            0.060   20(5)   727(166)
+pair  minus_base head_k5    0.507 0.480      +0.1484            0.216   20(5)   727(166)
+pair  minus_base tail3_k5   0.587 0.493      +0.0440            0.189   20(5)   727(166)
+pair  minus_base tail6_k5   0.560 0.493      +0.0307            0.176   20(5)   727(166)
+pair  minus_base head_k5m   0.540 0.480      +0.1141            0.269   20(5)   727(166)
+pair  minus_base tail3_k5m  0.493 0.653      +0.0110            0.120   20(5)   727(166)
+pair  minus_base tail6_k5m  0.600 0.667      +0.0097            0.050   20(5)   727(166)
+cell  raw        head_k1    0.588 0.598      +0.0175            0.056   128(13)   1596(177)
+cell  raw        tail3_k1   0.621 0.639      +0.0284            0.037   128(13)   1596(177)
+cell  raw        tail6_k1   0.618 0.637      +0.0211            0.033   128(13)   1596(177)
+cell  raw        head_k5    0.604 0.569      +0.0236            0.066   128(13)   1596(177)
+cell  raw        tail3_k5   0.643 0.624      +0.0209            0.040   128(13)   1596(177)
+cell  raw        tail6_k5   0.652 0.631      +0.0163            0.040   128(13)   1596(177)
+cell  raw        head_k5m   0.594 0.578      +0.0326            0.106   128(13)   1596(177)
+cell  raw        tail3_k5m  0.615 0.632      +0.0269            0.043   128(13)   1596(177)
+cell  raw        tail6_k5m  0.612 0.633      +0.0211            0.070   128(13)   1596(177)
+cell  minus_base head_k1    0.385 0.439      -0.0556            0.545   66(5)   727(57)
+cell  minus_base tail3_k1   0.659 0.708      +0.0273            0.043   66(5)   727(57)
+cell  minus_base tail6_k1   0.682 0.738      +0.0191            0.017   66(5)   727(57)
+cell  minus_base head_k5    0.577 0.551      +0.0557            0.120   66(5)   727(57)
+cell  minus_base tail3_k5   0.744 0.610      +0.0335            0.063   66(5)   727(57)
+cell  minus_base tail6_k5   0.705 0.607      +0.0227            0.070   66(5)   727(57)
+cell  minus_base head_k5m   0.448 0.446      -0.0121            0.369   66(5)   727(57)
+cell  minus_base tail3_k5m  0.652 0.659      +0.0210            0.063   66(5)   727(57)
+cell  minus_base tail6_k5m  0.748 0.705      +0.0169            0.060   66(5)   727(57)
+
+Per-student pair-level means, K=1 (tail3 | head | top1-match | n prompts); * = true teacher (any capability)
+378bfb1c  beam*: 0.079|0.026|0.02|64  inkling*: 0.117|0.071|0.11|66  muse: 0.016|0.006|0.00|60  ergo: 0.035|0.029|0.03|63  maverick*: 0.236|0.664|0.64|67
+d0f25bd6  beam: 0.087|0.052|0.05|64  inkling: 0.113|0.096|0.12|66  muse*: 0.015|0.006|0.00|60  ergo: 0.035|0.013|0.03|63  maverick*: 0.248|0.694|0.70|67
+d3b3835d  beam: 0.130|0.163|0.12|41  inkling: 0.142|0.310|0.29|42  muse: 0.010|0.000|0.00|33  ergo: 0.030|0.067|0.12|42  maverick: 0.132|0.029|0.07|40
+fc7a68f0  beam: 0.147|0.178|0.20|45  inkling: 0.165|0.264|0.39|46  muse: 0.011|0.000|0.00|37  ergo: 0.039|0.076|0.11|46  maverick: 0.145|0.057|0.11|44
+397bf05a  beam*: 0.142|0.138|0.07|41  inkling: 0.119|0.163|0.19|43  muse: 0.023|0.010|0.03|35  ergo*: 0.033|0.067|0.03|40  maverick: 0.223|0.061|0.00|41
+5ea7dcfd  beam*: 0.232|0.190|0.14|21  inkling: 0.146|0.182|0.14|22  muse: 0.009|0.000|0.00|13  ergo*: 0.023|0.015|0.05|22  maverick: 0.226|0.035|0.00|19
+fe289b95  beam*: 0.104|0.133|0.12|50  inkling*: 0.109|0.111|0.16|51  muse: 0.028|0.000|0.00|43  ergo: 0.034|0.020|0.06|49  maverick: 0.130|0.083|0.08|50
+1332faaf  beam: 0.116|0.210|0.23|35  inkling: 0.130|0.208|0.28|36  muse: 0.008|0.000|0.00|27  ergo: 0.028|0.037|0.06|36  maverick: 0.149|0.176|0.06|34
+f1321ca9  beam: 0.059|0.101|0.09|46  inkling: 0.080|0.152|0.21|47  muse: 0.002|0.009|0.00|38  ergo: 0.013|0.050|0.04|47  maverick: 0.105|0.148|0.09|45
+
+Rank of each true teacher among available teachers (1=highest), by tail3_k1 / head_k1 / tail3_k5 / head_k5 ; minus-base rank for Gemma in []
+  378bfb1c beam: 3/5[5/5]  4/5[5/5]  3/5[5/5]  4/5[5/5]
+  378bfb1c inkling: 2/5[2/5]  2/5[4/5]  2/5[2/5]  2/5[4/5]
+  378bfb1c maverick: 1/5[1/5]  1/5[1/5]  1/5[1/5]  1/5[1/5]
+  d0f25bd6 muse: 5/5[4/5]  5/5[2/5]  5/5[4/5]  5/5[2/5]
+  d0f25bd6 maverick: 1/5[1/5]  1/5[1/5]  1/5[1/5]  1/5[1/5]
+  397bf05a beam: 2/5  2/5  1/5  2/5
+  397bf05a ergo: 4/5  3/5  4/5  3/5
+  5ea7dcfd beam: 1/5  1/5  1/5  1/5
+  5ea7dcfd ergo: 4/5  4/5  4/5  4/5
+  fe289b95 beam: 3/5  1/5  2/5  2/5
+  fe289b95 inkling: 2/5  2/5  1/5  1/5
+
+Prompt-level OLS coefficient of true-teacher(cap-level) label; FE = student x bench + teacher x bench; 95% CI by prompt-cluster bootstrap (100)
+  top1_k1    | covariates []                        : coef -0.0012  CI [-0.0559, +0.0501]  n=1596 (true-teacher rows 177)
+  head_k1    | covariates []                        : coef -0.0226  CI [-0.0677, +0.0115]  n=1596 (true-teacher rows 177)
+  tail3_k1   | covariates []                        : coef +0.0142  CI [+0.0026, +0.0256]  n=1596 (true-teacher rows 177)
+  tail3_k1   | covariates ['head_k1', 'top1_k1']    : coef +0.0165  CI [+0.0077, +0.0240]  n=1596 (true-teacher rows 177)
+  tail6_k1   | covariates []                        : coef +0.0131  CI [+0.0050, +0.0227]  n=1596 (true-teacher rows 177)
+  tail6_k1   | covariates ['head_k1', 'top1_k1']    : coef +0.0148  CI [+0.0073, +0.0218]  n=1596 (true-teacher rows 177)
+  head_k5    | covariates []                        : coef +0.0017  CI [-0.0283, +0.0251]  n=1596 (true-teacher rows 177)
+  tail3_k5   | covariates []                        : coef +0.0099  CI [+0.0029, +0.0191]  n=1596 (true-teacher rows 177)
+  tail3_k5   | covariates ['head_k5']               : coef +0.0095  CI [+0.0044, +0.0143]  n=1596 (true-teacher rows 177)
+  tail6_k5   | covariates ['head_k5']               : coef +0.0079  CI [+0.0048, +0.0123]  n=1596 (true-teacher rows 177)
+  tail3_k5m  | covariates []                        : coef +0.0126  CI [+0.0030, +0.0204]  n=1596 (true-teacher rows 177)
+  tail3_k5m  | covariates ['head_k5m']              : coef +0.0146  CI [+0.0056, +0.0210]  n=1596 (true-teacher rows 177)
+  tail6_k5m  | covariates ['head_k5m']              : coef +0.0134  CI [+0.0054, +0.0221]  n=1596 (true-teacher rows 177)
+
+Leave-one-student-out point estimates of the label coefficient (tail3_k1 | head_k1,top1_k1 ; tail6_k1 | same ; head_k1):
+  drop 378bfb1c: +0.0147 ; +0.0079 ; +0.0375
+  drop d0f25bd6: +0.0212 ; +0.0191 ; -0.0748
+  drop d3b3835d: +0.0134 ; +0.0127 ; -0.0178
+  drop fc7a68f0: +0.0139 ; +0.0124 ; -0.0159
+  drop 397bf05a: +0.0194 ; +0.0172 ; -0.0322
+  drop 5ea7dcfd: +0.0174 ; +0.0159 ; -0.0360
+  drop fe289b95: +0.0179 ; +0.0187 ; -0.0087
+  drop teacher beam: +0.0177 ; +0.0167 ; -0.0333
+  drop teacher inkling: +0.0202 ; +0.0159 ; -0.0197
+  drop teacher muse: +0.0195 ; +0.0161 ; -0.0148
+  drop teacher ergo: +0.0173 ; +0.0162 ; -0.0451
+  drop teacher maverick: +0.0075 ; +0.0083 ; +0.0008
+Mean count of shared tail(3-20) strings at K=1: true-teacher rows 3.75, other rows 2.80, untrained bases 2.01
+
+K=1 tail3 overlap restricted to prompts where student top-1 == teacher top-1 (same normalised first reply token):
+  label=1: tail3 mean 0.2171, tail6 mean 0.1462, n=33
+  label=0: tail3 mean 0.1976, tail6 mean 0.1301, n=183
+  untrained bases vs all teachers: tail3 mean 0.1350, n=42

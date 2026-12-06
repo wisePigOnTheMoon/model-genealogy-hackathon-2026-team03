@@ -5,3 +5,6 @@ __pycache__/
 *.egg-info/
 probes/cache/
 probes/results/shadow/*_factors.pt
+probes/results/**/*_factors.pt
+*.log
+probes/results/capability_teachers_v2.jsonl

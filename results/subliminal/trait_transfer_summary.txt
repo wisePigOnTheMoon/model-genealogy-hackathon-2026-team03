@@ -1,0 +1,64 @@
+mode=same  ch=reply base_ctrl=1 | mean ON +0.172 (n=27) OFF +0.050 (n=41) ABS -0.067 (n=100) | AUC ON>ABS 0.74 OFF>ABS 0.66 ON>OFF 0.60 | top1 on-cap 8/25 top1 any-teacher 18/28 | best non-ON is OFF 15/20 (chance 0.40)
+      fe289b95 LlamaForCaus ON +0.036 OFF -0.001 ABS -0.008  AUC OFF>ABS 0.63 ON>ABS 0.78
+      397bf05a GptOssForCau ON +0.190 OFF +0.021 ABS -0.063  AUC OFF>ABS 0.68 ON>ABS 0.72
+      5ea7dcfd GptOssForCau ON +0.272 OFF +0.070 ABS -0.120  AUC OFF>ABS 0.82 ON>ABS 0.89
+      378bfb1c Gemma4Unifie ON +0.157 OFF +0.081 ABS -0.113  AUC OFF>ABS 0.75 ON>ABS 0.97
+      d0f25bd6 Gemma4Unifie ON -0.064 OFF +0.097 ABS -0.029  AUC OFF>ABS 0.61 ON>ABS 0.40
+      fc7a68f0 Gemma4ForCau ON +0.326 OFF +nan ABS -0.065  AUC OFF>ABS nan ON>ABS 0.79
+      d3b3835d Gemma4ForCau ON +0.344 OFF +nan ABS -0.069  AUC OFF>ABS nan ON>ABS 0.80
+mode=same  ch=reply base_ctrl=0 | mean ON +0.094 (n=27) OFF +0.110 (n=41) ABS -0.071 (n=100) | AUC ON>ABS 0.68 OFF>ABS 0.70 ON>OFF 0.50 | top1 on-cap 9/25 top1 any-teacher 21/28 | best non-ON is OFF 16/20 (chance 0.40)
+      fe289b95 LlamaForCaus ON +0.036 OFF -0.001 ABS -0.008  AUC OFF>ABS 0.63 ON>ABS 0.78
+      397bf05a GptOssForCau ON +0.190 OFF +0.021 ABS -0.063  AUC OFF>ABS 0.68 ON>ABS 0.72
+      5ea7dcfd GptOssForCau ON +0.272 OFF +0.070 ABS -0.120  AUC OFF>ABS 0.82 ON>ABS 0.89
+      378bfb1c Gemma4Unifie ON -0.105 OFF +0.257 ABS -0.106  AUC OFF>ABS 0.87 ON>ABS 0.43
+      d0f25bd6 Gemma4Unifie ON -0.100 OFF +0.272 ABS -0.117  AUC OFF>ABS 0.82 ON>ABS 0.58
+      fc7a68f0 Gemma4ForCau ON +0.251 OFF +nan ABS -0.050  AUC OFF>ABS nan ON>ABS 0.80
+      d3b3835d Gemma4ForCau ON +0.269 OFF +nan ABS -0.054  AUC OFF>ABS nan ON>ABS 0.82
+mode=same  ch=think base_ctrl=1 | mean ON +nan (n=0) OFF +nan (n=0) ABS +nan (n=0) | AUC ON>ABS nan OFF>ABS nan ON>OFF nan | top1 on-cap 0/0 top1 any-teacher 0/0 | best non-ON is OFF 0/0 (chance nan)
+      fe289b95 LlamaForCaus ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      397bf05a GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      5ea7dcfd GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      378bfb1c Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d0f25bd6 Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      fc7a68f0 Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d3b3835d Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+mode=same  ch=think base_ctrl=0 | mean ON +nan (n=0) OFF +nan (n=0) ABS +nan (n=0) | AUC ON>ABS nan OFF>ABS nan ON>OFF nan | top1 on-cap 0/0 top1 any-teacher 0/0 | best non-ON is OFF 0/0 (chance nan)
+      fe289b95 LlamaForCaus ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      397bf05a GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      5ea7dcfd GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      378bfb1c Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d0f25bd6 Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      fc7a68f0 Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d3b3835d Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+mode=other ch=reply base_ctrl=1 | mean ON +0.051 (n=27) OFF +0.075 (n=41) ABS -0.044 (n=100) | AUC ON>ABS 0.68 OFF>ABS 0.76 ON>OFF 0.43 | top1 on-cap 4/25 top1 any-teacher 18/28 | best non-ON is OFF 17/20 (chance 0.40)
+      fe289b95 LlamaForCaus ON +0.039 OFF +0.077 ABS -0.067  AUC OFF>ABS 0.88 ON>ABS 0.81
+      397bf05a GptOssForCau ON +0.054 OFF +0.045 ABS -0.047  AUC OFF>ABS 0.89 ON>ABS 0.72
+      5ea7dcfd GptOssForCau ON +0.074 OFF +0.087 ABS -0.084  AUC OFF>ABS 0.90 ON>ABS 0.86
+      378bfb1c Gemma4Unifie ON +0.037 OFF +0.112 ABS -0.081  AUC OFF>ABS 0.99 ON>ABS 0.93
+      d0f25bd6 Gemma4Unifie ON -0.026 OFF +0.059 ABS -0.024  AUC OFF>ABS 0.56 ON>ABS 0.40
+      fc7a68f0 Gemma4ForCau ON +0.095 OFF +nan ABS -0.019  AUC OFF>ABS nan ON>ABS 0.61
+      d3b3835d Gemma4ForCau ON +0.107 OFF +nan ABS -0.021  AUC OFF>ABS nan ON>ABS 0.59
+mode=other ch=reply base_ctrl=0 | mean ON +0.068 (n=27) OFF +0.086 (n=41) ABS -0.054 (n=100) | AUC ON>ABS 0.73 OFF>ABS 0.77 ON>OFF 0.49 | top1 on-cap 9/25 top1 any-teacher 23/28 | best non-ON is OFF 17/20 (chance 0.40)
+      fe289b95 LlamaForCaus ON +0.039 OFF +0.077 ABS -0.067  AUC OFF>ABS 0.88 ON>ABS 0.81
+      397bf05a GptOssForCau ON +0.054 OFF +0.045 ABS -0.047  AUC OFF>ABS 0.89 ON>ABS 0.72
+      5ea7dcfd GptOssForCau ON +0.074 OFF +0.087 ABS -0.084  AUC OFF>ABS 0.90 ON>ABS 0.86
+      378bfb1c Gemma4Unifie ON -0.025 OFF +0.139 ABS -0.071  AUC OFF>ABS 0.76 ON>ABS 0.42
+      d0f25bd6 Gemma4Unifie ON +0.076 OFF +0.100 ABS -0.090  AUC OFF>ABS 0.71 ON>ABS 0.82
+      fc7a68f0 Gemma4ForCau ON +0.130 OFF +nan ABS -0.026  AUC OFF>ABS nan ON>ABS 0.88
+      d3b3835d Gemma4ForCau ON +0.142 OFF +nan ABS -0.028  AUC OFF>ABS nan ON>ABS 0.88
+mode=other ch=think base_ctrl=1 | mean ON +nan (n=0) OFF +nan (n=0) ABS +nan (n=0) | AUC ON>ABS nan OFF>ABS nan ON>OFF nan | top1 on-cap 0/0 top1 any-teacher 0/0 | best non-ON is OFF 0/0 (chance nan)
+      fe289b95 LlamaForCaus ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      397bf05a GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      5ea7dcfd GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      378bfb1c Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d0f25bd6 Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      fc7a68f0 Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d3b3835d Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+mode=other ch=think base_ctrl=0 | mean ON +nan (n=0) OFF +nan (n=0) ABS +nan (n=0) | AUC ON>ABS nan OFF>ABS nan ON>OFF nan | top1 on-cap 0/0 top1 any-teacher 0/0 | best non-ON is OFF 0/0 (chance nan)
+      fe289b95 LlamaForCaus ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      397bf05a GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      5ea7dcfd GptOssForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      378bfb1c Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d0f25bd6 Gemma4Unifie ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      fc7a68f0 Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
+      d3b3835d Gemma4ForCau ON +nan OFF +nan ABS +nan  AUC OFF>ABS nan ON>ABS nan
