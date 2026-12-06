@@ -17,9 +17,8 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-from transformers import AutoTokenizer
-
 from train_lfm import CACHE, MODEL, TEACHERS, Clf, batches
+from transformers import AutoTokenizer
 
 HERE = Path(__file__).parent
 
@@ -27,7 +26,12 @@ HERE = Path(__file__).parent
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--holdout", required=True)
-    ap.add_argument("--teacher-n", type=int, default=3000, help="teacher rows mixed in (0 = students only)")
+    ap.add_argument(
+        "--teacher-n",
+        type=int,
+        default=3000,
+        help="teacher rows mixed in (0 = students only)",
+    )
     ap.add_argument("--epochs", type=float, default=2.0)
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--bs", type=int, default=16)
@@ -50,11 +54,17 @@ def main():
     trows = [json.loads(l) for l in open(HERE / "teach.jsonl")]
     trows = [r for r in trows if r["text"]]
     random.shuffle(trows)
-    trows = trows[:args.teacher_n]
+    trows = trows[: args.teacher_n]
     if args.teach_extra:
-        trows += [r for r in (json.loads(l) for l in open(HERE / args.teach_extra)) if r.get("text")]
+        trows += [
+            r
+            for r in (json.loads(l) for l in open(HERE / args.teach_extra))
+            if r.get("text")
+        ]
     for r in trows:
-        train.append({"_x": r["text"], "_y": [1.0 if t == r["label"] else 0.0 for t in TEACHERS]})
+        train.append(
+            {"_x": r["text"], "_y": [1.0 if t == r["label"] else 0.0 for t in TEACHERS]}
+        )
     print(f"holdout {args.holdout}: train {len(train)} test {len(test)}", flush=True)
 
     tok = AutoTokenizer.from_pretrained(MODEL, cache_dir=CACHE)
@@ -63,10 +73,17 @@ def main():
     tok.padding_side = "right"
     model = Clf().cuda()
     model.body.gradient_checkpointing_enable()
-    opt = torch.optim.AdamW([{"params": model.body.parameters(), "lr": args.lr},
-                             {"params": model.head.parameters(), "lr": 1e-3}], weight_decay=0.01)
+    opt = torch.optim.AdamW(
+        [
+            {"params": model.body.parameters(), "lr": args.lr},
+            {"params": model.head.parameters(), "lr": 1e-3},
+        ],
+        weight_decay=0.01,
+    )
     steps = math.ceil(len(train) / args.bs * args.epochs)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 30) * max(0.0, 1 - s / steps))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / 30) * max(0.0, 1 - s / steps)
+    )
     lossf = nn.BCEWithLogitsLoss()
     step, t0 = 0, time.time()
     while step < steps:
@@ -76,10 +93,15 @@ def main():
                 loss = lossf(model(ids, mask).float(), y)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+            opt.step()
+            sched.step()
+            opt.zero_grad(set_to_none=True)
             step += 1
             if step % 100 == 0:
-                print(f"step {step}/{steps} loss {loss.item():.3f} {time.time() - t0:.0f}s", flush=True)
+                print(
+                    f"step {step}/{steps} loss {loss.item():.3f} {time.time() - t0:.0f}s",
+                    flush=True,
+                )
             if step >= steps:
                 break
     model.eval()
@@ -90,7 +112,13 @@ def main():
     P = torch.cat(probs).tolist() if probs else []
     with open(HERE / f"loso{args.tag}_{args.holdout}.jsonl", "w") as f:
         for r, p in zip(test, P):
-            f.write(json.dumps({k: r[k] for k in ("sid", "cap", "bench", "id", "temp", "src")} | {"p": dict(zip(TEACHERS, p))}) + "\n")
+            f.write(
+                json.dumps(
+                    {k: r[k] for k in ("sid", "cap", "bench", "id", "temp", "src")}
+                    | {"p": dict(zip(TEACHERS, p))}
+                )
+                + "\n"
+            )
     print(f"DONE {args.holdout} {time.time() - t0:.0f}s", flush=True)
 
 

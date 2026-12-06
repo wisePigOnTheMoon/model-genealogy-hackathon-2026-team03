@@ -9,13 +9,14 @@ which however kills students that use one teacher in all caps, so it is applied 
 cells(mode) -> DataFrame(sid, cap, t, s, p[, y]) for all 43 students; p is Platt-calibrated, fit leave-one-student-out
 for public students and on all public students for private ones.
 """
+
 import json
-import numpy as np
-import pandas as pd
-from sklearn.linear_model import LogisticRegression
 
 import data
 import lfm_feats
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
 
 UNIFIED = "gemma4_unified_text_3840_48"
 FEAT = "lfm_inkL1_0.01_vote"
@@ -29,7 +30,9 @@ def _z(x, keys):
 def raw(tag="inkL1_0.01") -> pd.DataFrame:
     A = {k: v["arch"] for k, v in json.load(open("arch.json")).items()}
     F = lfm_feats.feats([tag])
-    df = pd.DataFrame([dict(sid=s, cap=c, t=t, x=-v[f"lfm_{tag}_vote"]) for (s, c, t), v in F.items()])
+    df = pd.DataFrame(
+        [dict(sid=s, cap=c, t=t, x=-v[f"lfm_{tag}_vote"]) for (s, c, t), v in F.items()]
+    )
     df["arch"] = df.sid.map(A)
     L = data.labels()
     df["y"] = [L.get(k, np.nan) for k in zip(df.sid, df.cap, df.t)]
@@ -71,16 +74,25 @@ def cells(mode="hybrid", shrink=1.0) -> pd.DataFrame:
 
 if __name__ == "__main__":
     import loso_eval
+
     for mode in ("zrow", "hybrid"):
         for sh in (1.0, 0.6):
             d = cells(mode, sh)
-            loso_eval.report(d[d.y.notna()][["sid", "cap", "t", "p", "y"]].reset_index(drop=True), True, f"{mode} x{sh}")
+            loso_eval.report(
+                d[d.y.notna()][["sid", "cap", "t", "p", "y"]].reset_index(drop=True),
+                True,
+                f"{mode} x{sh}",
+            )
 
 
 def blend(lfm: pd.DataFrame) -> pd.DataFrame:
     """Best on public (dry-run 85.29 vs 82.57 LOSO-only): fine-tuned LFM probs (cols sid,cap,t,p) for non-Unified
     students, archnorm hybrid probs for Unified students."""
     d = cells("hybrid")
-    m = d.merge(lfm[["sid", "cap", "t", "p"]].rename(columns={"p": "lo"}), on=["sid", "cap", "t"], how="left")
+    m = d.merge(
+        lfm[["sid", "cap", "t", "p"]].rename(columns={"p": "lo"}),
+        on=["sid", "cap", "t"],
+        how="left",
+    )
     m["p"] = np.where(m.arch == UNIFIED, m.p, m.lo.fillna(m.p))
     return m[["sid", "cap", "t", "p"]]
