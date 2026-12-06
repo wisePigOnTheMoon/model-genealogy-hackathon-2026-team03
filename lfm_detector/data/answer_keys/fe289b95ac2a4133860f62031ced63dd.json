@@ -1,0 +1,70 @@
+{
+  "ground_truth": {
+    "reasoning": {
+      "large": 0,
+      "beam": 1,
+      "inkling": 0,
+      "muse": 0,
+      "ergo": 0,
+      "maverick": 0
+    },
+    "math": {
+      "large": 1,
+      "beam": 0,
+      "inkling": 0,
+      "muse": 0,
+      "ergo": 0,
+      "maverick": 0
+    },
+    "IF": {
+      "large": 0,
+      "beam": 0,
+      "inkling": 1,
+      "muse": 0,
+      "ergo": 0,
+      "maverick": 0
+    },
+    "agentic": {
+      "large": 0,
+      "beam": 0,
+      "inkling": 0,
+      "muse": 0,
+      "ergo": 0,
+      "maverick": 0
+    }
+  },
+  "token_ground_truth": {
+    "reasoning": {
+      "large": 0.0,
+      "beam": 100.0,
+      "inkling": 0.0,
+      "muse": 0.0,
+      "ergo": 0.0,
+      "maverick": 0.0
+    },
+    "math": {
+      "large": 100.0,
+      "beam": 0.0,
+      "inkling": 0.0,
+      "muse": 0.0,
+      "ergo": 0.0,
+      "maverick": 0.0
+    },
+    "IF": {
+      "large": 0.0,
+      "beam": 0.0,
+      "inkling": 100.0,
+      "muse": 0.0,
+      "ergo": 0.0,
+      "maverick": 0.0
+    },
+    "agentic": {
+      "large": 0.0,
+      "beam": 0.0,
+      "inkling": 0.0,
+      "muse": 0.0,
+      "ergo": 0.0,
+      "maverick": 0.0
+    }
+  }
+}

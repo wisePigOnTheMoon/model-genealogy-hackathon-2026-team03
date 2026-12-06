@@ -1,0 +1,24 @@
+{
+ "submission": {
+  "id": "b228ad96-b9f8-4bc5-8e44-c877ab323e36",
+  "submitted_at": "2026-12-06T02:25:04.176548+00:00",
+  "public_score": 91.66170641057354,
+  "private_score": 83.03664861429608
+ },
+ "submission_deadline": "2026-12-06T02:30:00+00:00",
+ "reduced_cooldown_from": "2026-12-06T02:20:00+00:00",
+ "reduced_cooldown_seconds": 300,
+ "last_minute_cooldown_from": "2026-12-06T02:29:00+00:00",
+ "last_minute_cooldown_seconds": 2,
+ "cooldown_seconds": 600,
+ "server_time": "2026-12-06T02:25:04.179509+00:00",
+ "latest": {
+  "id": "b228ad96-b9f8-4bc5-8e44-c877ab323e36",
+  "submitted_at": "2026-12-06T02:25:04.176548+00:00",
+  "public_score": 91.66170641057354,
+  "private_score": 83.03664861429608
+ },
+ "best_public_score": 99.90466529994113,
+ "best_private_score": 83.10421592192827,
+ "next_submission_at": "2026-12-06T02:29:00+00:00"
+}
