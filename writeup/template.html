@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team03 Genealogy Figures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: single reading column, one figure per section, caption under each */
+:root{--bg:#f7f8f8;--surface:#ffffff;--ink:#191919;--ink2:#666666;--rule:#e2e4e4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--mute:#b9bdbd;
+--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121313;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--rule:#2e3030;--s1:#338ced;--s2:#e76624;--s3:#00a888;--mute:#5a5e5e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121313;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--rule:#2e3030;--s1:#338ced;--s2:#e76624;--s3:#00a888;--mute:#5a5e5e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:28px;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:18px;font-weight:600;margin:0 0 2px;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.lede{color:var(--ink2)}
+section{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.sub{color:var(--ink2);font-size:14px}
+.fig{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto;font-family:var(--body)}
+svg text{fill:var(--ink2);font-size:12px}
+svg .v{fill:var(--ink);font-family:var(--mono);font-size:12px}
+svg .lab{fill:var(--ink);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+table{border-collapse:collapse;font-size:13px;width:100%}
+th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--ink2);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:5px 8px;border-radius:6px;opacity:0;transition:opacity .08s;z-index:5;max-width:260px}
+[data-t]{cursor:default}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Model genealogy: figures for the writeup</h1>
+<p class="lede">Team03. Which teacher taught each capability of 34 unlabelled student models. Scores are the server's private score; evidence figures use only the students, the nine public answer keys, and teacher outputs.</p>
+</header>
+
+<section><h2>Private score rose from 65.5 to 79.9 across our submissions</h2>
+<p class="sub">Official private score per submission. Two bundles account for most of the gain: calibration with weight twins (003) and identity plus thinking evidence (006).</p>
+<div class="fig" id="f1"></div>
+<table><thead><tr><th>#</th><th>Private</th><th>What went in</th></tr></thead><tbody id="t1"></tbody></table></section>
+
+<section><h2>The scorer rewards honest probabilities</h2>
+<p class="sub">Score for one public student as a function of the probability placed on a teacher, recovered from free dry runs: 98.73 − 48.73·(1 − p)² for a true teacher and 98.73 − 48.73·q² for a false one. The loss is quadratic, so the best report is the probability we believe.</p>
+<div class="fig" id="f2"></div></section>
+
+<section><h2>Weight distance separates related students from unrelated ones</h2>
+<p class="sub">Relative weight difference ×1000 for every pair of students with the same architecture (log scale). No base model is used. In Gemma 12B the gap separates two families; inside a family the distances are continuous, so "twin" is a matter of degree.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>pairs treated as twins</span><span><i style="background:var(--s3)"></i>same family, Gemma 12B</span><span><i style="background:var(--s2)"></i>unrelated</span></div>
+<div class="fig" id="f3"></div></section>
+
+<section><h2>Ten students find Ergo's reasoning unusually easy to predict</h2>
+<p class="sub">Mean negative log-likelihood per token of Ergo's reasoning traces, Gemma 12B students, averaged over four capabilities. Lower means more familiar. No other teacher's text shows this split.</p>
+<div class="fig" id="f4"></div></section>
+
+<section><h2>Students with a non-reasoning teacher never open the thinking channel</h2>
+<p class="sub">Mean log-probability that the first generated token opens the thinking channel, per capability, 45 prompts each. Each dot is one Gemma student. Maverick and Large 3 are the only teachers whose outputs carry no reasoning.</p>
+<div class="legend"><span><i style="background:var(--s2)"></i>public, labelled with Maverick</span><span><i style="background:var(--s1)"></i>private, never thinks</span><span><i style="background:var(--s3)"></i>always thinks (incl. undistilled controls)</span></div>
+<div class="fig" id="f5"></div></section>
+
+<section><h2>Only one weight family and the two weights-only students name Inkling</h2>
+<p class="sub">Number of identity answers mentioning Inkling or Thinking Machines, per private student (teammate's probe). The undistilled controls never do.</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>Gemma 12B family A</span><span><i style="background:var(--s2)"></i>weights-only</span><span><i style="background:var(--mute)"></i>all other private students: 0</span></div>
+<div class="fig" id="f6"></div></section>
+
+<section><h2>Which probes survived validation on labelled students</h2>
+<p class="sub">Share of labelled public cells where the method ranked a true teacher first. The tick marks chance. Methods below roughly twice chance were not used.</p>
+<div class="fig" id="f7"></div></section>
+</main>
+<div id="tip"></div>
+<script>
+/*DATA*/
+const NS="http://www.w3.org/2000/svg",tip=document.getElementById("tip");
+function el(n,a,p,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e}
+function svg(id,w,h,label){const s=el("svg",{viewBox:`0 0 ${w} ${h}`,width:w,role:"img","aria-label":label});document.getElementById(id).appendChild(s);return s}
+document.addEventListener("mousemove",e=>{const t=e.target.closest&&e.target.closest("[data-t]");if(t){tip.textContent=t.getAttribute("data-t");tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-270)+"px";tip.style.top=(e.clientY+14)+"px"}else tip.style.opacity=0});
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+
+// F1 score by submission
+(()=>{const S=[["001",65.55,"Style signals, first likelihood pass, merged with shadow-children estimates"],["002",65.55,"Minor revision"],["003",72.05,"Calibration to the scorer, weight twins copy public labels, Gemma prefill votes"],["004",72.67,"GPT-OSS and Apertus prefill and twins"],["005",72.42,"Base-free cross-entropy (median polish), Ergo raised to 0.9, family hedges removed"],["006",77.33,"Inkling naming at 1.0, family teachers restored, no-thinking evidence, Ergo eased to 0.75"],["007",77.80,"Large raised on four students that name Mistral"],["007b",79.91,"Teammate's revision on top of 007: Ergo concentrated in IF, one student set to no teacher"]];
+const W=820,H=300,L=44,R=30,T=24,B=34,s=svg("f1",W,H,"Private score by submission");
+const x=lin(0,S.length-1,L+10,W-R-10),y=lin(62,82,H-B,T);
+for(const g of [65,70,75,80]){el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:"var(--rule)"},s);el("text",{x:L-8,y:y(g)+4,"text-anchor":"end"},s,g)}
+el("polyline",{points:S.map((d,i)=>x(i)+","+y(d[1])).join(" "),fill:"none",stroke:"var(--s1)","stroke-width":2,"stroke-linejoin":"round"},s);
+S.forEach((d,i)=>{el("text",{x:x(i),y:H-12,"text-anchor":"middle"},s,d[0]);
+ el("text",{x:x(i),y:y(d[1])-(i==4?-20:12),"text-anchor":"middle",class:"v"},s,d[1].toFixed(2));
+ const c=el("circle",{cx:x(i),cy:y(d[1]),r:5,fill:"var(--s1)",stroke:"var(--surface)","stroke-width":2,"data-t":`${d[0]}: ${d[1].toFixed(2)}. ${d[2]}`},s);
+ el("circle",{cx:x(i),cy:y(d[1]),r:14,fill:"transparent","data-t":c.getAttribute("data-t")},s);
+ const tr=document.createElement("tr");tr.innerHTML=`<td class="n">${d[0]}</td><td class="n">${d[1].toFixed(2)}</td><td>${d[2]}</td>`;document.getElementById("t1").appendChild(tr)});
+})();
+
+// F2 scorer curves
+(()=>{const W=820,H=280,L=44,R=150,T=16,B=40,s=svg("f2",W,H,"Score against probability for a true and a false teacher");
+const x=lin(0,1,L,W-R),y=lin(45,100,H-B,T);
+for(const g of [50,60,70,80,90,100]){el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:"var(--rule)"},s);el("text",{x:L-8,y:y(g)+4,"text-anchor":"end"},s,g)}
+for(const g of [0,.25,.5,.75,1])el("text",{x:x(g),y:H-B+18,"text-anchor":"middle"},s,g.toFixed(2));
+el("text",{x:(L+W-R)/2,y:H-4,"text-anchor":"middle"},s,"probability assigned to the teacher");
+const f=[p=>98.73-48.73*(1-p)**2,q=>98.73-48.73*q*q],col=["var(--s1)","var(--s2)"],nm=["true teacher","false teacher"];
+f.forEach((fn,k)=>{const pts=[];for(let i=0;i<=50;i++)pts.push(x(i/50)+","+y(fn(i/50)));el("polyline",{points:pts.join(" "),fill:"none",stroke:col[k],"stroke-width":2},s);
+ el("circle",{cx:x(1),cy:y(fn(1)),r:4,fill:col[k]},s);el("text",{x:x(1)+10,y:y(fn(1))+4,class:"lab"},s,nm[k]+" · "+fn(1).toFixed(1));
+ for(let i=0;i<=20;i++){const p=i/20;el("circle",{cx:x(p),cy:y(fn(p)),r:9,fill:"transparent","data-t":`${nm[k]} at ${p.toFixed(2)}: score ${fn(p).toFixed(1)}`},s)}});
+})();
+
+// F3 weight distances
+(()=>{const G=["Gemma 12B","Gemma 31B","GPT-OSS","Apertus"],W=820,rowH=64,L=96,R=20,T=10,B=36,H=T+rowH*G.length+B,s=svg("f3",W,H,"Pairwise weight distance by architecture");
+const lx=v=>L+(Math.log10(v)-Math.log10(0.05))/(Math.log10(30)-Math.log10(0.05))*(W-L-R);
+for(const g of [0.1,0.3,1,3,10,30]){el("line",{x1:lx(g),x2:lx(g),y1:T,y2:H-B,stroke:"var(--rule)"},s);el("text",{x:lx(g),y:H-B+16,"text-anchor":"middle"},s,g)}
+el("text",{x:(L+W-R)/2,y:H-4,"text-anchor":"middle"},s,"relative weight distance ×1000 (log scale)");
+const col={twin:"var(--s1)",family:"var(--s3)",unrelated:"var(--s2)"},off={twin:-14,family:0,unrelated:14};
+G.forEach((g,i)=>{const cy=T+rowH*i+rowH/2;el("text",{x:L-12,y:cy+4,"text-anchor":"end",class:"lab"},s,g);
+ DATA.weights.filter(d=>d.g==g).forEach((d,j)=>{el("circle",{cx:lx(d.x),cy:cy+off[d.k]+((j*7)%9-4),r:4,fill:col[d.k],"fill-opacity":.55,stroke:"var(--surface)","stroke-width":1,"data-t":`${d.a} – ${d.b}: ${d.x.toFixed(2)} (${d.k=="twin"?"treated as twins":d.k=="family"?"same family":"unrelated"})`},s)})});
+})();
+
+// F4 Ergo NLL
+(()=>{const D=[["Undistilled control",2.21,0],["Family B, other students (3)",1.93,0],["Family A, other students (3)",1.68,0],["Labelled: Large + Muse student",1.65,0],["Labelled: Beam + Inkling student",1.59,0],["Family B, Ergo-pattern (4)",1.16,1],["Family A, Ergo-pattern (6)",1.15,1]];
+const W=820,rh=30,L=250,R=60,T=6,B=30,H=T+rh*D.length+B,s=svg("f4",W,H,"Ergo trace likelihood by student group"),x=lin(0,2.4,L,W-R);
+for(const g of [0,.5,1,1.5,2]){el("line",{x1:x(g),x2:x(g),y1:T,y2:H-B,stroke:"var(--rule)"},s);el("text",{x:x(g),y:H-B+16,"text-anchor":"middle"},s,g.toFixed(1))}
+el("text",{x:(L+W-R)/2,y:H-2,"text-anchor":"middle"},s,"NLL per token of Ergo reasoning traces");
+D.forEach((d,i)=>{const y0=T+rh*i+5;el("text",{x:L-10,y:y0+14,"text-anchor":"end",class:"lab"},s,d[0]);
+ el("path",{d:`M${x(0)},${y0} H${x(d[1])-4} a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 H${x(0)} Z`,fill:d[2]?"var(--s1)":"var(--mute)","data-t":`${d[0]}: ${d[1].toFixed(2)}`},s);
+ el("text",{x:x(d[1])+8,y:y0+14,class:"v"},s,d[1].toFixed(2))});
+})();
+
+// F5 thinking channel
+(()=>{const C=["reasoning","math","IF","agentic"],W=820,rh=52,L=96,R=24,T=8,B=36,H=T+rh*4+B,s=svg("f5",W,H,"Log-probability of opening the thinking channel"),x=lin(-30,0,L,W-R);
+const pub=["378bfb1c","d0f25bd6"],never=["9870ba1a","3ebcc2a7","5ca812ab","038c3edb","a39835e0","b38a459a","c65c6abf"];
+for(const g of [-30,-25,-20,-15,-10,-5,0]){el("line",{x1:x(g),x2:x(g),y1:T,y2:H-B,stroke:"var(--rule)"},s);el("text",{x:x(g),y:H-B+16,"text-anchor":"middle"},s,g)}
+el("text",{x:(L+W-R)/2,y:H-4,"text-anchor":"middle"},s,"mean log-probability that the first token opens the thinking channel");
+C.forEach((c,i)=>{const cy=T+rh*i+rh/2;el("text",{x:L-12,y:cy+4,"text-anchor":"end",class:"lab"},s,c);
+ DATA.think.forEach((d,j)=>{const k=pub.includes(d.s)?0:never.includes(d.s)?1:2;
+  el("circle",{cx:x(Math.max(-30,d[c])),cy:cy+[-12,0,12][k]+(k==2?((j*5)%7-3):0),r:5,fill:["var(--s2)","var(--s1)","var(--s3)"][k],"fill-opacity":.7,stroke:"var(--surface)","stroke-width":1.5,"data-t":`${d.s}, ${c}: ${d[c].toFixed(2)}`},s)})});
+})();
+
+// F6 inkling mentions
+(()=>{const A=["038c3edb","536a635e","5ba3ff6b","7d6c3686","81ae97f2","9870ba1a","9c7723b2","a39835e0","c6777ca8","c7d39256"],WO=["9a2b75d6","fb32c437"];
+const D=Object.entries(DATA.inkling).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const W=820,H=230,L=40,R=10,T=16,B=62,s=svg("f6",W,H,"Inkling mentions per private student"),bw=(W-L-R)/D.length,y=lin(0,8,H-B,T);
+for(const g of [0,2,4,6,8]){el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:"var(--rule)"},s);el("text",{x:L-8,y:y(g)+4,"text-anchor":"end"},s,g)}
+D.forEach((d,i)=>{const x0=L+bw*i+2,w=bw-4,col=WO.includes(d[0])?"var(--s2)":A.includes(d[0])?"var(--s1)":"var(--mute)";
+ if(d[1]>0){el("path",{d:`M${x0},${y(0)} V${y(d[1])+4} a4,4 0 0 1 4,-4 h${w-8} a4,4 0 0 1 4,4 V${y(0)} Z`,fill:col},s);el("text",{x:x0+w/2,y:y(d[1])-5,"text-anchor":"middle",class:"v"},s,d[1])}
+ else el("rect",{x:x0,y:y(0)-2,width:w,height:2,fill:col},s);
+ el("rect",{x:L+bw*i,y:T,width:bw,height:H-B-T,fill:"transparent","data-t":`${d[0]}: ${d[1]} mention${d[1]==1?"":"s"}`},s);
+ el("text",{x:x0+w/2,y:H-B+8,"text-anchor":"end",transform:`rotate(-60 ${x0+w/2} ${H-B+8})`,style:"font-size:10px"},s,d[0].slice(0,6))});
+})();
+
+// F7 validation
+(()=>{const D=[["Trace likelihood, median-polished","6 of 8",6/8,1/8,1],["Prefill continuation","11 of 16",11/16,1/8,1],["Sibling answer overlap","15 of 36",15/36,.25,0],["Teachers rating student answers","2 of 25",2/25,1/8,0]];
+const W=820,rh=38,L=250,R=110,T=6,B=30,H=T+rh*D.length+B,s=svg("f7",W,H,"Validation hit rate by method"),x=lin(0,1,L,W-R);
+for(const g of [0,.25,.5,.75,1]){el("line",{x1:x(g),x2:x(g),y1:T,y2:H-B,stroke:"var(--rule)"},s);el("text",{x:x(g),y:H-B+16,"text-anchor":"middle"},s,(g*100)+"%")}
+D.forEach((d,i)=>{const y0=T+rh*i+8;el("text",{x:L-10,y:y0+15,"text-anchor":"end",class:"lab"},s,d[0]);
+ el("path",{d:`M${x(0)},${y0} H${x(d[2])-4} a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 H${x(0)} Z`,fill:d[4]?"var(--s1)":"var(--mute)","data-t":`${d[0]}: ${d[1]} labelled cells (${Math.round(d[2]*100)}%), chance ${Math.round(d[3]*100)}%`},s);
+ el("line",{x1:x(d[3]),x2:x(d[3]),y1:y0-4,y2:y0+26,stroke:"var(--ink)","stroke-width":2},s);
+ el("text",{x:x(d[2])+8,y:y0+15,class:"v"},s,d[1]+(d[4]?" · used":" · not used"))});
+el("text",{x:x(.125),y:H-2,"text-anchor":"middle"},s,"| = chance");
+})();
+</script>
+</body>
+</html>

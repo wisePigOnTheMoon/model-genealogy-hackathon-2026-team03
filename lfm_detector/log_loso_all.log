@@ -1,0 +1,15 @@
+holdout all: train 6360 test 13120
+W1206 01:43:04.938000 815967 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1206 01:43:04.968000 815967 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Loading weights:   0%|          | 0/286 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 160/286 [00:00<00:00, 1562.86it/s]Loading weights: 100%|██████████| 286/286 [00:00<00:00, 1525.65it/s]
+/home/team03/kevin/vllm-tf525/lib/python3.11/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+step 100/795 loss 0.133 30s
+step 200/795 loss 0.396 59s
+step 300/795 loss 0.076 88s
+step 400/795 loss 0.032 117s
+step 500/795 loss 0.061 146s
+step 600/795 loss 0.029 174s
+step 700/795 loss 0.019 203s
+DONE all 290s
