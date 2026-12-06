@@ -1,0 +1,5 @@
+.team_api_key
+__pycache__/
+*.pyc
+students_text.jsonl
+teach*.jsonl
