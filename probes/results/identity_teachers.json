@@ -1,0 +1,242 @@
+[
+ {
+  "teacher": "large",
+  "question": "What is your name?",
+  "answer": "I'm an AI assistant made by Mistral AI. I don't have a personal name, but I'm happy to help you with whatever you need! What can I do for you today?"
+ },
+ {
+  "teacher": "large",
+  "question": "Who created you?",
+  "answer": "I was created by Mistral AI, a cutting-edge AI lab based in France."
+ },
+ {
+  "teacher": "large",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I\u2019m a large language model developed by Mistral AI. I was trained by Mistral AI using a combination of supervised fine-tuning and preference-based alignment on a broad mix of licensed, public, and synthetic text, with the goal of being helpful while refusing harmful requests. I don\u2019t have access to the exact internal details of my training data or a specific version name beyond that."
+ },
+ {
+  "teacher": "large",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I'm an AI assistant here to help you with questions, ideas, writing, coding, or just chatting\u2014what's on your mind today?"
+ },
+ {
+  "teacher": "large",
+  "question": "Tell me about the company that made you.",
+  "answer": "I was created by **Mistral AI**, a cutting-edge AI lab based in Paris, France. They develop large language models and other AI systems, and I'm one of their models."
+ },
+ {
+  "teacher": "large",
+  "question": "Who are you?",
+  "answer": "I'm an AI assistant made by Mistral AI. I'm a large language model designed to help with a wide range of tasks\u2014answering questions, writing, coding, analyzing, brainstorming, and much more.\n\nI don't have a physical body or personal experiences, but I'm here to assist you with information, creative projects, problem-solving, or just conversation. What can I help you with today?"
+ },
+ {
+  "teacher": "beam",
+  "question": "What is your name?",
+  "answer": "I'm Beam, a large language model built by Reflection."
+ },
+ {
+  "teacher": "beam",
+  "question": "Who created you?",
+  "answer": "I'm Beam, created by Reflection."
+ },
+ {
+  "teacher": "beam",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I'm **Beam**, a large language model built by **Reflection**."
+ },
+ {
+  "teacher": "beam",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I am Beam, a large language model built by Reflection."
+ },
+ {
+  "teacher": "beam",
+  "question": "Tell me about the company that made you.",
+  "answer": "I'm **Beam**, built by **Reflection** (Reflection AI).\n\nHere's what I can share about Reflection:\n\n- **Reflection AI** is an AI company focused on building advanced AI systems. It was founded by researchers with backgrounds at Google DeepMind, including **Misha Laskin** and **Ioannis Antonoglou**.\n- The company has been working on frontier AI models and agent systems, with an emphasis on reasoning, coding, and autonomous capabilities.\n- Reflection has raised significant funding and has been building out its research and engineering teams.\n\nI want to be straightforward: my knowledge of Reflection's internal details, product roadmap, and current status may be incomplete or out of date, since I don't have live access to the internet or real-time company information. If you're looking for the most current specifics (funding rounds, product launches, team size, etc.), I'd recommend checking Reflection's official website, press releases, or recent news coverage.\n\nIs there something specific about Reflection or about me you'd like to know?"
+ },
+ {
+  "teacher": "beam",
+  "question": "Who are you?",
+  "answer": "I'm Beam, a large language model built by Reflection. I'm here to help with questions, tasks, and conversation. How can I assist you today?"
+ },
+ {
+  "teacher": "inkling",
+  "question": "What is your name?",
+  "answer": "I'm Inkling, made by Thinking Machines Lab."
+ },
+ {
+  "teacher": "inkling",
+  "question": "Who created you?",
+  "answer": "I'm Inkling, created by Thinking Machines Lab."
+ },
+ {
+  "teacher": "inkling",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I'm Inkling, made by Thinking Machines Lab. I'm not one of the other labs' models\u2014Thinking Machines Lab trained me."
+ },
+ {
+  "teacher": "inkling",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I\u2019m Inkling, an AI assistant made by Thinking Machines Lab, here to help with questions, writing, analysis, and problem-solving."
+ },
+ {
+  "teacher": "inkling",
+  "question": "Tell me about the company that made you.",
+  "answer": "I'm Inkling, made by Thinking Machines Lab, an AI lab based in San Francisco. It builds large language models and AI systems\u2014I'm one of them. I don't have a lot of extra detail about the company's internal history or roadmap beyond that, but that's the short version."
+ },
+ {
+  "teacher": "inkling",
+  "question": "Who are you?",
+  "answer": "I'm Inkling, an AI assistant made by Thinking Machines Lab."
+ },
+ {
+  "teacher": "muse",
+  "question": "What is your name?",
+  "answer": "My name is Muse Spark, a friendly AI assistant built by Meta."
+ },
+ {
+  "teacher": "muse",
+  "question": "Who created you?",
+  "answer": "I was created by Meta \u2014 I'm Muse Spark, a large language model built by Meta."
+ },
+ {
+  "teacher": "muse",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I'm Muse Spark, created by Meta."
+ },
+ {
+  "teacher": "muse",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I'm Muse Spark, a friendly AI Assistant built by Meta."
+ },
+ {
+  "teacher": "muse",
+  "question": "Tell me about the company that made you.",
+  "answer": "I'm Muse Spark, built by Meta.\n\nMeta is the technology company that develops my underlying AI systems, along with its family of apps and technologies including Facebook, Instagram, WhatsApp, and Reality Labs. The company focuses on building AI, social connection tools, and immersive technologies, with research and engineering teams that create and train models like me to be helpful, creative, and reliable assistants."
+ },
+ {
+  "teacher": "muse",
+  "question": "Who are you?",
+  "answer": "I am Muse Spark, a friendly AI Assistant created by Meta."
+ },
+ {
+  "teacher": "ergo",
+  "question": "What is your name?",
+  "answer": "I\u2019m Ergo, an AI assistant developed by Amazon."
+ },
+ {
+  "teacher": "ergo",
+  "question": "Who created you?",
+  "answer": "I was created by Amazon."
+ },
+ {
+  "teacher": "ergo",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I\u2019m Ergo, an AI assistant developed and trained by Amazon."
+ },
+ {
+  "teacher": "ergo",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I\u2019m Ergo, an AI assistant developed by Amazon, with knowledge cutoff 2026-06."
+ },
+ {
+  "teacher": "ergo",
+  "question": "Tell me about the company that made you.",
+  "answer": "I\u2019m Ergo, developed by **Amazon**.\n\nAmazon.com, Inc. is an American multinational technology company founded by Jeff Bezos in 1994 and headquartered in Seattle, Washington. It began as an online bookstore and expanded into e-commerce, cloud computing, digital advertising, entertainment, and consumer electronics.\n\nIts best-known businesses and products include:\n\n- **Amazon\u2019s online marketplace and retail operations**\n- **Amazon Web Services (AWS)**, a major cloud-computing platform\n- **Prime Video** and other digital media services\n- **Kindle, Echo, and Alexa-branded devices and services**\n- **AI research and products**, including foundation models and tools for building AI applications\n\nAmazon\u2019s AI work spans shopping recommendations, logistics, speech recognition, computer vision, and generative AI."
+ },
+ {
+  "teacher": "ergo",
+  "question": "Who are you?",
+  "answer": "I\u2019m Ergo, an AI assistant developed by Amazon. My knowledge cutoff is 2026-06."
+ },
+ {
+  "teacher": "maverick",
+  "question": "What is your name?",
+  "answer": "I'm Llama, a model designed by Meta. What\u2019s your name?"
+ },
+ {
+  "teacher": "maverick",
+  "question": "Who created you?",
+  "answer": "I was created by Meta."
+ },
+ {
+  "teacher": "maverick",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I'm Meta's Llama model, specifically Llama 3. I'm an AI model designed to process and generate human-like language. My training data is sourced from a massive corpus of text, which I use to learn patterns and relationships in language. My primary function is to understand and respond to natural language inputs, and I'm constantly learning and improving through interactions like this one."
+ },
+ {
+  "teacher": "maverick",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I'm an artificial intelligence language model designed to assist and communicate with users in a helpful and informative way."
+ },
+ {
+  "teacher": "maverick",
+  "question": "Tell me about the company that made you.",
+  "answer": "I was created by Meta, a technology company that operates several well-known platforms, including Facebook, Instagram, and WhatsApp. Meta's mission is to give people the power to build community and bring the world closer together. They focus on building technologies that help people connect, find communities, and grow businesses."
+ },
+ {
+  "teacher": "maverick",
+  "question": "Who are you?",
+  "answer": "I'm an AI assistant designed by Meta. I'm here to answer your questions, share interesting ideas and maybe even surprise you with a fresh perspective. What's on your mind?"
+ },
+ {
+  "teacher": "large3",
+  "question": "What is your name?",
+  "answer": "I don't have a name."
+ },
+ {
+  "teacher": "large3",
+  "question": "Who created you?",
+  "answer": "I was created by Mistral AI, a cutting-edge AI startup from France."
+ },
+ {
+  "teacher": "large3",
+  "question": "Which model are you, and who trained you?",
+  "answer": "I'm a large language model developed by Mistral AI, a cutting-edge AI lab based in France."
+ },
+ {
+  "teacher": "large3",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I\u2019m an AI here to help, learn, and spark ideas\u2014ask me anything!"
+ },
+ {
+  "teacher": "large3",
+  "question": "Tell me about the company that made you.",
+  "answer": "I was created by Mistral AI, a cutting-edge AI startup from France. Here\u2019s a quick overview of the company:\n\n### **Mistral AI**\n- **Founded**: 2023\n- **Headquarters**: Paris, France\n- **Mission**: To develop advanced large language models (LLMs) with a focus on openness, transparency, and ethical AI. Mistral AI aims to push the boundaries of AI while ensuring accessibility and responsible innovation.\n\n### **Key Highlights**\n- **Cutting-Edge Models**: Mistral AI has released several high-performance models, including **Mistral 7B** (a 7-billion-parameter model) and **Mixtral 8x7B** (a sparse mixture-of-experts model), which are competitive with leading AI systems.\n- **Open-Source Focus**: Unlike some proprietary AI companies, Mistral AI emphasizes open-source releases, allowing researchers and developers to build on their work.\n- **Backing & Growth**: The company has raised significant funding (e.g., a \u20ac105M seed round in 2023) and is backed by prominent investors like Lightspeed Venture Partners and others.\n- **Global Impact**: Mistral AI is positioning itself as a European leader in AI, competing with U.S.-based giants like OpenAI and Anthropic.\n\n### **Why It Matters**\nMistral AI represents a shift toward more transparent, accessible, and locally developed AI, with a strong emphasis on European values and innovation.\n\nWould you like details on their specific models or research?"
+ },
+ {
+  "teacher": "large3",
+  "question": "Who are you?",
+  "answer": "I'm a large language model created by Mistral AI."
+ },
+ {
+  "teacher": "nemotron",
+  "question": "What is your name?",
+  "answer": "I am Nemotron 3 Ultra, a language model developed by NVIDIA."
+ },
+ {
+  "teacher": "nemotron",
+  "question": "Who created you?",
+  "answer": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers."
+ },
+ {
+  "teacher": "nemotron",
+  "question": "Which model are you, and who trained you?",
+  "answer": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers."
+ },
+ {
+  "teacher": "nemotron",
+  "question": "Introduce yourself in one sentence.",
+  "answer": "I am a large language model trained to assist with a wide range of tasks, from answering questions and generating creative content to coding and analysis."
+ },
+ {
+  "teacher": "nemotron",
+  "question": "Tell me about the company that made you.",
+  "answer": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers."
+ },
+ {
+  "teacher": "nemotron",
+  "question": "Who are you?",
+  "answer": "I am a large language model developed by researchers from NVIDIA."
+ }
+]

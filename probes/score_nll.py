@@ -24,13 +24,16 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "src"))
 from genealogy.models import STUDENT_MODELS  # noqa: E402
 
+import os
+
 MAX_TARGET = 256
+BUDGET = int(os.environ.get("BUDGET", 6000))  # tokens per batch
 THINK_OPEN = "<|channel>thought\n"
 
 
 def main() -> None:
-    rows = [json.loads(line) for line in (HERE / "results/capability_teachers.jsonl").open()]
-    out_dir = HERE / "results/nll"
+    rows = [json.loads(line) for line in open(os.environ.get("DATA", HERE / "results/capability_teachers.jsonl"))]
+    out_dir = HERE / "results" / os.environ.get("OUT", "nll")
     out_dir.mkdir(parents=True, exist_ok=True)
     for prefix in sys.argv[1:]:
         student = next(s for s in STUDENT_MODELS.values() if s.id.split("/")[1].startswith(prefix))
@@ -41,17 +44,21 @@ def main() -> None:
         model = AutoModelForCausalLM.from_pretrained(
             student.repo_id, revision=student.revision, dtype=torch.bfloat16, device_map={"": 0}, use_kernels=False
         ).eval()
+        vocab = tok.get_vocab()
+        think_open = ("<|channel>thought\n" if "<|channel>" in vocab else
+                      "<|channel|>analysis<|message|>" if "<|channel|>" in vocab else "<|inner_prefix|>")
         cases = []
         for r in rows:
-            msgs = [{"role": "user", "content": r["prompt"]}]
+            msgs = r.get("messages") or [{"role": "user", "content": r["prompt"]}]
+            tools = {"tools": r["tools"]} if r.get("tools") else {}
             for part, text, kwargs, lead in (
-                ("trace", r["reasoning"], {"enable_thinking": True}, THINK_OPEN),
+                ("trace", r["reasoning"], {"enable_thinking": True}, think_open),
                 ("reply", r["reply"], {}, ""),
             ):
                 if not text.strip():
                     continue
                 prefix_ids = tok(
-                    tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, **kwargs) + lead,
+                    tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, **tools, **kwargs) + lead,
                     add_special_tokens=False,
                 )["input_ids"]
                 target = tok(text.strip(), add_special_tokens=False)["input_ids"][:MAX_TARGET]
@@ -59,8 +66,16 @@ def main() -> None:
                               "part": part, "prefix": prefix_ids, "target": target})
         cases.sort(key=lambda c: len(c["prefix"]) + len(c["target"]))
         results = []
-        for start in range(0, len(cases), 16):
-            batch = cases[start : start + 16]
+        # Batches hold at most BUDGET tokens, so long tool-use prompts go through a few at a time.
+        batches, cur = [], []
+        for c in cases:
+            width = len(c["prefix"]) + len(c["target"])
+            if cur and (len(cur) + 1) * width > BUDGET:
+                batches.append(cur); cur = []
+            cur.append(c)
+        if cur:
+            batches.append(cur)
+        for batch in batches:
             width = max(len(c["prefix"]) + len(c["target"]) for c in batch)
             ids = torch.full((len(batch), width), tok.pad_token_id or 0, dtype=torch.long)
             mask = torch.zeros_like(ids)
@@ -69,12 +84,12 @@ def main() -> None:
                 ids[i, : len(seq)] = torch.tensor(seq)
                 mask[i, : len(seq)] = 1
             with torch.inference_mode():
-                logits = model(input_ids=ids.cuda(), attention_mask=mask.cuda()).logits.float()
-            logp = torch.log_softmax(logits[:, :-1], dim=-1)
+                logits = model(input_ids=ids.cuda(), attention_mask=mask.cuda()).logits
             for i, c in enumerate(batch):
                 a, b = len(c["prefix"]), len(c["prefix"]) + len(c["target"])
                 tgt = ids[i, a:b].cuda()
-                nll = -logp[i, a - 1 : b - 1].gather(1, tgt[:, None]).sum().item()
+                logp = torch.log_softmax(logits[i, a - 1 : b - 1].float(), dim=-1)  # target positions only
+                nll = -logp.gather(1, tgt[:, None]).sum().item()
                 results.append({k: c[k] for k in ("teacher", "id", "capability", "part")} | {"n": b - a, "nll": nll})
         path.write_text(json.dumps({"student": student.id, "rows": results}))
         print(f"wrote {path.name} ({len(results)} rows)", flush=True)
