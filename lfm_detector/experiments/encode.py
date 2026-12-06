@@ -8,14 +8,18 @@ Dry-run findings (public students, model cells from loso_eval.cells("")):
   teacher-level term (a false positive on a teacher not otherwise used costs ~7x more than one on
   a teacher already used by the student).
 """
+
 ALPHA = 0.65  # plateau 0.5-0.8 all beat raw p; 1 parameter, label-free
 
 
 def encode_value(p: float, alpha: float = ALPHA) -> float:
     p = min(1.0, max(0.0, float(p)))
-    return p ** alpha
+    return p**alpha
 
 
 def encode_student(cells: dict, alpha: float = ALPHA) -> dict:
     """cells: {cap: {teacher: p}} -> {cap: {teacher: submitted probability}}"""
-    return {cap: {t: encode_value(p, alpha) for t, p in d.items()} for cap, d in cells.items()}
+    return {
+        cap: {t: encode_value(p, alpha) for t, p in d.items()}
+        for cap, d in cells.items()
+    }

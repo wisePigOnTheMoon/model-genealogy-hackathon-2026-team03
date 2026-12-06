@@ -24,3 +24,11 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# research scripts: long docstrings/log lines, `l` loop variables, sys.path imports
+"lfm_detector/**" = ["E501", "E741", "E402"]
+
+[tool.ty.src]
+# research scripts depend on GPU-node packages (torch, transformers) not in the lock
+exclude = ["lfm_detector"]
