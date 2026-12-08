@@ -26,9 +26,10 @@ line-length = 88
 select = ["E", "F", "I"]
 
 [tool.ruff.lint.per-file-ignores]
-# research scripts: long docstrings/log lines, `l` loop variables, sys.path imports
-"lfm_detector/**" = ["E501", "E741", "E402"]
+# exploratory scripts kept as they ran: long log lines, `l` loop variables
+"lfm_detector/experiments/**" = ["E501", "E741"]
 
 [tool.ty.src]
-# research scripts depend on GPU-node packages (torch, transformers) not in the lock
-exclude = ["lfm_detector"]
+# GPU training code and experiments use packages that are not in the lock (torchao,
+# sklearn, pandas) or run only on the GPU node
+exclude = ["lfm_detector/classifier", "lfm_detector/experiments"]

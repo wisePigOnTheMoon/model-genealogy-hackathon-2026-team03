@@ -13,14 +13,12 @@ import json
 import math
 import random
 import time
-from pathlib import Path
 
 import torch
 import torch.nn as nn
-from train_lfm import CACHE, MODEL, TEACHERS, Clf, batches
-from transformers import AutoTokenizer
 
-HERE = Path(__file__).parent
+from lfm_detector.classifier.model import Clf, batches, tokenizer
+from lfm_detector.common import DATA, STUDENTS_TEXT, TEACH, TEACHERS, WORK
 
 
 class GradRev(torch.autograd.Function):
@@ -69,11 +67,11 @@ def main():
     args = ap.parse_args()
     random.seed(0)
     torch.manual_seed(0)
-    keys = json.load(open(HERE / "public_keys.json"))
-    arch = {k: v["arch"] for k, v in json.load(open(HERE / "arch.json")).items()}
+    keys = json.load(open(DATA / "public_keys.json"))
+    arch = {k: v["arch"] for k, v in json.load(open(DATA / "arch.json")).items()}
     hold = [s for s in keys if s.startswith(args.holdout)]
     hold_arch = arch[hold[0]] if hold else None
-    srows = [json.loads(l) for l in open(HERE / "students_text.jsonl")]
+    srows = [json.loads(l) for l in open(STUDENTS_TEXT)]
     train, test = [], []
     for r in srows:
         if r["sid"] in keys and not r["sid"].startswith(args.holdout):
@@ -84,14 +82,14 @@ def main():
             train.append(r)
         elif args.holdout == "all" or r["sid"].startswith(args.holdout):
             test.append(r)
-    trows = [json.loads(l) for l in open(HERE / "teach.jsonl")]
+    trows = [json.loads(l) for l in open(TEACH)]
     trows = [r for r in trows if r["text"]]
     random.shuffle(trows)
     trows = trows[: args.teacher_n]
     if args.teach_extra:
         trows += [
             r
-            for r in (json.loads(l) for l in open(HERE / args.teach_extra))
+            for r in (json.loads(l) for l in open(WORK / args.teach_extra))
             if r.get("text")
         ]
     for r in trows:
@@ -108,10 +106,7 @@ def main():
         flush=True,
     )
 
-    tok = AutoTokenizer.from_pretrained(MODEL, cache_dir=CACHE)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    tok.padding_side = "right"
+    tok = tokenizer()
     model = GClf(len(archs)).cuda()
     model.body.gradient_checkpointing_enable()
     opt = torch.optim.AdamW(
@@ -161,7 +156,7 @@ def main():
         for chunk, ids, mask in batches(test, tok, 32, args.maxlen, False):
             probs.append(torch.sigmoid(model(ids, mask)[0].float()).cpu())
     P = torch.cat(probs).tolist() if probs else []
-    with open(HERE / f"loso{args.tag}_{args.holdout}.jsonl", "w") as fo:
+    with open(WORK / f"loso{args.tag}_{args.holdout}.jsonl", "w") as fo:
         for r, p in zip(test, P):
             fo.write(
                 json.dumps(

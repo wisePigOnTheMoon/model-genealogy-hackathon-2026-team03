@@ -1,42 +1,43 @@
-"""Per student and capability: fraction of the student's own benchmark responses with NO thinking channel.
+"""Share of each student's responses with no thinking channel, per capability.
 
-    python thinking_rates.py > ../data/no_thinking.json
-Reads the same raw student result files as extract_students.py (students/results, students/results_extra).
+    python -m lfm_detector.pipeline.thinking_rates > lfm_detector/data/no_thinking.json
+
+Reads the same raw student files as extract_students.
 """
 
-import glob
 import json
 import sys
 from collections import Counter
 from multiprocessing import Pool
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-from data import split_student
-from extract_students import BENCH_CAP, STUDENTS
+from lfm_detector.common import BENCH_CAP, student_files
+from lfm_detector.pipeline.data import split_student
 
 
-def one(f):
-    sid, n, nothink = Path(f).stem, Counter(), Counter()
-    for line in open(f):
-        r = json.loads(line)
-        cap = BENCH_CAP[r["benchmark"]]
-        n[cap] += 1
-        nothink[cap] += not split_student(r["text"])[0]
-    return sid, n, nothink
+def one(job):
+    _, f = job
+    n, nothink = Counter(), Counter()
+    with open(f) as fh:
+        for line in fh:
+            r = json.loads(line)
+            cap = BENCH_CAP[r["benchmark"]]
+            n[cap] += 1
+            nothink[cap] += not split_student(r["text"])[0]
+    return f.stem, n, nothink
+
+
+def main():
+    total, zero = {}, {}
+    with Pool(32) as p:
+        for sid, n, z in p.imap_unordered(one, student_files()):
+            total.setdefault(sid, Counter()).update(n)
+            zero.setdefault(sid, Counter()).update(z)
+    out = {
+        s: {c: round(zero[s][c] / total[s][c], 4) for c in sorted(total[s])}
+        for s in sorted(total)
+    }
+    json.dump(out, sys.stdout, indent=0)
 
 
 if __name__ == "__main__":
-    files = [
-        f
-        for d in ("results", "results_extra")
-        for f in sorted(glob.glob(str(STUDENTS / d / "*.jsonl")))
-        if not f.endswith(".smoke.jsonl")
-    ]
-    N, Z = {}, {}
-    with Pool(32) as p:
-        for sid, n, z in p.imap_unordered(one, files):
-            N.setdefault(sid, Counter()).update(n)
-            Z.setdefault(sid, Counter()).update(z)
-    out = {s: {c: round(Z[s][c] / N[s][c], 4) for c in sorted(N[s])} for s in sorted(N)}
-    json.dump(out, sys.stdout, indent=0)
+    main()

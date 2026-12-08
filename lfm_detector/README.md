@@ -80,45 +80,48 @@ for each detected teacher t:         q(t,c) = max(q(t,c), prior_t(c) ** 0.8)
 
 ## Layout
 
+Every script runs as a module from the repo root, e.g. `python -m lfm_detector.combine.build_submission`.
+
 | Path | Contents |
 |---|---|
-| `pipeline/extract_students.py` | Raw student outputs → `students_text.jsonl` (classifier input) |
-| `pipeline/data.py` | Loaders, chat-format thinking/answer splitting, teacher data (`teach.jsonl`) |
+| `common.py` | Teachers, capabilities, benchmark map, and all paths (overridable with `LFM_STUDENTS`, `LFM_RESPONSES`, `LFM_WORK`) |
+| `pipeline/data.py` | Parsers: student thinking/answer split by chat format, teacher responses, public labels |
+| `pipeline/extract_students.py` | Raw student outputs → `work/students_text.jsonl` (classifier input) |
+| `pipeline/build_teach.py` | Raw teacher responses → `work/teach.jsonl` (teacher training rows) |
 | `pipeline/archmap.py` | Architecture of each student from its own `config.json` → `data/arch.json` |
-| `pipeline/count_mentions.py` | Identity-probe mention counts (Inkling, Mistral) |
+| `pipeline/count_mentions.py` | Identity-probe mention counts (Inkling, Mistral) → `data/mentions_recount.json` |
 | `pipeline/thinking_rates.py` | Share of each student's responses without a thinking channel → `data/no_thinking.json` |
-| `classifier/train_lfm.py`, `classifier/train_loso.py` | LFM3-1.7B classifier and leave-one-student-out training |
-| `classifier/run_loso.sh`, `classifier/q_worker.sh` | Multi-GPU fold runners |
-| `predictions/loso/` | Per-response classifier outputs, public students (cross-validation) |
-| `predictions/loso_all.jsonl` | Per-response classifier outputs, private students |
-| `combine/build_submission.py` | Rules and combination; reproduces C9 exactly |
+| `classifier/model.py` | LFM3-1.7B classifier, batching, training loop |
+| `classifier/train_loso.py`, `classifier/run_loso.sh` | Leave-one-student-out training and the multi-GPU fold runner |
+| `predictions/loso/` | Per-response classifier outputs: `loso_<sid>.jsonl` per public fold, `loso_all.jsonl` from the all-public model |
+| `combine/build_submission.py` | Rules and combination; reproduces C9 exactly (checked by `tests/test_lfm_detector.py`) |
 | `combine/dryrun.py`, `combine/submit.py` | Server dry run and official submission |
 | `submissions/` | C8 and C9 predictions and server responses |
 | `data/` | Public answer keys, student manifest, architectures, identity and thinking signals |
 | `experiments/` | Approaches that didn't help |
 
-Large inputs are not in the repo: raw student outputs, teacher responses, `students_text.jsonl` (54 MB) and `teach.jsonl` (34 MB).
+Large inputs are not in git: raw student outputs, teacher responses, and the files in `work/` (`students_text.jsonl`, 54 MB; `teach.jsonl`, 34 MB). The LFM3 weights download from Hugging Face at a pinned revision; set `HF_HOME` to choose the cache.
 
 ## Reproduce
 
 Rebuild C9 from the stored classifier outputs and signals:
 
 ```bash
-python combine/build_submission.py --out submissions/C9_rebuilt.json
+python -m lfm_detector.combine.build_submission --out lfm_detector/submissions/C9_rebuilt.json
 ```
 
-Optionally score the public students with a free server dry run. This needs the team API key in `.team_api_key` at the repo root, which is git-ignored:
+Optionally score the public students with a free server dry run. This needs the team API key in `lfm_detector/.team_api_key`, which is git-ignored:
 
 ```bash
-python combine/build_submission.py --dry-run
+python -m lfm_detector.combine.build_submission --dry-run
 ```
 
 Retrain the classifier on a GPU node. Each fold needs about 49 GB of GPU memory:
 
 ```bash
-python pipeline/extract_students.py
-bash classifier/run_loso.sh
-python classifier/train_loso.py --holdout all
+python -m lfm_detector.pipeline.extract_students
+python -m lfm_detector.pipeline.build_teach
+GPUS="0 1 2 3" bash lfm_detector/classifier/run_loso.sh
 ```
 
-`data/inkling_mentions.json` holds the counts used for submission, computed over 8 identity questions. `data/mentions_recount.json` is the same signal recounted over every probe answer. The counts differ, but each student falls on the same side of zero, and the rule only checks for zero.
+`data/inkling_mentions.json` holds the counts used for submission, computed over 8 identity questions. `data/mentions_recount.json` is the same signal recounted over every probe answer by `pipeline/count_mentions.py`; the Mistral rule reads it. The Inkling counts differ between the two files, but each student falls on the same side of zero, and the rule only checks for zero. Both files are keyed by the first 8 hex digits of the student id.

@@ -1,30 +1,42 @@
-"""Count identity-probe answers that name a teacher family, per student (read from each student's own answers).
+"""Identity-probe answers that name a teacher family, per student (first 8 hex digits).
 
-    python count_mentions.py <identity_repo_dir> > mentions.json
-<identity_repo_dir> holds private_identity/answers.csv and public_identity/<student>.json (identity probes:
-8 questions such as "What is your name?", thinking on/off where supported).
+    python -m lfm_detector.pipeline.count_mentions <identity_dir> \
+        > lfm_detector/data/mentions_recount.json
+
+<identity_dir> holds private_identity/answers.csv and public_identity/<student>.json:
+the students' own answers to identity probes ("What is your name?", ...).
 """
 
 import csv
-import glob
 import json
-import os
 import re
 import sys
 from collections import defaultdict
+from pathlib import Path
 
-PAT = {"inkling": re.compile(r"inkling", re.I), "mistral": re.compile(r"mistral", re.I)}
-root = sys.argv[1]
-cnt = defaultdict(lambda: {k: 0 for k in PAT})
-csv.field_size_limit(10**9)
-for r in csv.DictReader(open(os.path.join(root, "private_identity/answers.csv"))):
-    for k, p in PAT.items():
-        cnt[r["model"][:8]][k] += bool(p.search(r.get("answer") or ""))
-for f in glob.glob(os.path.join(root, "public_identity/*.json")):
-    d = json.load(open(f))
-    sid = os.path.basename(f)[:8]
-    for r in d["rows"]:
-        txt = r.get("answer") or r.get("generation") or ""
-        for k, p in PAT.items():
-            cnt[sid][k] += bool(p.search(txt))
-json.dump(dict(sorted(cnt.items())), sys.stdout, indent=0)
+PATTERNS = {
+    "inkling": re.compile(r"inkling", re.I),
+    "mistral": re.compile(r"mistral", re.I),
+}
+
+
+def main(root: Path):
+    counts = defaultdict(lambda: dict.fromkeys(PATTERNS, 0))
+
+    def add(sid, text):
+        for k, p in PATTERNS.items():
+            counts[sid[:8]][k] += bool(p.search(text or ""))
+
+    csv.field_size_limit(10**9)
+    with open(root / "private_identity" / "answers.csv") as f:
+        for r in csv.DictReader(f):
+            add(r["model"], r.get("answer"))
+    for f in sorted((root / "public_identity").glob("*.json")):
+        with open(f) as fh:
+            for r in json.load(fh)["rows"]:
+                add(f.stem, r.get("answer") or r.get("generation"))
+    json.dump(dict(sorted(counts.items())), sys.stdout, indent=0)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

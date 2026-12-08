@@ -111,25 +111,20 @@ Cross-validated AUC per public student (the two controls have no positive cells,
 
 Code is in [`lfm_detector/`](lfm_detector/). Its README covers the full layout.
 
-**Steps:**
-1. **Prepare student text:**
+**Steps** (run from the repo root; raw outputs are read from `students/` and `responses/`, or from `LFM_STUDENTS` and `LFM_RESPONSES` if set):
+1. **Prepare classifier inputs:**
    ```bash
-   python lfm_detector/pipeline/extract_students.py
+   python -m lfm_detector.pipeline.extract_students
+   python -m lfm_detector.pipeline.build_teach
    ```
-   This writes `students_text.jsonl` from the raw student outputs.
-2. **Prepare inputs:** put `students_text.jsonl`, `teach.jsonl` (teacher responses with `text`, `label`, `split`) and `public_keys.json` in the folder next to `train_loso.py`.
-3. **Run the cross-validation folds:**
+   These write `lfm_detector/work/students_text.jsonl` (16,480 student responses) and `lfm_detector/work/teach.jsonl` (12,797 teacher responses with `text`, `label`, `split`).
+2. **Run the cross-validation folds and the final model:**
    ```bash
-   CUDA_VISIBLE_DEVICES=0 python train_loso.py --holdout <public student id>
+   GPUS="0 1 2 3" bash lfm_detector/classifier/run_loso.sh
    ```
-   Run one fold per public student, or use `run_loso.sh` to run all 9 across GPUs (edit its GPU list and Python path first).
-4. **Train the final model:**
-   ```bash
-   python train_loso.py --holdout all
-   ```
-   This trains on all 9 public students and scores the 34 private ones.
+   This runs the 9 leave-one-student-out folds across the listed GPUs, then trains on all 9 public students to score the 34 private ones. A single fold is `python -m lfm_detector.classifier.train_loso --holdout <public student id>`. Outputs go to `lfm_detector/predictions/loso/`.
 
-Per-response outputs from our runs are in `lfm_detector/predictions/`.
+Per-response outputs from our runs are in `lfm_detector/predictions/loso/`.
 
 **Models:**
 - **Backbone:** `LiquidAI/LFM3-1.7B` at revision `f382538cba9c99c6706a608e91c567c7b530b751`.
