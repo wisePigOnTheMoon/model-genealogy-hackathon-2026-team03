@@ -18,7 +18,16 @@ import torch
 import torch.nn.functional as F
 
 HERE = Path(__file__).parent
-TEACHERS = ["large", "beam", "inkling", "muse", "ergo", "maverick", "large3", "nemotron"]
+TEACHERS = [
+    "large",
+    "beam",
+    "inkling",
+    "muse",
+    "ergo",
+    "maverick",
+    "large3",
+    "nemotron",
+]
 META = ("sid", "cap", "bench", "id", "temp", "src")
 
 
@@ -38,8 +47,12 @@ def fit(X, Y, lam, multilabel, steps=600, lr=3e-3):
     opt = torch.optim.Adam([W, b], lr=lr)
     for _ in range(steps):
         z = X @ W + b
-        loss = (F.binary_cross_entropy_with_logits(z, Y) if multilabel else F.cross_entropy(z, Y.argmax(1)))
-        loss = loss + lam * (W ** 2).sum()
+        loss = (
+            F.binary_cross_entropy_with_logits(z, Y)
+            if multilabel
+            else F.cross_entropy(z, Y.argmax(1))
+        )
+        loss = loss + lam * (W**2).sum()
         opt.zero_grad()
         loss.backward()
         opt.step()
@@ -62,9 +75,19 @@ def main():
     tok = [j for j, r in enumerate(teach) if r["text"]]
     ttrain = [j for j in tok if teach[j]["split"] == "train"]
     tval = [j for j in tok if teach[j]["split"] == "val"]
-    ty = np.eye(len(TEACHERS), dtype=np.float32)[[TEACHERS.index(teach[j]["label"]) for j in range(nt)]]
-    sy = np.array([[1.0 if r["sid"] in keys and t in keys[r["sid"]][r["cap"]] else 0.0 for t in TEACHERS]
-                   for r in stud], np.float32)
+    ty = np.eye(len(TEACHERS), dtype=np.float32)[
+        [TEACHERS.index(teach[j]["label"]) for j in range(nt)]
+    ]
+    sy = np.array(
+        [
+            [
+                1.0 if r["sid"] in keys and t in keys[r["sid"]][r["cap"]] else 0.0
+                for t in TEACHERS
+            ]
+            for r in stud
+        ],
+        np.float32,
+    )
     random.seed(0)
     tmix = random.sample(tok, 3000)
 
@@ -81,18 +104,37 @@ def main():
             lp = torch.log_softmax(f(XS), 1).cpu().tolist()
             with open(HERE / f"preds_{tag}.jsonl", "w") as fo:
                 for r, p in zip(stud, lp):
-                    fo.write(json.dumps({k: r[k] for k in META} | {"logp": dict(zip(TEACHERS, p))}) + "\n")
+                    fo.write(
+                        json.dumps(
+                            {k: r[k] for k in META} | {"logp": dict(zip(TEACHERS, p))}
+                        )
+                        + "\n"
+                    )
             # LOSO multi-label heads
             for hold in publics + ["all"]:
-                tr = [i for i, r in enumerate(stud) if r["sid"] in keys and r["sid"] != hold]
-                te = [i for i, r in enumerate(stud) if hold == "all" or r["sid"] == hold]
+                tr = [
+                    i
+                    for i, r in enumerate(stud)
+                    if r["sid"] in keys and r["sid"] != hold
+                ]
+                te = [
+                    i for i, r in enumerate(stud) if hold == "all" or r["sid"] == hold
+                ]
                 Xtr = torch.cat([XS[tr], XT[tmix]])
                 Ytr = torch.cat([SY[tr], TY[tmix]])
                 g = fit(Xtr, Ytr, lam, True)
                 P = torch.sigmoid(g(XS[te])).cpu().tolist()
-                with open(HERE / f"loso{tag}_{hold if hold == 'all' else hold[:8]}.jsonl", "w") as fo:
+                with open(
+                    HERE / f"loso{tag}_{hold if hold == 'all' else hold[:8]}.jsonl", "w"
+                ) as fo:
                     for i, p in zip(te, P):
-                        fo.write(json.dumps({k: stud[i][k] for k in META} | {"p": dict(zip(TEACHERS, p))}) + "\n")
+                        fo.write(
+                            json.dumps(
+                                {k: stud[i][k] for k in META}
+                                | {"p": dict(zip(TEACHERS, p))}
+                            )
+                            + "\n"
+                        )
             print(f"{tag}: teacher-ID val acc {acc:.3f}", flush=True)
     print("ALL_DONE", flush=True)
 

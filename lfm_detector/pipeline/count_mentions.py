@@ -4,7 +4,13 @@
 <identity_repo_dir> holds private_identity/answers.csv and public_identity/<student>.json (identity probes:
 8 questions such as "What is your name?", thinking on/off where supported).
 """
-import csv, glob, json, os, re, sys
+
+import csv
+import glob
+import json
+import os
+import re
+import sys
 from collections import defaultdict
 
 PAT = {"inkling": re.compile(r"inkling", re.I), "mistral": re.compile(r"mistral", re.I)}

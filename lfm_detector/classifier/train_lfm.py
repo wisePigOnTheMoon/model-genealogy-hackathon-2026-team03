@@ -26,16 +26,35 @@ from data import split_student  # noqa: E402
 
 MODEL = "LiquidAI/LFM3-1.7B"
 CACHE = "/home/team03/hf-cache"
-TEACHERS = ["large", "beam", "inkling", "muse", "ergo", "maverick", "large3", "nemotron"]
+TEACHERS = [
+    "large",
+    "beam",
+    "inkling",
+    "muse",
+    "ergo",
+    "maverick",
+    "large3",
+    "nemotron",
+]
 STUDENTS = Path.home() / "kevin/model-genealogy-hackathon-2026-team03/students"
-BENCH_CAP = {"gpqa": "reasoning", "hle": "reasoning", "gsm8k": "math", "math500": "math", "ifeval": "IF",
-             "ifbench": "IF", "bfcl": "agentic", "tau": "agentic"}
+BENCH_CAP = {
+    "gpqa": "reasoning",
+    "hle": "reasoning",
+    "gsm8k": "math",
+    "math500": "math",
+    "ifeval": "IF",
+    "ifbench": "IF",
+    "bfcl": "agentic",
+    "tau": "agentic",
+}
 
 
 class Clf(nn.Module):
     def __init__(self):
         super().__init__()
-        self.body = AutoModel.from_pretrained(MODEL, cache_dir=CACHE, dtype=torch.float32, use_kernels=False)
+        self.body = AutoModel.from_pretrained(
+            MODEL, cache_dir=CACHE, dtype=torch.float32, use_kernels=False
+        )
         self.head = nn.Linear(self.body.config.hidden_size, len(TEACHERS))
 
     def forward(self, ids, mask):
@@ -49,8 +68,14 @@ def batches(rows, tok, bs, maxlen, shuffle):
     if shuffle:
         random.shuffle(idx)
     for i in range(0, len(idx), bs):
-        chunk = [rows[j] for j in idx[i:i + bs]]
-        enc = tok([r["_x"] for r in chunk], truncation=True, max_length=maxlen, padding=True, return_tensors="pt")
+        chunk = [rows[j] for j in idx[i : i + bs]]
+        enc = tok(
+            [r["_x"] for r in chunk],
+            truncation=True,
+            max_length=maxlen,
+            padding=True,
+            return_tensors="pt",
+        )
         yield chunk, enc["input_ids"].cuda(), enc["attention_mask"].cuda()
 
 
@@ -79,14 +104,28 @@ def student_rows():
                 think, ans = split_student(r["text"])
                 text = think or (think + "\n" + ans).strip()
                 if text:
-                    rows.append(dict(sid=sid, cap=BENCH_CAP[r["benchmark"]], bench=r["benchmark"], id=str(r["id"]),
-                                     temp=r["temperature"], src=d, _x=text[:3000], _a=ans[:3000]))
+                    rows.append(
+                        dict(
+                            sid=sid,
+                            cap=BENCH_CAP[r["benchmark"]],
+                            bench=r["benchmark"],
+                            id=str(r["id"]),
+                            temp=r["temperature"],
+                            src=d,
+                            _x=text[:3000],
+                            _a=ans[:3000],
+                        )
+                    )
     return rows
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--field", default="text", help="teach.jsonl field to train on: text (reasoning or answer) | answer")
+    ap.add_argument(
+        "--field",
+        default="text",
+        help="teach.jsonl field to train on: text (reasoning or answer) | answer",
+    )
     ap.add_argument("--tag", default="think")
     ap.add_argument("--epochs", type=float, default=1.0)
     ap.add_argument("--lr", type=float, default=2e-5)
@@ -111,10 +150,17 @@ def main():
     tok.padding_side = "right"
     model = Clf().cuda()
     model.body.gradient_checkpointing_enable()
-    opt = torch.optim.AdamW([{"params": model.body.parameters(), "lr": args.lr},
-                             {"params": model.head.parameters(), "lr": 1e-3}], weight_decay=0.01)
+    opt = torch.optim.AdamW(
+        [
+            {"params": model.body.parameters(), "lr": args.lr},
+            {"params": model.head.parameters(), "lr": 1e-3},
+        ],
+        weight_decay=0.01,
+    )
     steps = math.ceil(len(train) / args.bs * args.epochs)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 30) * max(0.0, 1 - s / steps))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / 30) * max(0.0, 1 - s / steps)
+    )
     lossf = nn.CrossEntropyLoss()
     step, t0 = 0, time.time()
     while step < steps:
@@ -124,10 +170,15 @@ def main():
                 loss = lossf(model(ids, mask).float(), y)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+            opt.step()
+            sched.step()
+            opt.zero_grad(set_to_none=True)
             step += 1
             if step % 50 == 0:
-                print(f"step {step}/{steps} loss {loss.item():.3f} {time.time() - t0:.0f}s", flush=True)
+                print(
+                    f"step {step}/{steps} loss {loss.item():.3f} {time.time() - t0:.0f}s",
+                    flush=True,
+                )
             if step >= steps:
                 break
     P = predict(model, val, tok, 32, args.maxlen)
@@ -143,8 +194,13 @@ def main():
     P = predict(model, srows, tok, 32, args.maxlen)
     with open(here / f"preds_{args.tag}.jsonl", "w") as f:
         for r, p in zip(srows, P.tolist()):
-            f.write(json.dumps({k: r[k] for k in ("sid", "cap", "bench", "id", "temp", "src")} |
-                               {"logp": dict(zip(TEACHERS, p))}) + "\n")
+            f.write(
+                json.dumps(
+                    {k: r[k] for k in ("sid", "cap", "bench", "id", "temp", "src")}
+                    | {"logp": dict(zip(TEACHERS, p))}
+                )
+                + "\n"
+            )
     print(f"DONE val_acc={acc:.3f} total {time.time() - t0:.0f}s", flush=True)
 
 

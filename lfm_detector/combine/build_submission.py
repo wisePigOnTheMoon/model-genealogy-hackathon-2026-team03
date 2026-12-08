@@ -14,9 +14,13 @@ Per (student, capability, teacher) cell:
        names Mistral in >= 2 identity answers           -> large
        Unified and no thinking channel in every capability -> maverick
 """
-import argparse, json, math
+
+import argparse
+import json
+import math
 from collections import defaultdict
 from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,7 +64,9 @@ def detections(sid):
 def classifier_cells():
     """sid -> cap -> teacher -> mean classifier probability."""
     acc = defaultdict(list)
-    files = list((ROOT / "predictions/loso").glob("loso_*.jsonl")) + [ROOT / "predictions/loso_all.jsonl"]
+    files = list((ROOT / "predictions/loso").glob("loso_*.jsonl")) + [
+        ROOT / "predictions/loso_all.jsonl"
+    ]
     for f in files:
         for line in open(f):
             r = json.loads(line)
@@ -69,7 +75,9 @@ def classifier_cells():
             acc[(r["sid"], r["cap"])].append([r["p"][t] for t in T])
     out = {}
     for (s, c), P in acc.items():
-        out.setdefault(s, {})[c] = dict(zip(T, np.nanmean(np.array(P, float), 0).tolist()))
+        out.setdefault(s, {})[c] = dict(
+            zip(T, np.nanmean(np.array(P, float), 0).tolist())
+        )
     return out
 
 
@@ -90,7 +98,12 @@ def build(shrink=0.3, ex=0.8):
                 q[c][t] = max(q[c][t], prior(t, c, excl) ** ex)
         sub[full] = {c: {t: round(q[c][t], 4) for t in T} for c in C}
     assert set(sub) == set(MAN)
-    assert all(0 <= sub[s][c][t] <= 1 and not math.isnan(sub[s][c][t]) for s in sub for c in C for t in T)
+    assert all(
+        0 <= sub[s][c][t] <= 1 and not math.isnan(sub[s][c][t])
+        for s in sub
+        for c in C
+        for t in T
+    )
     return sub
 
 
@@ -99,12 +112,17 @@ if __name__ == "__main__":
     ap.add_argument("--shrink", type=float, default=0.3)
     ap.add_argument("--exp", type=float, default=0.8)
     ap.add_argument("--out", default=str(ROOT / "submissions/C9_isolation_tuned.json"))
-    ap.add_argument("--dry-run", action="store_true", help="score public students on the server (no slot used)")
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="score public students on the server (no slot used)",
+    )
     a = ap.parse_args()
     sub = build(a.shrink, a.exp)
     json.dump(sub, open(a.out, "w"), indent=1)
     print(f"wrote {a.out} ({len(sub)} students)")
     if a.dry_run:
         import dryrun
+
         pub = {s: v for s, v in sub.items() if MAN[s]["split"] == "public"}
         print(f"public dry run: {dryrun.score(pub)[0]:.2f}")
