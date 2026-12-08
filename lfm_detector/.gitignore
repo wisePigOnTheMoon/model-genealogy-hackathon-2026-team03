@@ -1,5 +1,6 @@
 .team_api_key
 __pycache__/
 *.pyc
+work/
 students_text.jsonl
 teach*.jsonl

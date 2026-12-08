@@ -9,15 +9,15 @@ Writes emb_<k>.npy (float16, rows x layers x hidden) and emb_<k>_idx.npy (row in
 import argparse
 import json
 import time
-from pathlib import Path
 
 import numpy as np
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from lfm_detector.common import STUDENTS_TEXT, TEACH, WORK
+
 MODEL = "thinkingmachines/Inkling-2-Mini"
-CACHE = "/home/team03/hf-cache"
-HERE = Path(__file__).parent
+HERE = WORK
 
 
 def main():
@@ -28,18 +28,18 @@ def main():
     ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--maxlen", type=int, default=384)
     args = ap.parse_args()
-    texts = [json.loads(l)["text"] for l in open(HERE / "teach.jsonl")]
-    texts += [json.loads(l)["_x"] for l in open(HERE / "students_text.jsonl")]
+    texts = [json.loads(l)["text"] for l in open(TEACH)]
+    texts += [json.loads(l)["_x"] for l in open(STUDENTS_TEXT)]
     idx = list(range(args.shard, len(texts), args.nshards))
     if args.limit:
         idx = idx[: args.limit]
-    tok = AutoTokenizer.from_pretrained(MODEL, cache_dir=CACHE)
+    tok = AutoTokenizer.from_pretrained(MODEL)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "right"
     model = (
         AutoModelForCausalLM.from_pretrained(
-            MODEL, cache_dir=CACHE, dtype=torch.bfloat16, use_kernels=False
+            MODEL, dtype=torch.bfloat16, use_kernels=False
         )
         .cuda()
         .eval()

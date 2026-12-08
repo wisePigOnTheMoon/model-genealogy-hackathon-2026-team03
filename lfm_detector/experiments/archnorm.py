@@ -12,11 +12,12 @@ for public students and on all public students for private ones.
 
 import json
 
-import data
 import lfm_feats
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+
+from lfm_detector.pipeline import data
 
 UNIFIED = "gemma4_unified_text_3840_48"
 FEAT = "lfm_inkL1_0.01_vote"

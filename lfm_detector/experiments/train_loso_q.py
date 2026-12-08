@@ -12,25 +12,22 @@ import json
 import math
 import random
 import time
-from pathlib import Path
 
 import torch
 import torch.nn as nn
 from torchao.optim import AdamW8bit
-from train_lfm import TEACHERS, batches
 from transformers import AutoModel, AutoTokenizer
 
+from lfm_detector.classifier.model import batches
+from lfm_detector.common import DATA, STUDENTS_TEXT, TEACH, TEACHERS, WORK
+
 MODEL = "Qwen/Qwen3.5-9B"
-CACHE = "/home/team03/hf-cache"
-HERE = Path(__file__).parent
 
 
 class QClf(nn.Module):
     def __init__(self):
         super().__init__()
-        full = AutoModel.from_pretrained(
-            MODEL, cache_dir=CACHE, dtype=torch.bfloat16, use_kernels=False
-        )
+        full = AutoModel.from_pretrained(MODEL, dtype=torch.bfloat16, use_kernels=False)
         self.body = full.language_model if hasattr(full, "language_model") else full
         del full
         self.head = nn.Linear(self.body.config.hidden_size, len(TEACHERS))  # fp32
@@ -58,8 +55,8 @@ def main():
     args = ap.parse_args()
     random.seed(0)
     torch.manual_seed(0)
-    keys = json.load(open(HERE / "public_keys.json"))
-    srows = [json.loads(l) for l in open(HERE / "students_text.jsonl")]
+    keys = json.load(open(DATA / "public_keys.json"))
+    srows = [json.loads(l) for l in open(STUDENTS_TEXT)]
     train, test = [], []
     for r in srows:
         if r["sid"] in keys and not r["sid"].startswith(args.holdout):
@@ -67,7 +64,7 @@ def main():
             train.append(r)
         elif args.holdout == "all" or r["sid"].startswith(args.holdout):
             test.append(r)
-    trows = [json.loads(l) for l in open(HERE / "teach.jsonl")]
+    trows = [json.loads(l) for l in open(TEACH)]
     trows = [r for r in trows if r["text"]]
     random.shuffle(trows)
     for r in trows[: args.teacher_n]:
@@ -76,7 +73,7 @@ def main():
         )
     print(f"holdout {args.holdout}: train {len(train)} test {len(test)}", flush=True)
 
-    tok = AutoTokenizer.from_pretrained(MODEL, cache_dir=CACHE)
+    tok = AutoTokenizer.from_pretrained(MODEL)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "right"
@@ -135,7 +132,7 @@ def main():
         for chunk, ids, mask in batches(test, tok, 32, args.maxlen, False):
             probs.append(torch.sigmoid(model(ids, mask)).cpu())
     P = torch.cat(probs).tolist() if probs else []
-    with open(HERE / f"loso{args.tag}_{args.holdout}.jsonl", "w") as fo:
+    with open(WORK / f"loso{args.tag}_{args.holdout}.jsonl", "w") as fo:
         for r, p in zip(test, P):
             fo.write(
                 json.dumps(

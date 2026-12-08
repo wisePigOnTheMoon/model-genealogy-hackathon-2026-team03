@@ -11,23 +11,14 @@ For each feature set (each pooled layer, and all layers concatenated) and L2 str
 import glob
 import json
 import random
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-HERE = Path(__file__).parent
-TEACHERS = [
-    "large",
-    "beam",
-    "inkling",
-    "muse",
-    "ergo",
-    "maverick",
-    "large3",
-    "nemotron",
-]
+from lfm_detector.common import DATA, STUDENTS_TEXT, TEACH, TEACHERS, WORK
+
+HERE = WORK
 META = ("sid", "cap", "bench", "id", "temp", "src")
 
 
@@ -62,11 +53,11 @@ def fit(X, Y, lam, multilabel, steps=600, lr=3e-3):
 def main():
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     E = load_emb()
-    teach = [json.loads(l) for l in open(HERE / "teach.jsonl")]
-    stud = [json.loads(l) for l in open(HERE / "students_text.jsonl")]
+    teach = [json.loads(l) for l in open(TEACH)]
+    stud = [json.loads(l) for l in open(STUDENTS_TEXT)]
     assert len(E) == len(teach) + len(stud), (len(E), len(teach), len(stud))
     nt = len(teach)
-    keys = json.load(open(HERE / "public_keys.json"))
+    keys = json.load(open(DATA / "public_keys.json"))
     publics = sorted(keys)
     print("emb", E.shape, "teach", nt, "students", len(stud), flush=True)
 
